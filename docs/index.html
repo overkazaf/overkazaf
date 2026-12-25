@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0xaf (述而) · Security Research &amp; Open-Source Arsenal</title>
+  <meta name="description" content="Interactive open-source portfolio of overkazaf (0xaf / +5): Ghidra binary analysis &amp; deobfuscation suite, Android unpacking &amp; MITM engineering, AI security agents, Rust GPU terminal, and DRM security research." />
+  <meta property="og:title" content="0xaf (述而) · Reverse Engineering &amp; Open-Source Security Arsenal" />
+  <meta property="og:description" content="16 original open-source projects across Ghidra binary analysis, Android unpacking &amp; MITM, LLM distillation for Frida 17, Rust GPU terminals, and DRM research." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://overkazaf.github.io/overkazaf/" />
+  <meta name="theme-color" content="#0d1117" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117' stroke='%2358a6ff' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%2358a6ff'%3E0xaf%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-canvas: #070a0f;
+      --bg-surface: #0d1117;
+      --bg-card: #131922;
+      --bg-card-hover: #18202c;
+      --bg-elevated: #1c2432;
+      --border: #232c3a;
+      --border-strong: #334155;
+      --text-primary: #e6edf3;
+      --text-secondary: #9aa7b8;
+      --text-muted: #697789;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.13);
+      --green: #3fb950;
+      --green-soft: rgba(63, 185, 80, 0.13);
+      --purple: #d2a8ff;
+      --purple-soft: rgba(210, 168, 255, 0.13);
+      --amber: #f0883e;
+      --amber-soft: rgba(240, 136, 62, 0.13);
+      --cyan: #39c5cf;
+      --cyan-soft: rgba(57, 197, 207, 0.13);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --max-w: 1220px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(88, 166, 255, 0.12), transparent),
+        linear-gradient(rgba(88, 166, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(88, 166, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: #8cc5ff;
+    }
+
+    /* Top Sticky Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 10, 15, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .brand-sub {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 0.84rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border-color: var(--border);
+    }
+
+    .lang-btn {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--accent);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    /* Hero Terminal Card */
+    .hero {
+      background: linear-gradient(180deg, rgba(19, 25, 34, 0.94), rgba(13, 17, 23, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      margin-bottom: 28px;
+    }
+
+    .term-bar {
+      background: #0b0f15;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .term-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-r { background: #ff5f56; }
+    .dot-y { background: #ffbd2e; }
+    .dot-g { background: #27c93f; }
+
+    .hero-body {
+      padding: 30px 30px 26px;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .prompt-line {
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-title .hl {
+      color: var(--accent);
+    }
+
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .hero-bio {
+      color: var(--text-secondary);
+      font-size: 0.97rem;
+      margin-bottom: 18px;
+      max-width: 68ch;
+    }
+
+    .focus-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .focus-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06090e;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #79b8ff;
+      border-color: #79b8ff;
+      color: #06090e;
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Right Stats Panel */
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .career-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .career-title {
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .career-chain {
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .career-chain .now {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    /* Ghidra Pipeline Strip */
+    .pipeline-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-tag {
+      color: var(--accent);
+    }
+
+    .section-sub {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .pipe-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+    }
+
+    .pipe-step:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .pipe-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .pipe-name {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .pipe-desc {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Search & Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 11px 70px 11px 36px;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .sort-select {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .sort-select:focus {
+      border-color: var(--accent);
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-tab {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cat-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .cat-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cat-count {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Project Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(355px, 1fr));
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 15px;
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .project-card.pulse-highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-badge {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .cat-ghidra { background: var(--accent-soft); color: var(--accent); }
+    .cat-mobile { background: var(--green-soft); color: var(--green); }
+    .cat-ai { background: var(--purple-soft); color: var(--purple); }
+    .cat-audio { background: var(--amber-soft); color: var(--amber); }
+    .cat-research { background: var(--cyan-soft); color: var(--cyan); }
+
+    .star-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .star-pill .star-ico {
+      color: #e3b341;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-family: var(--font-mono);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-lang {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.56;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tag-chip {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 7px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tag-chip:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .card-btn {
+      flex: 1;
+      min-width: 120px;
+      justify-content: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      transition: all 0.15s ease;
+    }
+
+    .card-btn-site {
+      background: var(--accent-soft);
+      border-color: rgba(88, 166, 255, 0.4);
+      color: var(--accent);
+    }
+
+    .card-btn-site:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #070a0f;
+    }
+
+    .card-btn-repo {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .card-btn-repo:hover {
+      background: var(--bg-elevated);
+      border-color: var(--text-secondary);
+      color: #fff;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Dispatches Table */
+    .dispatches {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 36px;
+    }
+
+    .post-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .post-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .post-item:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
+    .post-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .post-tag {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .post-title {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .post-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .motto {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero-body {
+        grid-template-columns: 1fr;
+      }
+      .pipeline-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .post-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 20px 14px 56px;
+      }
+      .hero-body {
+        padding: 20px 18px;
+      }
+      .pipeline-steps {
+        grid-template-columns: 1fr;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>0xaf (述而)</span>
+        <span class="brand-sub">/ overkazaf</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="#arsenal" data-i18n="nav_arsenal">Arsenal (16)</a>
+        <a class="nav-link" href="#dispatches" data-i18n="nav_dispatches">Research Blog</a>
+        <a class="nav-link" href="https://overkazaf.github.io/reverse_engineering/" target="_blank" rel="noopener" data-i18n="nav_cookbook">RE Cookbook ↗</a>
+        <a class="nav-link" href="https://overkazaf.github.io/share-slides/" target="_blank" rel="noopener" data-i18n="nav_slides">Talks ↗</a>
+        <a class="nav-link" href="https://github.com/overkazaf" target="_blank" rel="noopener">GitHub ↗</a>
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch Language">简体中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="term-bar">
+        <div class="term-dots">
+          <span class="dot-r"></span>
+          <span class="dot-y"></span>
+          <span class="dot-g"></span>
+        </div>
+        <span>0xaf@re-lab: ~/open-source-portfolio</span>
+        <span>UTF-8 · Linux / ARM64 / x86_64</span>
+      </div>
+      <div class="hero-body">
+        <div>
+          <div class="prompt-line">$ whoami --verbose</div>
+          <h1 class="hero-title">
+            <span class="hl">0xaf (述而 / +5)</span> — <span data-i18n="hero_headline">Reverse Engineer &amp; Security Tool Builder</span>
+          </h1>
+          <div class="hero-role" data-i18n="hero_role">
+            DRM &amp; Security Researcher @ NetEase · Previously Alibaba Cloud &amp; Acxiom
+          </div>
+          <p class="hero-bio" data-i18n="hero_bio">
+            10+ years dissecting commercial DRM stacks (Widevine, FairPlay, PlayReady), hardened Android binaries, and ARM TrustZone internals — building open-source workbenches across compiler SSA IR, symbolic execution, Frida/eBPF runtime tracing, domain-distilled LLMs, and Rust systems tooling.
+          </p>
+          <div class="focus-tags">
+            <span class="focus-pill" data-i18n="pill_1">Binary Deobfuscation &amp; Z3</span>
+            <span class="focus-pill" data-i18n="pill_2">Ghidra 11.x Program Analysis</span>
+            <span class="focus-pill" data-i18n="pill_3">Android Unpacking &amp; MITM</span>
+            <span class="focus-pill" data-i18n="pill_4">Widevine · FairPlay · PlayReady · TEE</span>
+            <span class="focus-pill" data-i18n="pill_5">AI Security Agents &amp; LLM Distillation</span>
+            <span class="focus-pill" data-i18n="pill_6">Rust GPU &amp; Linux Sandboxing</span>
+          </div>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://overkazaf.github.io/blogs/" target="_blank" rel="noopener" data-i18n="cta_blog">Read +5 Security Blog ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/overkazaf" target="_blank" rel="noopener" data-i18n="cta_github">Follow @overkazaf ↗</a>
+            <a class="btn btn-ghost" href="mailto:overkazaf@gmail.com">overkazaf@gmail.com</a>
+            <button id="wechatBtn" class="btn btn-ghost" type="button" data-i18n="cta_wechat">WeChat: _0xAF_</button>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-val">16</div>
+              <div class="stat-label" data-i18n="stat_projects">Original Open-Source Projects</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">5</div>
+              <div class="stat-label" data-i18n="stat_ghidra">Ghidra Analysis Workbenches</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">25+</div>
+              <div class="stat-label" data-i18n="stat_posts">Primary Research Deep Dives</div>
+            </div>
+            <div class="stat-box">
+              <div id="totalStarsVal" class="stat-val">77+</div>
+              <div class="stat-label" data-i18n="stat_stars">Portfolio GitHub Stars</div>
+            </div>
+          </div>
+          <div class="career-box">
+            <div class="career-title">$ cat /etc/career</div>
+            <div class="career-chain">
+              ECUST → BUAA → Acxiom → Alibaba Cloud → <span class="now">NetEase</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Stage Ghidra Pipeline -->
+    <section class="pipeline-panel" aria-label="Ghidra Binary Analysis Suite">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="section-tag">0x01</span>
+          <span data-i18n="pipe_title">End-to-End Ghidra Binary Analysis Pipeline</span>
+        </h2>
+        <span class="section-sub" data-i18n="pipe_sub">Click any stage to jump to the workbench</span>
+      </div>
+      <div class="pipeline-steps">
+        <button type="button" class="pipe-step" data-jump="D810G">
+          <div class="pipe-num">STAGE 01 · DEOBFUSCATE</div>
+          <div class="pipe-name">D810G</div>
+          <div class="pipe-desc" data-i18n="pipe_1">Deflatten OLLVM/Tigress CFF + 96 Z3-verified MBA rules + VM/strings</div>
+        </button>
+        <button type="button" class="pipe-step" data-jump="Structor4Ghidra">
+          <div class="pipe-num">STAGE 02 · RECONSTRUCT</div>
+          <div class="pipe-name">Structor4Ghidra</div>
+          <div class="pipe-desc" data-i18n="pipe_2">Recover interprocedural structs, unions &amp; stripped (-fno-rtti) C++ vtables</div>
+        </button>
+        <button type="button" class="pipe-step" data-jump="VulnHunter4Ghidra">
+          <div class="pipe-num">STAGE 03 · AUDIT CWEs</div>
+          <div class="pipe-name">VulnHunter4Ghidra</div>
+          <div class="pipe-desc" data-i18n="pipe_3">Hybrid High P-Code SSA + angr VEX/Z3 taint &amp; SARIF 2.1.0 scanner</div>
+        </button>
+        <button type="button" class="pipe-step" data-jump="Ponce4Ghidra">
+          <div class="pipe-num">STAGE 04 · SOLVE PATHS</div>
+          <div class="pipe-name">Ponce4Ghidra</div>
+          <div class="pipe-desc" data-i18n="pipe_4">Interactive Find/Avoid path steering &amp; multi-solution Z3 solving</div>
+        </button>
+        <button type="button" class="pipe-step" data-jump="FuzzGen4Ghidra">
+          <div class="pipe-num">STAGE 05 · FUZZ HARNESS</div>
+          <div class="pipe-name">FuzzGen4Ghidra</div>
+          <div class="pipe-desc" data-i18n="pipe_5">Synthesize AFL++ / libFuzzer + Android NDK JNI fuzz bundles</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Flagship Open-Source Matrix -->
+    <section id="arsenal">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="section-tag">0x02</span>
+          <span data-i18n="matrix_title">Flagship Open-Source Matrix</span>
+        </h2>
+        <span id="resultCounter" class="section-sub">Showing 16 of 16 projects</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-row">
+          <div class="search-wrap">
+            <span class="search-icon">&gt;_</span>
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="Search 16 projects by name, stack, IR, CWE, Frida, Z3, eBPF, Rust..."
+              autocomplete="off"
+            />
+            <span class="kbd-hint">/ · ⌘K</span>
+          </div>
+          <select id="sortSelect" class="sort-select" aria-label="Sort projects">
+            <option value="curated" data-i18n="sort_curated">Sort: Curated Matrix</option>
+            <option value="stars" data-i18n="sort_stars">Sort: GitHub Stars</option>
+            <option value="name" data-i18n="sort_name">Sort: Name (A–Z)</option>
+          </select>
+        </div>
+        <div id="catTabs" class="cat-tabs" role="tablist"></div>
+      </div>
+
+      <div id="projectsGrid" class="projects-grid"></div>
+    </section>
+
+    <!-- Dispatches from the Lab -->
+    <section id="dispatches" class="dispatches">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="section-tag">0x03</span>
+          <span data-i18n="disp_title">Selected Dispatches from +5 Security Research</span>
+        </h2>
+        <a href="https://overkazaf.github.io/blogs/" target="_blank" rel="noopener" class="section-sub" data-i18n="disp_all">View all 25+ posts →</a>
+      </div>
+      <div id="postList" class="post-list"></div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <span>© 2026 <strong>0xaf (述而 / overkazaf)</strong> · </span>
+        <span data-i18n="footer_note">Strictly for academic security research, defensive auditing &amp; interoperability analysis.</span>
+      </div>
+      <div class="motto">
+        <span style="color:var(--green)">$</span> echo $MOTTO → <strong>"DRM systems don't break themselves."</strong>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const I18N = {
+      en: {
+        lang_btn: "简体中文",
+        nav_arsenal: "Arsenal (16)",
+        nav_dispatches: "Research Blog",
+        nav_cookbook: "RE Cookbook ↗",
+        nav_slides: "Talks ↗",
+        hero_headline: "Reverse Engineer & Security Tool Builder",
+        hero_role: "DRM & Security Researcher @ NetEase · Previously Alibaba Cloud & Acxiom",
+        hero_bio: "10+ years dissecting commercial DRM stacks (Widevine, FairPlay, PlayReady), hardened Android binaries, and ARM TrustZone internals — building open-source workbenches across compiler SSA IR, symbolic execution, Frida/eBPF runtime tracing, domain-distilled LLMs, and Rust systems tooling.",
+        pill_1: "Binary Deobfuscation & Z3",
+        pill_2: "Ghidra 11.x Program Analysis",
+        pill_3: "Android Unpacking & MITM",
+        pill_4: "Widevine · FairPlay · PlayReady · TEE",
+        pill_5: "AI Security Agents & LLM Distillation",
+        pill_6: "Rust GPU & Linux Sandboxing",
+        cta_blog: "Read +5 Security Blog ↗",
+        cta_github: "Follow @overkazaf ↗",
+        cta_wechat: "WeChat: _0xAF_",
+        stat_projects: "Original Open-Source Projects",
+        stat_ghidra: "Ghidra Analysis Workbenches",
+        stat_posts: "Primary Research Deep Dives",
+        stat_stars: "Portfolio GitHub Stars",
+        pipe_title: "End-to-End Ghidra Binary Analysis Pipeline",
+        pipe_sub: "Click any stage to jump to the workbench",
+        pipe_1: "Deflatten OLLVM/Tigress CFF + 96 Z3-verified MBA rules + VM/strings",
+        pipe_2: "Recover interprocedural structs, unions & stripped (-fno-rtti) C++ vtables",
+        pipe_3: "Hybrid High P-Code SSA + angr VEX/Z3 taint & SARIF 2.1.0 scanner",
+        pipe_4: "Interactive Find/Avoid path steering & multi-solution Z3 solving",
+        pipe_5: "Synthesize AFL++ / libFuzzer + Android NDK JNI fuzz bundles",
+        matrix_title: "Flagship Open-Source Matrix",
+        search_placeholder: "Search 16 projects by name, stack, IR, CWE, Frida, Z3, eBPF, Rust...",
+        sort_curated: "Sort: Curated Matrix",
+        sort_stars: "Sort: GitHub Stars",
+        sort_name: "Sort: Name (A–Z)",
+        btn_site: "Docs / Live Site ↗",
+        btn_repo: "GitHub Repo ↗",
+        disp_title: "Selected Dispatches from +5 Security Research",
+        disp_all: "View all 25+ posts →",
+        footer_note: "Strictly for academic security research, defensive auditing & interoperability analysis.",
+        empty_msg: "No matching projects found. Press ESC to reset filters.",
+        showing_fmt: (n, total) => `Showing ${n} of ${total} original public projects`,
+        copied_wechat: "Copied WeChat ID: _0xAF_ (please mention your research topic)"
+      },
+      zh: {
+        lang_btn: "English",
+        nav_arsenal: "开源矩阵 (16)",
+        nav_dispatches: "安全博客",
+        nav_cookbook: "逆向手册 ↗",
+        nav_slides: "技术演讲 ↗",
+        hero_headline: "逆向工程与二进制安全研究员 · 开源工具构建者",
+        hero_role: "DRM 与安全研究员 @ 网易 NetEase · 曾任阿里云 Alibaba Cloud & Acxiom",
+        hero_bio: "10+ 年商业级流媒体 DRM（Widevine / FairPlay / PlayReady）、移动端高强度加固对抗与 ARM TrustZone 研究经验；致力于将编译器静态 SSA IR、符号执行（angr/Z3）、Frida/eBPF 动态插桩、垂域大模型蒸馏与 Rust 系统工具打造成开箱即用的开源安全基础设施。",
+        pill_1: "二进制反混淆 & Z3 求解",
+        pill_2: "Ghidra 11.x 程序分析套件",
+        pill_3: "Android 三引擎脱壳 & MITM",
+        pill_4: "Widevine · FairPlay · PlayReady · TEE",
+        pill_5: "安全 AI Agent & 垂域模型蒸馏",
+        pill_6: "Rust GPU 终端 & Linux 免 Root 沙箱",
+        cta_blog: "阅读 +5 安全研究博客 ↗",
+        cta_github: "关注 GitHub @overkazaf ↗",
+        cta_wechat: "微信: _0xAF_",
+        stat_projects: "原创开源核心项目",
+        stat_ghidra: "Ghidra 原生分析插件",
+        stat_posts: "一手深度研究长文",
+        stat_stars: "开源组合 GitHub Stars",
+        pipe_title: "Ghidra 二进制分析五阶段协同流水线",
+        pipe_sub: "点击任意阶段直达对应工具卡片",
+        pipe_1: "OLLVM/Tigress 平坦化还原 + 96 条 Z3 验证 MBA 化简 + 字符串/VMP",
+        pipe_2: "跨过程结构体/联合体恢复 + 无 RTTI (-fno-rtti) C++ 虚表重建",
+        pipe_3: "High P-Code SSA + angr VEX/Z3 双引擎污点与 SARIF 漏洞审计",
+        pipe_4: "反编译视图标记 Find/Avoid，交互式枚举 Z3 多组约束输入",
+        pipe_5: "四维打分 + JNI 桩合成，一键导出 AFL++ / libFuzzer / NDK 工程",
+        matrix_title: "旗舰开源项目矩阵",
+        search_placeholder: "按项目名、技术栈、SSA、CWE、Frida、Z3、eBPF、Rust 实时检索 16 个项目...",
+        sort_curated: "排序：精选矩阵顺序",
+        sort_stars: "排序：GitHub Stars",
+        sort_name: "排序：名称 (A–Z)",
+        btn_site: "在线文档 / 站点 ↗",
+        btn_repo: "GitHub 仓库 ↗",
+        disp_title: "+5 Security Research 精选技术长文",
+        disp_all: "查看全部 25+ 篇深度研究 →",
+        footer_note: "所有开源工具与研究文章仅用于学术研究、防御性审计与互操作性分析。",
+        empty_msg: "未找到匹配项目，按 ESC 键一键重置筛选条件。",
+        showing_fmt: (n, total) => `当前展示 ${n} / ${total} 个原创公开项目`,
+        copied_wechat: "已复制微信号：_0xAF_（添加请备注技术交流方向）"
+      }
+    };
+
+    const CATEGORIES = [
+      { id: "all", en: "All Projects", zh: "全部项目" },
+      { id: "ghidra", en: "Ghidra Suite", zh: "Ghidra 分析套件", badgeClass: "cat-ghidra" },
+      { id: "mobile", en: "Android, MITM & Embedded", zh: "Android 脱壳 · MITM · 嵌入式", badgeClass: "cat-mobile" },
+      { id: "ai", en: "AI Agents & GPU Terminal", zh: "安全 Agent & GPU 终端", badgeClass: "cat-ai" },
+      { id: "audio", en: "Audio & Linux Sandboxing", zh: "无损音频 & 免 Root 沙箱", badgeClass: "cat-audio" },
+      { id: "research", en: "Cookbooks, Blog & Talks", zh: "实战手册 · 博客 · 演讲", badgeClass: "cat-research" }
+    ];
+
+    const PROJECTS = [
+      {
+        order: 1,
+        name: "D810G",
+        category: "ghidra",
+        lang: "Python · Java",
+        stars: 10,
+        repo: "https://github.com/overkazaf/D810G",
+        site: "https://overkazaf.github.io/D810G/",
+        tags: ["Ghidra", "Deobfuscation", "OLLVM", "Tigress", "Z3", "96 MBA Rules", "Unicorn", "VMP"],
+        en: "Comprehensive deobfuscation framework for Ghidra: OLLVM/Tigress CFF deflattening via Unicorn, 96 Z3-verified MBA simplification rules, opaque predicates, BCF removal, string decryption & VM devirtualization (398 tests, CLI + Plugin).",
+        zh: "Ghidra 全功能反混淆框架：支持 OLLVM/Tigress 控制流平坦化还原（Unicorn 仿真）、96 条 Z3 证明 MBA 化简规则、不透明谓词与虚假控制流消除、字符串解密及 VM 反虚拟化（398 项测试，支持插件与独立 CLI）。"
+      },
+      {
+        order: 2,
+        name: "VulnHunter4Ghidra",
+        category: "ghidra",
+        lang: "Python · Java",
+        stars: 0,
+        repo: "https://github.com/overkazaf/VulnHunter4Ghidra",
+        site: "https://overkazaf.github.io/VulnHunter4Ghidra/",
+        tags: ["Ghidra", "High P-Code SSA", "angr", "Z3", "Taint Analysis", "CWE", "SARIF 2.1.0", "Firmware"],
+        en: "Hybrid High P-Code SSA & angr VEX/Z3 binary taint workbench and stateful CWE scanner (UAF, Double Free, Int Overflow, Stack OOB) across ELF, PE, Mach-O, JNI .so & raw firmware with SARIF 2.1.0 CI/CD gating.",
+        zh: "High P-Code SSA + angr VEX/Z3 双引擎二进制污点分析与有状态 CWE 漏洞扫描工作台（覆盖 UAF、Double Free、整数溢出、栈越界），支持 ELF/PE/Mach-O/JNI .so/固件及 SARIF 2.1.0 CI 门禁。"
+      },
+      {
+        order: 3,
+        name: "Structor4Ghidra",
+        category: "ghidra",
+        lang: "Java 21",
+        stars: 0,
+        repo: "https://github.com/overkazaf/Structor4Ghidra",
+        site: "https://overkazaf.github.io/Structor4Ghidra/",
+        tags: ["Ghidra 11.4+", "Pure Java", "Struct Recovery", "C++ VTable", "-fno-rtti", "High P-Code"],
+        en: "Zero-dependency pure-Java interprocedural struct, union conflict, strided array & stripped (-fno-rtti) C++ class/vtable reconstruction workbench across all Ghidra SLEIGH CPUs (no 4 KB cutoff, headless .h/JSON export).",
+        zh: "零外部依赖纯 Java 跨调用图 C 结构体、联合体冲突消解、步长数组识别与无 RTTI（-fno-rtti）去符号 C++ 虚表重建工作台，突破 4 KB 截断限制，支持全 SLEIGH 架构与无头导出 .h 头文件。"
+      },
+      {
+        order: 4,
+        name: "FuzzGen4Ghidra",
+        category: "ghidra",
+        lang: "Python · Java",
+        stars: 1,
+        repo: "https://github.com/overkazaf/FuzzGen4Ghidra",
+        site: "https://overkazaf.github.io/FuzzGen4Ghidra/",
+        tags: ["Ghidra", "angr", "AFL++", "libFuzzer", "Android NDK", "JNI Harness"],
+        en: "Automated fuzzing harness synthesizer for Ghidra + angr: 4-axis target scoring, decompiler parameter type recovery, JNIEnv/JavaVM stubs, load-bias local symbol calls & ready-to-build AFL++ / libFuzzer / NDK bundles.",
+        zh: "基于 Ghidra + angr 的自动化 Fuzz Harness 生成插件：四维目标打分、反编译参数类型恢复、JNIEnv/JavaVM 桩合成、非导出符号基址调用，一键生成可编译 AFL++ / libFuzzer / Android NDK 工程包。"
+      },
+      {
+        order: 5,
+        name: "Ponce4Ghidra",
+        category: "ghidra",
+        lang: "Python · Java",
+        stars: 3,
+        repo: "https://github.com/overkazaf/Ponce4Ghidra",
+        site: "https://overkazaf.github.io/Ponce4Ghidra/",
+        tags: ["Ghidra", "Symbolic Execution", "angr", "Z3", "SMT", "Crackme", "ARM64"],
+        en: "Interactive symbolic execution & taint plugin inside Ghidra: symbolize argv/args/registers/memory, mark Find & Avoid targets in Decompiler or Listing views, and enumerate multi-solution Z3 inputs.",
+        zh: "Ghidra 交互式符号执行与污点分析插件：支持 argv/函数参数/寄存器/内存四类符号化，在反编译或汇编视图直接标记 Find/Avoid 目标地址并自动求解多组 Z3 约束输入。"
+      },
+      {
+        order: 6,
+        name: "unpack",
+        category: "mobile",
+        lang: "Python",
+        stars: 21,
+        repo: "https://github.com/overkazaf/unpack",
+        site: "https://overkazaf.github.io/unpack/",
+        tags: ["Android", "DEX Unpacker", "Frida", "eBPF", "24 Packers", "Mobile Security"],
+        en: "End-to-end Android APK unpacker (scan → dump → repair → verify): 6-D weighted scanner for 24 commercial packers, 3 dump engines (/proc/pid/mem, Frida w/ 7 anti-detect bypasses, libart.so eBPF uprobes) & 7-step DEX repair.",
+        zh: "Android 全链路自动脱壳管线（scan → dump → repair → verify）：识别 24 家商业壳厂商，内置 Memory、Frida（含 7 项反检测绕过）、eBPF（libart.so uprobe）三引擎与 7 步 DEX 结构修复。"
+      },
+      {
+        order: 7,
+        name: "cap",
+        category: "mobile",
+        lang: "Go · Svelte",
+        stars: 6,
+        repo: "https://github.com/overkazaf/cap",
+        site: "https://overkazaf.github.io/cap/",
+        tags: ["MITM Proxy", "Go", "Wails", "Svelte", "JADX Correlation", "Protobuf", "Sign Inference"],
+        en: "MITM proxy crafted for reverse engineering: LLM-ready JSONL output, signature algorithm inference, JADX Retrofit/OkHttp source-line correlation, schema-less Protobuf decoding, native Wails+Svelte GUI & 5-language replay codegen.",
+        zh: "专为逆向工程打造的桌面端 MITM 代理（Wails + Svelte）：输出 LLM 友好 JSONL、自动推断签名算法、关联定位 JADX 反编译源码行、无 Schema Protobuf 解析及 5 语言重放代码生成。"
+      },
+      {
+        order: 8,
+        name: "qwen4-distill-frida17",
+        category: "mobile",
+        lang: "Jupyter · Python",
+        stars: 0,
+        repo: "https://github.com/overkazaf/qwen4-distill-frida17",
+        site: "https://overkazaf.github.io/qwen4-distill-frida17/",
+        colab: "https://colab.research.google.com/github/overkazaf/qwen4-distill-frida17/blob/main/qwen4_distill_frida17_colab_l4.ipynb",
+        tags: ["Qwen4-35B-A3B", "GLM-5.4", "Unsloth", "Frida 17", "ELF .so", "llama.cpp", "LoRA GGUF"],
+        en: "Distilling ELF .so static ABI/offset contract analysis + Frida 17 dynamic probes from GLM-5.4 (754B) to Qwen4-35B-A3B via Unsloth GGUF Packed LoRA on Colab L4 (24GB) & offline MacBook Pro M5 (32GB SSD Engram offload).",
+        zh: "动静结合垂域大模型蒸馏实战：在 Colab L4 (24GB) 上通过 Unsloth GGUF Packed 训练将 GLM-5.4 (754B) 的 .so 静态契约分析 + Frida 17 动态探针能力蒸馏至 Qwen4-35B-A3B，并在 32GB M5 Mac 上离线高速推理。"
+      },
+      {
+        order: 9,
+        name: "mini_rootfs",
+        category: "mobile",
+        lang: "C",
+        stars: 0,
+        repo: "https://github.com/overkazaf/mini_rootfs",
+        site: "https://overkazaf.github.io/mini_rootfs/",
+        tags: ["C", "Custom ELF Linker", "Dynamic Linking", "Rootfs", "Android .so", "Embedded RE"],
+        en: "Minimal Linux/Android rootfs builder & ~1,000-LOC zero-dependency custom ELF dynamic linker in C (PT_LOAD mmap, symbol hash lookup, relocations & .init_array) for container-free embedded .so execution.",
+        zh: "纯 C 实现的最小化 Linux/Android rootfs 构建器与 ~1,000 行零依赖自定义 ELF 动态链接器（手写 PT_LOAD 映射、符号哈希解析、重定位与 .init_array），用于无容器嵌入式 .so 沙箱执行。"
+      },
+      {
+        order: 10,
+        name: "rift",
+        category: "ai",
+        lang: "Rust",
+        stars: 0,
+        repo: "https://github.com/overkazaf/rift",
+        site: "https://overkazaf.github.io/rift/",
+        tags: ["Rust", "wgpu", "Terminal Emulator", "AI Coding Agents", "MCP Server", "SSH", "Time Warp"],
+        en: "~82K-LOC GPU-accelerated AI-native cyberpunk terminal in Rust: OSC 133 command blocks, Mission Control dock supervising coding agents (Claude Code, Codex, Gemini), policy autopilot, MCP server, SSH, Time Warp & 32 dev tools.",
+        zh: "~82K 行纯 Rust + wgpu GPU 加速 AI 原生赛博终端：OSC 133 命令块、多编码 Agent 指挥舱（Mission Control）、策略自动审批、内置 MCP Server、SSH 管理器、Time Warp 屏幕回溯与 32 款内置开发工具。"
+      },
+      {
+        order: 11,
+        name: "re-agent",
+        category: "ai",
+        lang: "Go · TypeScript",
+        stars: 6,
+        repo: "https://github.com/overkazaf/re-agent",
+        site: "https://overkazaf.github.io/re-agent/",
+        tags: ["AI Agent", "CTF", "Binary Analysis", "Multi-Model Routing", "radare2", "Ghidra", "Frida"],
+        en: "Terminal-native reverse engineering & CTF agent: planner / executor / researcher model routing, 9 workflow modes, 24 local binary tools, live reasoning telemetry & radare2/Ghidra/JADX/Frida/unidbg integration.",
+        zh: "终端原生逆向工程与 CTF 智能体：planner / executor / researcher 三席位模型路由、9 种工作流模式、24 款内置二进制分析工具、实时推理遥测看板，深度集成 radare2/Ghidra/JADX/Frida/unidbg。"
+      },
+      {
+        order: 12,
+        name: "aria",
+        category: "audio",
+        lang: "Python",
+        stars: 8,
+        repo: "https://github.com/overkazaf/aria",
+        site: "https://overkazaf.github.io/aria/",
+        tags: ["Hi-Res ALAC", "24-bit/48kHz", "FairPlay", "KSM", "m3u8", "HTTP API"],
+        en: "Lossless audio service & media research pipeline providing an HTTP API for AAC and Hi-Res ALAC (24-bit/48kHz) stream inspection, FairPlay KSM decryption chain analysis, and segmented m3u8 repackaging.",
+        zh: "无损音频流处理服务与研究管线：提供支持 AAC 与 Hi-Res ALAC (24-bit/48kHz) 的 HTTP API、FairPlay KSM 密钥交换解密链路与 m3u8 分片容器重封装。"
+      },
+      {
+        order: 13,
+        name: "sidecar",
+        category: "audio",
+        lang: "C",
+        stars: 1,
+        repo: "https://github.com/overkazaf/sidecar",
+        site: "https://overkazaf.github.io/sidecar/",
+        tags: ["C", "User Namespace", "Rootless Chroot", "Linux Sandbox", "FairPlay", "PTY"],
+        en: "Lightweight zero-root Linux user-namespace (CLONE_NEWUSER) chroot launcher & daemon supervisor in C for isolated FairPlay decrypt helpers — PTY log streaming, TCP port readiness checks & graceful auto-restart.",
+        zh: "纯 C 编写的轻量级免 Root Linux User Namespace (CLONE_NEWUSER) chroot 启动器与进程监管器：专为隔离运行 FairPlay 解密辅助进程设计，支持 PTY 日志流、端口就绪探针与优雅热重启。"
+      },
+      {
+        order: 14,
+        name: "reverse_engineering",
+        category: "research",
+        lang: "HTML · Cookbook",
+        stars: 19,
+        repo: "https://github.com/overkazaf/reverse_engineering",
+        site: "https://overkazaf.github.io/reverse_engineering/",
+        tags: ["Cookbook", "DRM", "Android Native", "VMP", "Exploitation", "Frida"],
+        en: "Comprehensive reverse engineering field manual & interactive cookbooks covering DRM internals, Android native VMP & hardening, Frida/eBPF runtime tracing, and binary exploitation workflows.",
+        zh: "系统化逆向工程实战 Cookbook：涵盖流媒体 DRM 内部机制、Android Native VMP 与加固对抗、Frida/eBPF 动态追踪以及二进制漏洞利用方法论。"
+      },
+      {
+        order: 15,
+        name: "blogs",
+        category: "research",
+        lang: "Hugo · Blog",
+        stars: 2,
+        repo: "https://github.com/overkazaf/blogs",
+        site: "https://overkazaf.github.io/blogs/",
+        tags: ["+5 Blog", "Widevine L1", "PlayReady SL3000", "RP2350", "TrustZone", "Mobile Risk Control"],
+        en: "+5 Security Research blog — 25+ primary technical investigations into Widevine L1/L3, PlayReady SL3000, RP2350 hardware DRM, ARM TrustZone EL0→EL3, OLLVM deobfuscation, and mobile risk-control signatures.",
+        zh: "+5 Security Research 安全研究博客：25+ 篇一手深度长文，系统拆解 Widevine L1/L3、PlayReady SL3000、RP2350 硬件 DRM、ARM TrustZone EL0→EL3、OLLVM 反混淆与移动端风控签名。"
+      },
+      {
+        order: 16,
+        name: "share-slides",
+        category: "research",
+        lang: "HTML · Slides",
+        stars: 0,
+        repo: "https://github.com/overkazaf/share-slides",
+        site: "https://overkazaf.github.io/share-slides/",
+        tags: ["Tech Talks", "Slides", "Speaker Notes", "[A]-Grade Audit", "Agent Architecture"],
+        en: "Technical talk slide decks paired with verbatim speaker scripts and [A]-tier primary-source verification notes (NOTES.md) — every assertion backed by auditable first-hand evidence.",
+        zh: "技术分享合集：包含在线 Slides、逐页完整讲稿以及每条断言背后的 [A] 级一手事实核查笔记（NOTES.md），只放读者可自行复现核验的一手事实。"
+      }
+    ];
+
+    const POSTS = [
+      {
+        tag: "symex",
+        date: "2026-10-03",
+        url: "https://overkazaf.github.io/blogs/posts/ponce4ghidra-symbolic-execution-crackme/",
+        en: "Ponce4Ghidra Symbolic Execution in Action: Solving Crackme & 19-Byte License Keys",
+        zh: "右键点两下，密码就出来了 — Ponce4Ghidra 符号执行实战：从 crackme 到 19 字节 license key"
+      },
+      {
+        tag: "hw-drm",
+        date: "2026-09-30",
+        url: "https://overkazaf.github.io/blogs/posts/rp2350-diy-audio-drm-from-scratch/",
+        en: "Building & Attacking a Complete Hardware Audio DRM Prototype on RP2350",
+        zh: "用 RP2350 从零搭建一个音频 DRM 系统（密钥分层 + TrustZone-M + 8 种攻击自评）"
+      },
+      {
+        tag: "mobile",
+        date: "2026-08-26",
+        url: "https://overkazaf.github.io/blogs/posts/pinduoduo-libpdd-secure-antitoken-evidence-boundaries/",
+        en: "Inside PDD libpdd_secure.so Anti-Token: Telemetry & Client-Side Evidence Boundaries",
+        zh: "拆开 anti-token 以后 — 拼多多 libpdd_secure.so 历史样本中的环境记录与服务端盲区"
+      },
+      {
+        tag: "mobile",
+        date: "2026-08-26",
+        url: "https://overkazaf.github.io/blogs/posts/meituan-mtgsig-dfp-risk-control-boundaries/",
+        en: "Dissecting Meituan mtgsig: Call-Chain Recovery, Hardening & Risk Control Boundaries",
+        zh: "签名过了，订单就安全吗 — 拆解美团 mtgsig：调用链还原、加固架构与算法边界"
+      },
+      {
+        tag: "drm",
+        date: "2026-08-24",
+        url: "https://overkazaf.github.io/blogs/posts/playready-pro-license-sl3000-deep-dive/",
+        en: "PlayReady SL3000 Deep Dive: Byte-Level PSSH, PRO/WRMHEADER, Certificates & TEE",
+        zh: "一段 UTF-16 XML 凭什么管住 4K？PlayReady SL3000 套娃式信任链深度剖析"
+      },
+      {
+        tag: "drm",
+        date: "2026-08-24",
+        url: "https://overkazaf.github.io/blogs/posts/widevine-pssh-license-l1-deep-dive/",
+        en: "Widevine PSSH to OEMCrypto L1: Reconstructing the Complete CENC Trust Chain",
+        zh: "有了 PSSH 还是拿不到 Key，从 L3 到 OEMCrypto L1 有多远 — Widevine 完整信任链还原"
+      },
+      {
+        tag: "deobf",
+        date: "2026-06-05",
+        url: "https://overkazaf.github.io/blogs/posts/ollvm-deobfuscation-engineering/",
+        en: "All Branches Lead to One Switch: Engineering OLLVM CFF/BCF/MBA Deobfuscation",
+        zh: "所有分支都指向同一个 switch，然后呢 — OLLVM 三大混淆 Pass 工程原理与去混淆实战"
+      },
+      {
+        tag: "tee",
+        date: "2026-05-09",
+        url: "https://overkazaf.github.io/blogs/posts/arm-trustzone-el0-to-el3-attack-chain-anatomy/",
+        en: "Four Exception Levels, Four Exploit Chains: ARM TrustZone EL0 → EL3 Anatomy",
+        zh: "四层特权，四条链，一个目标 — ARM TrustZone EL0 → EL3 提权攻击链解剖"
+      }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    let currentLang = params.get("lang") === "zh"
+      ? "zh"
+      : (params.get("lang") === "en" ? "en" : (localStorage.getItem("0xaf_lang") || "en"));
+    let activeCategory = "all";
+    let searchQuery = "";
+    let sortMode = "curated";
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function getCategoryMeta(catId) {
+      return CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById("catTabs");
+      wrap.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === "all"
+          ? PROJECTS.length
+          : PROJECTS.filter(p => p.category === cat.id).length;
+        const label = currentLang === "zh" ? cat.zh : cat.en;
+        const isActive = activeCategory === cat.id ? "active" : "";
+        return `<button type="button" role="tab" class="cat-tab ${isActive}" data-cat="${cat.id}">
+          <span>${escapeHtml(label)}</span>
+          <span class="cat-count">${count}</span>
+        </button>`;
+      }).join("");
+
+      wrap.querySelectorAll(".cat-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.getAttribute("data-cat");
+          renderTabs();
+          renderProjects();
+        });
+      });
+    }
+
+    function renderProjects() {
+      const t = I18N[currentLang];
+      const q = searchQuery.trim().toLowerCase();
+
+      let list = PROJECTS.filter(p => {
+        if (activeCategory !== "all" && p.category !== activeCategory) return false;
+        if (!q) return true;
+        const hay = [
+          p.name,
+          p.lang,
+          p.en,
+          p.zh,
+          ...p.tags
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (sortMode === "stars") {
+        list = [...list].sort((a, b) => (b.stars - a.stars) || (a.order - b.order));
+      } else if (sortMode === "name") {
+        list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+      } else {
+        list = [...list].sort((a, b) => a.order - b.order);
+      }
+
+      document.getElementById("resultCounter").textContent = t.showing_fmt(list.length, PROJECTS.length);
+
+      const grid = document.getElementById("projectsGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state">${escapeHtml(t.empty_msg)}</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const catMeta = getCategoryMeta(p.category);
+        const catName = currentLang === "zh" ? catMeta.zh : catMeta.en;
+        const desc = currentLang === "zh" ? p.zh : p.en;
+        const colabBtn = p.colab
+          ? `<a class="card-btn card-btn-repo" href="${escapeHtml(p.colab)}" target="_blank" rel="noopener" style="flex:0.65">Colab ↗</a>`
+          : "";
+
+        return `<article class="project-card" id="proj-${escapeHtml(p.name)}">
+          <div class="card-top">
+            <div class="card-meta-row">
+              <span class="cat-badge ${catMeta.badgeClass}">${escapeHtml(catName)}</span>
+              <span class="star-pill" title="GitHub Stars"><span class="star-ico">★</span> <span>${p.stars}</span></span>
+            </div>
+            <div class="card-title-row">
+              <h3 class="card-title"><a href="${escapeHtml(p.repo)}" target="_blank" rel="noopener" style="color:inherit">${escapeHtml(p.name)}</a></h3>
+              <span class="card-lang">${escapeHtml(p.lang)}</span>
+            </div>
+            <p class="card-desc">${escapeHtml(desc)}</p>
+            <div class="tag-list">
+              ${p.tags.map(tag => `<button type="button" class="tag-chip" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`).join("")}
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="card-btn card-btn-site" href="${escapeHtml(p.site)}" target="_blank" rel="noopener">${escapeHtml(t.btn_site)}</a>
+            <a class="card-btn card-btn-repo" href="${escapeHtml(p.repo)}" target="_blank" rel="noopener">${escapeHtml(t.btn_repo)}</a>
+            ${colabBtn}
+          </div>
+        </article>`;
+      }).join("");
+
+      grid.querySelectorAll(".tag-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const val = chip.getAttribute("data-tag");
+          const input = document.getElementById("searchInput");
+          input.value = val;
+          searchQuery = val;
+          activeCategory = "all";
+          renderTabs();
+          renderProjects();
+        });
+      });
+    }
+
+    function renderPosts() {
+      const listEl = document.getElementById("postList");
+      listEl.innerHTML = POSTS.map(post => {
+        const title = currentLang === "zh" ? post.zh : post.en;
+        return `<a class="post-item" href="${escapeHtml(post.url)}" target="_blank" rel="noopener">
+          <div class="post-left">
+            <span class="post-tag">${escapeHtml(post.tag)}</span>
+            <span class="post-title">${escapeHtml(title)}</span>
+          </div>
+          <span class="post-date">${escapeHtml(post.date)}</span>
+        </a>`;
+      }).join("");
+    }
+
+    function applyLanguage() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      document.getElementById("langToggle").textContent = t.lang_btn;
+      document.getElementById("searchInput").placeholder = t.search_placeholder;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+
+      renderTabs();
+      renderProjects();
+      renderPosts();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    async function hydrateGitHubStars() {
+      try {
+        const cacheKey = "0xaf_stars_v1";
+        const cached = sessionStorage.getItem(cacheKey);
+        let starMap = null;
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Date.now() - parsed.ts < 15 * 60 * 1000) {
+            starMap = parsed.map;
+          }
+        }
+        if (!starMap) {
+          const resp = await fetch("https://api.github.com/users/overkazaf/repos?per_page=100");
+          if (!resp.ok) return;
+          const repos = await resp.json();
+          starMap = {};
+          repos.forEach(r => {
+            if (r && r.name && typeof r.stargazers_count === "number") {
+              starMap[r.name] = r.stargazers_count;
+            }
+          });
+          sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), map: starMap }));
+        }
+        let total = 0;
+        PROJECTS.forEach(p => {
+          if (typeof starMap[p.name] === "number") {
+            p.stars = starMap[p.name];
+          }
+          total += p.stars;
+        });
+        document.getElementById("totalStarsVal").textContent = String(total);
+        renderProjects();
+      } catch (_) {
+        // Keep static baseline fallback silently
+      }
+    }
+
+    // Event bindings
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "zh" : "en";
+      localStorage.setItem("0xaf_lang", currentLang);
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", currentLang);
+      window.history.replaceState({}, "", url);
+      applyLanguage();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderProjects();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      sortMode = e.target.value;
+      renderProjects();
+    });
+
+    document.getElementById("wechatBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("_0xAF_");
+      } catch (_) {}
+      showToast(I18N[currentLang].copied_wechat);
+    });
+
+    document.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetName = btn.getAttribute("data-jump");
+        activeCategory = "all";
+        searchQuery = "";
+        document.getElementById("searchInput").value = "";
+        renderTabs();
+        renderProjects();
+        const card = document.getElementById(`proj-${targetName}`);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.classList.add("pulse-highlight");
+          setTimeout(() => card.classList.remove("pulse-highlight"), 2000);
+        }
+      });
+    });
+
+    window.addEventListener("keydown", e => {
+      const input = document.getElementById("searchInput");
+      if ((e.key === "/" && document.activeElement !== input) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
+        e.preventDefault();
+        input.focus();
+        input.select();
+      } else if (e.key === "Escape") {
+        searchQuery = "";
+        activeCategory = "all";
+        input.value = "";
+        input.blur();
+        renderTabs();
+        renderProjects();
+      }
+    });
+
+    // Initial total stars from baseline
+    document.getElementById("totalStarsVal").textContent = String(
+      PROJECTS.reduce((acc, p) => acc + p.stars, 0)
+    );
+    applyLanguage();
+    hydrateGitHubStars();
+  </script>
+</body>
+</html>

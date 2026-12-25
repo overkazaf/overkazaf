@@ -1,298 +1,163 @@
 <div align="center">
 
-<a href="https://overkazaf.github.io/blogs/"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=1000&color=58A6FF&center=true&vCenter=true&multiline=true&random=false&width=620&height=80&lines=0xaf+%E2%94%82+Security+Researcher;Breaking+DRM+%C2%B7+Reversing+Android+%C2%B7+Building+Tools" alt="Typing SVG" /></a>
+**[English](./README.md)** · [简体中文](./README_CN.md) · [Interactive Portfolio Hub ↗](https://overkazaf.github.io/overkazaf/) · [+5 Security Blog ↗](https://overkazaf.github.io/blogs/)
 
-<br/>
+<a href="https://overkazaf.github.io/overkazaf/"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&duration=2800&pause=900&color=58A6FF&center=true&vCenter=true&multiline=true&random=false&width=760&height=80&lines=0xaf+(%E8%BF%B0%E8%80%8C)+%E2%94%82+Reverse+Engineer+%26+Security+Tool+Builder;Ghidra+Program+Analysis+%C2%B7+Android+RE+%C2%B7+DRM+%C2%B7+AI+Security+Agents" alt="0xaf (述而) — Security Researcher" /></a>
 
-**DRM Engineer at [NetEase](https://www.netease.com) · Previously [Alibaba Cloud](https://www.alibabacloud.com)**
+**DRM & Security Researcher at [NetEase](https://www.netease.com) · Previously [Alibaba Cloud](https://www.alibabacloud.com) & Acxiom**
 
-[![Blog](https://img.shields.io/badge/Blog-overkazaf.github.io-0d1117?style=flat-square&logo=hugo&logoColor=58a6ff)](https://overkazaf.github.io/blogs/)
-[![GitHub followers](https://img.shields.io/github/followers/overkazaf?label=Follow&style=flat-square&logo=github&color=0d1117&logoColor=58a6ff)](https://github.com/overkazaf)
-[![Profile Views](https://komarev.com/ghpvc/?username=overkazaf&style=flat-square&color=0d1117&label=Visitors)](https://github.com/overkazaf)
+[![Portfolio](https://img.shields.io/badge/Portfolio-overkazaf.github.io%2Foverkazaf-0d1117?style=flat-square&logo=githubpages&logoColor=58a6ff)](https://overkazaf.github.io/overkazaf/)
+[![Blog](https://img.shields.io/badge/Blog-+5_Security_Research-0d1117?style=flat-square&logo=hugo&logoColor=58a6ff)](https://overkazaf.github.io/blogs/)
+[![Cookbook](https://img.shields.io/badge/Cookbook-RE_Field_Manual-0d1117?style=flat-square&logo=bookstack&logoColor=3fb950)](https://overkazaf.github.io/reverse_engineering/)
+[![Talks](https://img.shields.io/badge/Talks-Verifiable_Slides-0d1117?style=flat-square&logo=googleslides&logoColor=d2a8ff)](https://overkazaf.github.io/share-slides/)
+[![Email](https://img.shields.io/badge/Email-overkazaf%40gmail.com-0d1117?style=flat-square&logo=gmail&logoColor=ea4335)](mailto:overkazaf@gmail.com)
+[![WeChat](https://img.shields.io/badge/WeChat-__0xAF__-0d1117?style=flat-square&logo=wechat&logoColor=07c160)](#0x05--contact--disclaimer)
+[![Followers](https://img.shields.io/github/followers/overkazaf?label=Follow&style=flat-square&logo=github&color=0d1117&logoColor=58a6ff)](https://github.com/overkazaf)
+[![Visitors](https://komarev.com/ghpvc/?username=overkazaf&style=flat-square&color=0d1117&label=Visitors)](https://github.com/overkazaf)
 
 </div>
 
 ---
 
-```
-0xaf@re-lab:~$ whoami
-```
+### `0x00` · Researcher Bio & Focus Areas
 
-> Security engineer. 10+ years reversing DRM systems, Android app protections, and low-level binary obfuscation.
-> I break content protection stacks (Widevine · FairPlay · PlayReady), reverse mobile security at scale
-> (MetaSec · MTGSig · SecurityGuard), and build offensive tooling that bridges static analysis and runtime instrumentation.
-
-```
-0xaf@re-lab:~$ cat /etc/career
+```text
+0xaf@re-lab:~$ whoami && cat /etc/career
+0xaf (述而 / +5) — Reverse Engineer · Binary Analysis Researcher · Systems & AI Tool Builder
 ECUST → BUAA → Acxiom → Alibaba Cloud → NetEase (current)
 ```
 
----
+> **10+ years** reversing commercial DRM stacks, hardened mobile binaries, and low-level execution environments — and building open-source offensive/defensive analysis workbenches that bridge **static compiler IR**, **symbolic execution**, **runtime instrumentation**, and **domain-distilled LLMs**.
 
-### `0x00` Exploit Surface
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-```
-┌─── DRM & Content Protection ───┐
-│                                │
-│  Widevine L1/L3                │
-│  FairPlay + KSM                │
-│  PlayReady SL3000              │
-│  Netflix MSL Protocol          │
-│  Chrome CDM Internals          │
-│  Whitebox Crypto · HDCP        │
-│                                │
-└────────────────────────────────┘
-```
-
-</td>
-<td width="50%" valign="top">
-
-```
-┌─── Mobile Reverse Engineering ─┐
-│                                │
-│  Douyin MetaSec (6-god sigs)   │
-│  Meituan MTGSig                │
-│  Taobao SecurityGuard          │
-│  PDD libpdd_secure             │
-│  Xiaohongshu Shield            │
-│  APK Hardening (24 vendors)    │
-│                                │
-└────────────────────────────────┘
-```
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-```
-┌─── Offensive Tooling ──────────┐
-│                                │
-│  Frida Instrumentation         │
-│  Ghidra Scripting              │
-│  OLLVM Deobfuscation           │
-│  Symbolic Execution            │
-│  Native VMP Analysis           │
-│  unidbg Emulation              │
-│                                │
-└────────────────────────────────┘
-```
-
-</td>
-<td width="50%" valign="top">
-
-```
-┌─── Low-Level Systems ──────────┐
-│                                │
-│  ARM TrustZone (EL0→EL3)      │
-│  TEE Security                  │
-│  MITM Infrastructure           │
-│  Device Fingerprinting         │
-│  SVC Syscall Protection        │
-│  eBPF Tracing                  │
-│                                │
-└────────────────────────────────┘
-```
-
-</td>
-</tr>
-</table>
+- 🛡️ **Binary Analysis & Deobfuscation** — OLLVM/Tigress control-flow deflattening via emulation, Z3-proven Mixed Boolean-Arithmetic (MBA) simplification, opaque predicate elimination, native VMP bytecode tracing, and binary taint/symbolic execution (`angr` · Z3 · Unicorn).
+- 🧩 **Ghidra Program Analysis Suite** — Full-spectrum Ghidra 11.x extensions spanning High P-Code SSA dataflow, `-fno-rtti` stripped C++ struct/vtable reconstruction, hybrid SSA + VEX/Z3 CWE vulnerability scanning (SARIF CI/CD), interactive constraint solving, and automated AFL++/libFuzzer harness synthesis.
+- 📱 **Mobile/Android Unpacking, DRM & MITM Traffic Engineering** — Content protection internals (**Widevine L1/L3 · FairPlay + KSM · PlayReady SL3000 · ARM TrustZone EL0→EL3 · RP2350 TrustZone-M**), 24-vendor commercial APK unpacking (`Memory` / `Frida` / `eBPF`), signature/risk-control analysis (`MetaSec` · `MTGSig` · `SecurityGuard` · `libpdd_secure` · `Shield`), and LLM-ready MITM replay tooling.
+- 🤖 **AI Agents & LLM Distillation for Security** — Multi-seat routed terminal RE/CTF agents (`planner` / `executor` / `researcher`) and domain LoRA distillation (`GLM-5.4` 754B → `Qwen4-35B-A3B` via Unsloth GGUF Packed training) for zero-hallucination ELF `.so` ABI contract analysis and deterministic Frida 17 instrumentation.
+- ⚙️ **Systems & Rust Developer Tooling** — GPU-accelerated (`wgpu`) ~82K-LOC Rust AI-native terminal emulator with agent supervision, zero-dependency custom ELF dynamic linkers in C, and rootless Linux user-namespace (`CLONE_NEWUSER`) process sandboxes.
 
 ---
 
-### `0x01` Featured Project
+### `0x01` · End-to-End Ghidra Binary Analysis Pipeline
 
-<div align="center">
-
-[![D810G](https://img.shields.io/badge/🛡️_D810G-Ghidra_Deobfuscation_Framework-58a6ff?style=for-the-badge&logo=github)](https://github.com/overkazaf/D810G)
-
-**The most comprehensive open-source deobfuscation toolkit for Ghidra**
-
-[![Stars](https://img.shields.io/github/stars/overkazaf/D810G?style=flat-square&color=58a6ff)](https://github.com/overkazaf/D810G)
-[![Tests](https://img.shields.io/badge/tests-201_passed-brightgreen?style=flat-square)](https://github.com/overkazaf/D810G)
-[![Rules](https://img.shields.io/badge/MBA_rules-60-blue?style=flat-square)](https://github.com/overkazaf/D810G)
-[![Arch](https://img.shields.io/badge/arch-x86__64_|_ARM64_|_ARM32-orange?style=flat-square)](https://github.com/overkazaf/D810G)
-[![Docs](https://img.shields.io/badge/docs-GitHub_Pages-0d1117?style=flat-square)](https://overkazaf.github.io/D810G/)
-
-</div>
-
-```
-┌─ D810G ──────────────────────────────────────────────────────────────┐
-│                                                                      │
-│  OLLVM/Tigress CFF Deflattening  ·  60 MBA Rules (Z3-verified)      │
-│  Opaque Predicates (standard + number theory)  ·  BCF Removal        │
-│  Dead Code Elimination  ·  String Decryption (XOR/RC4/multi-byte)    │
-│  VM Devirtualization + Bytecode Tracing  ·  6-Pass Auto Pipeline     │
-│  Standalone CLI + Interactive Editor  ·  Ghidra Plugin + Analyzer    │
-│                                                                      │
-│  $ d810g cli simplify "(x | y) - (x & y)"                           │
-│    → (x ^ y)  [Z3 verified, rule: mba_xor_1]                        │
-│                                                                      │
-└──────────────────────────────────────────────────────────────────────┘
+```text
+  Hardened / Stripped Binary (ELF · PE · Mach-O · Android JNI .so · Raw Firmware)
+        │
+        ├──► [1] D810G              Deflatten OLLVM/Tigress CFF + 96 Z3-verified MBA rules + VM/string recovery
+        ├──► [2] Structor4Ghidra    Reconstruct interprocedural C structs, unions & stripped (-fno-rtti) C++ vtables
+        ├──► [3] VulnHunter4Ghidra  Audit memory/taint CWEs via Hybrid High P-Code SSA + angr VEX/Z3 (SARIF 2.1.0)
+        ├──► [4] Ponce4Ghidra       Steer symbolic paths (Find/Avoid) & solve multi-input Z3 constraints in-UI
+        └──► [5] FuzzGen4Ghidra     Synthesize ready-to-compile AFL++ / libFuzzer + Android NDK JNI harnesses
 ```
 
 ---
 
-### `0x02` Arsenal
+### `0x02` · Flagship Open-Source Matrix
 
-<table>
-<tr>
-<td width="50%" valign="top">
+> 💡 Browse, search, and filter all **16 original public projects** interactively at **[overkazaf.github.io/overkazaf](https://overkazaf.github.io/overkazaf/)**.
 
-**[D810G](https://github.com/overkazaf/D810G)** ![](https://img.shields.io/github/stars/overkazaf/D810G?style=flat-square&label=⭐&color=0d1117)
-```
-Ghidra deobfuscation framework. 201 tests,
-60 MBA rules, OLLVM/Tigress/BCF/strings/VM.
-Java plugin + Python engine + CLI.
-```
+#### 🛡️ 1. Ghidra Binary Analysis & Deobfuscation Suite
 
-</td>
-<td width="50%" valign="top">
+| Project | Stack | Technical Punchline | Links |
+| :--- | :---: | :--- | :---: |
+| **[D810G](https://github.com/overkazaf/D810G)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/D810G?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/D810G) | `Python` `Java`<br/>`Z3` `Unicorn` | Comprehensive Ghidra deobfuscation framework: OLLVM/Tigress CFF deflattening, **96 Z3-proven MBA rules**, opaque predicates, BCF removal, string decryption & VM devirtualization (`398 tests`, CLI + Plugin). | [Repo](https://github.com/overkazaf/D810G)<br/>[Docs / Live Site](https://overkazaf.github.io/D810G/) |
+| **[VulnHunter4Ghidra](https://github.com/overkazaf/VulnHunter4Ghidra)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/VulnHunter4Ghidra?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/VulnHunter4Ghidra) | `Python` `Java`<br/>`P-Code` `angr` | Hybrid **High P-Code SSA + angr VEX/Z3** binary taint workbench & stateful CWE scanner (UAF, Double Free, Int Overflow, Stack OOB) for `ELF/PE/Mach-O/.so/firmware` with **SARIF 2.1.0** CI/CD gating. | [Repo](https://github.com/overkazaf/VulnHunter4Ghidra)<br/>[Docs / Live Site](https://overkazaf.github.io/VulnHunter4Ghidra/) |
+| **[Structor4Ghidra](https://github.com/overkazaf/Structor4Ghidra)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/Structor4Ghidra?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/Structor4Ghidra) | `Java 21`<br/>`Ghidra 11.4+` | Zero-dependency interprocedural struct, union, strided array & **`-fno-rtti` stripped C++ vtable/class** reconstruction workbench across all SLEIGH CPUs (no 4 KB cutoff, headless `.h`/JSON export). | [Repo](https://github.com/overkazaf/Structor4Ghidra)<br/>[Docs / Live Site](https://overkazaf.github.io/Structor4Ghidra/) |
+| **[FuzzGen4Ghidra](https://github.com/overkazaf/FuzzGen4Ghidra)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/FuzzGen4Ghidra?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/FuzzGen4Ghidra) | `Python` `Java`<br/>`angr` `AFL++` | Automated fuzzing harness generator for Ghidra: 4-axis target scoring, decompiler parameter recovery, synthesized `JNIEnv`/`JavaVM` stubs, load-bias local symbol calls & **AFL++ / libFuzzer / NDK** bundles. | [Repo](https://github.com/overkazaf/FuzzGen4Ghidra)<br/>[Docs / Live Site](https://overkazaf.github.io/FuzzGen4Ghidra/) |
+| **[Ponce4Ghidra](https://github.com/overkazaf/Ponce4Ghidra)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/Ponce4Ghidra?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/Ponce4Ghidra) | `Python` `Java`<br/>`angr` `Z3` | Interactive symbolic execution & taint plugin for Ghidra: symbolize `argv`/args/registers/memory, mark Find/Avoid targets directly in Decompiler/Listing, and enumerate multi-solution Z3 inputs. | [Repo](https://github.com/overkazaf/Ponce4Ghidra)<br/>[Docs / Live Site](https://overkazaf.github.io/Ponce4Ghidra/) |
 
-**[Ponce4Ghidra](https://github.com/overkazaf/Ponce4Ghidra)** ![](https://img.shields.io/github/stars/overkazaf/Ponce4Ghidra?style=flat-square&label=⭐&color=0d1117)
-```
-Symbolic execution plugin for Ghidra.
-Taint analysis & constraint solving.
-```
+#### 📱 2. Android Unpacking, MITM & Embedded RE Systems
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+| Project | Stack | Technical Punchline | Links |
+| :--- | :---: | :--- | :---: |
+| **[unpack](https://github.com/overkazaf/unpack)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/unpack?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/unpack) | `Python` `Frida`<br/>`eBPF` `DEX` | Automated Android unpacker (`scan → dump → repair → verify`): **24 commercial packer vendors**, 3 runtime engines (`/proc/pid/mem`, Frida w/ 7 anti-detect bypasses, `libart.so` eBPF uprobes) & 7-step DEX repair. | [Repo](https://github.com/overkazaf/unpack)<br/>[Docs / Live Site](https://overkazaf.github.io/unpack/) |
+| **[cap](https://github.com/overkazaf/cap)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/cap?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/cap) | `Go` `Wails`<br/>`Svelte` | MITM proxy built for reverse engineering: LLM-ready JSONL telemetry, signature algorithm inference, **JADX Retrofit/OkHttp source-line correlation**, schema-less Protobuf decoding & 5-language replay codegen. | [Repo](https://github.com/overkazaf/cap)<br/>[Docs / Live Site](https://overkazaf.github.io/cap/) |
+| **[qwen4-distill-frida17](https://github.com/overkazaf/qwen4-distill-frida17)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/qwen4-distill-frida17?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/qwen4-distill-frida17) | `Jupyter` `Unsloth`<br/>`Frida 17` `GGUF` | Distilling `.so` static ABI/offset contract analysis + **Frida 17** dynamic probes from `GLM-5.4` (754B) into `Qwen4-35B-A3B` on Colab L4 (24GB) & offline MacBook Pro M5 (32GB `llama.cpp` SSD Engram offload). | [Repo](https://github.com/overkazaf/qwen4-distill-frida17)<br/>[Docs / Live Site](https://overkazaf.github.io/qwen4-distill-frida17/) |
+| **[mini_rootfs](https://github.com/overkazaf/mini_rootfs)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/mini_rootfs?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/mini_rootfs) | `C` `ELF`<br/>`Linker` | Minimal Linux/Android rootfs builder & **~1,000-LOC zero-dependency custom ELF dynamic linker** in C (`PT_LOAD` `mmap`, symbol hash lookup, relocations & `.init_array`) for container-free embedded `.so` sandboxing. | [Repo](https://github.com/overkazaf/mini_rootfs)<br/>[Docs / Live Site](https://overkazaf.github.io/mini_rootfs/) |
 
-**[reverse_engineering](https://github.com/overkazaf/reverse_engineering)** ![](https://img.shields.io/github/stars/overkazaf/reverse_engineering?style=flat-square&label=⭐&color=0d1117)
-```
-RE cookbook — DRM, Android native, exploitation
-techniques, analysis workflows. The field manual.
-```
+#### 🤖 3. AI Security Agents & GPU Terminal Tooling
 
-</td>
-<td width="50%" valign="top">
+| Project | Stack | Technical Punchline | Links |
+| :--- | :---: | :--- | :---: |
+| **[rift](https://github.com/overkazaf/rift)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/rift?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/rift) | `Rust`<br/>`wgpu` `MCP` | ~82K-LOC GPU-accelerated AI-native cyberpunk terminal in Rust: OSC 133 command blocks, **Mission Control dock for AI coding agents**, policy autopilot, built-in MCP server, SSH manager, Time Warp rewind & 32 dev tools. | [Repo](https://github.com/overkazaf/rift)<br/>[Docs / Live Site](https://overkazaf.github.io/rift/) |
+| **[re-agent](https://github.com/overkazaf/re-agent)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/re-agent?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/re-agent) | `Go`<br/>`TypeScript` | Terminal-native reverse engineering & CTF agent: **planner / executor / researcher** model routing, 9 workflow modes, 24 built-in binary tools, live reasoning telemetry & radare2/Ghidra/JADX/Frida/unidbg integration. | [Repo](https://github.com/overkazaf/re-agent)<br/>[Docs / Live Site](https://overkazaf.github.io/re-agent/) |
 
-**[aria](https://github.com/overkazaf/aria)** ![](https://img.shields.io/github/stars/overkazaf/aria?style=flat-square&label=⭐&color=0d1117)
-```
-FairPlay DRM decrypt pipeline. KSM extraction,
-stream decryption, m3u8 repackaging.
-```
+#### 🎧 4. Audio Pipeline & Rootless Linux Sandboxing
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+| Project | Stack | Technical Punchline | Links |
+| :--- | :---: | :--- | :---: |
+| **[aria](https://github.com/overkazaf/aria)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/aria?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/aria) | `Python`<br/>`ALAC` `HTTP` | Lossless audio service & media research pipeline providing an HTTP API for AAC and **Hi-Res ALAC (24-bit/48kHz)** stream processing, FairPlay KSM decryption flow, and `m3u8` container repackaging. | [Repo](https://github.com/overkazaf/aria)<br/>[Docs / Live Site](https://overkazaf.github.io/aria/) |
+| **[sidecar](https://github.com/overkazaf/sidecar)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/sidecar?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/sidecar) | `C`<br/>`Linux Namespaces` | Lightweight **zero-root Linux user-namespace (`CLONE_NEWUSER`) chroot launcher** & daemon supervisor for FairPlay decrypt helpers — PTY log streaming, TCP port readiness checks, and graceful auto-restart. | [Repo](https://github.com/overkazaf/sidecar)<br/>[Docs / Live Site](https://overkazaf.github.io/sidecar/) |
 
-**[re-agent](https://github.com/overkazaf/re-agent)** ![](https://img.shields.io/github/stars/overkazaf/re-agent?style=flat-square&label=⭐&color=0d1117)
-```
-AI-powered terminal agent for RE and CTF.
-Go + LLM-driven binary analysis.
-```
+#### 📚 5. Research Cookbooks, Blog & Conference Slides
 
-</td>
-<td width="50%" valign="top">
-
-**[cap](https://github.com/overkazaf/cap)** ![](https://img.shields.io/github/stars/overkazaf/cap?style=flat-square&label=⭐&color=0d1117)
-```
-MITM proxy for mobile RE. Go + Svelte.
-Real-time traffic interception & analysis.
-```
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**[unpack](https://github.com/overkazaf/unpack)** ![](https://img.shields.io/github/stars/overkazaf/unpack?style=flat-square&label=⭐&color=0d1117)
-```
-Android unpacker. 24 commercial packer vendors.
-Automated deprotection pipeline.
-```
-
-</td>
-<td width="50%" valign="top">
-
-**[sidecar](https://github.com/overkazaf/sidecar)** ![](https://img.shields.io/github/stars/overkazaf/sidecar?style=flat-square&label=⭐&color=0d1117)
-```
-Rootless chroot launcher for FairPlay DRM
-decrypt on Linux. User namespace, PTY, zero root.
-```
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**[rift](https://github.com/overkazaf/rift)** ![](https://img.shields.io/github/stars/overkazaf/rift?style=flat-square&label=⭐&color=0d1117)
-```
-Cyberpunk terminal with AI, SSH, time travel,
-and 32 built-in dev tools. Pure Rust.
-```
-
-</td>
-<td width="50%" valign="top">
-</td>
-</tr>
-</table>
+| Project | Stack | Technical Punchline | Links |
+| :--- | :---: | :--- | :---: |
+| **[reverse_engineering](https://github.com/overkazaf/reverse_engineering)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/reverse_engineering?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/reverse_engineering) | `HTML`<br/>`Field Manual` | Battle-tested reverse engineering cookbooks covering **DRM internals, Android native VMP & hardening, Frida/eBPF tracing, and binary exploitation** workflows co-authored with Gemini & Claude Code. | [Repo](https://github.com/overkazaf/reverse_engineering)<br/>[Docs / Live Site](https://overkazaf.github.io/reverse_engineering/) |
+| **[blogs](https://github.com/overkazaf/blogs)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/blogs?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/blogs) | `Hugo`<br/>`25+ Deep Dives` | **+5 Security Research** — Long-form primary investigations into Widevine L1/L3, PlayReady SL3000, RP2350 hardware DRM, ARM TrustZone EL0→EL3, OLLVM deobfuscation, and mobile risk-control signatures. | [Repo](https://github.com/overkazaf/blogs)<br/>[Docs / Live Site](https://overkazaf.github.io/blogs/) |
+| **[share-slides](https://github.com/overkazaf/share-slides)**<br/>[![Stars](https://img.shields.io/github/stars/overkazaf/share-slides?style=flat-square&color=58a6ff&labelColor=0d1117)](https://github.com/overkazaf/share-slides) | `HTML`<br/>`[A]-Grade Notes` | Technical talk decks paired with **verbatim speaker scripts and `[A]`-tier primary-source verification notes** (`NOTES.md`) — every claim backed by auditable first-hand evidence. | [Repo](https://github.com/overkazaf/share-slides)<br/>[Docs / Live Site](https://overkazaf.github.io/share-slides/) |
 
 ---
 
-### `0x03` Dispatches from the Lab
+### `0x03` · Dispatches from the Lab
 
+```text
+0xaf@re-lab:~$ tail -n 8 /var/log/research.log
 ```
-0xaf@re-lab:~$ tail -f /var/log/research.log
-```
 
-| tag | post | date |
-|:---:|------|-----:|
-| `re` | [Ponce4Ghidra 符号执行实战](https://overkazaf.github.io/blogs/posts/ponce4ghidra-symbolic-execution-crackme/) | `2026-10-03` |
-| `hw` | [用 RP2350 从零搭建一个 DRM 系统](https://overkazaf.github.io/blogs/posts/rp2350-diy-audio-drm-from-scratch/) | `2026-09-30` |
-| `re` | [PDD libpdd_secure Anti-Token](https://overkazaf.github.io/blogs/posts/pinduoduo-libpdd-secure-antitoken-evidence-boundaries/) | `2026-08-26` |
-| `re` | [美团 MTGSig DFP Risk Control](https://overkazaf.github.io/blogs/posts/meituan-mtgsig-dfp-risk-control-boundaries/) | `2026-08-26` |
-| `drm` | [PlayReady SL3000 Deep Dive](https://overkazaf.github.io/blogs/posts/playready-pro-license-sl3000-deep-dive/) | `2026-08-24` |
-| `drm` | [Widevine PSSH & L1 Deep Dive](https://overkazaf.github.io/blogs/posts/widevine-pssh-license-l1-deep-dive/) | `2026-08-24` |
+| Domain | Research Post | Date |
+| :---: | :--- | :---: |
+| `symex` | [Ponce4Ghidra Symbolic Execution in Action: From Crackme to 19-Byte License Key](https://overkazaf.github.io/blogs/posts/ponce4ghidra-symbolic-execution-crackme/) | `2026-10-03` |
+| `hw-drm` | [Building & Attacking a Complete Hardware Audio DRM System from Scratch on RP2350](https://overkazaf.github.io/blogs/posts/rp2350-diy-audio-drm-from-scratch/) | `2026-09-30` |
+| `mobile` | [Inside PDD `libpdd_secure.so` Anti-Token: Telemetry & Client-Side Evidence Boundaries](https://overkazaf.github.io/blogs/posts/pinduoduo-libpdd-secure-antitoken-evidence-boundaries/) | `2026-08-26` |
+| `mobile` | [Dissecting Meituan `mtgsig`: Call-Chain Recovery, Hardening Architecture & Risk Boundaries](https://overkazaf.github.io/blogs/posts/meituan-mtgsig-dfp-risk-control-boundaries/) | `2026-08-26` |
+| `drm` | [PlayReady SL3000 Deep Dive: Byte-Level PSSH, PRO/WRMHEADER, Certificate Chains & TEE](https://overkazaf.github.io/blogs/posts/playready-pro-license-sl3000-deep-dive/) | `2026-08-24` |
+| `drm` | [Widevine PSSH to OEMCrypto L1: Reconstructing the Complete CENC/MediaDrm Trust Chain](https://overkazaf.github.io/blogs/posts/widevine-pssh-license-l1-deep-dive/) | `2026-08-24` |
+| `deobf` | [All Branches Lead to One Switch: Engineering OLLVM CFF/BCF/MBA Deobfuscation at Scale](https://overkazaf.github.io/blogs/posts/ollvm-deobfuscation-engineering/) | `2026-06-05` |
+| `tee` | [Four Exception Levels, Four Exploit Chains: ARM TrustZone EL0 → EL3 Privilege Escalation](https://overkazaf.github.io/blogs/posts/arm-trustzone-el0-to-el3-attack-chain-anatomy/) | `2026-05-09` |
 
-**[→ all 25 posts](https://overkazaf.github.io/blogs/)**
+**[→ Read all 25+ technical posts on +5 Security Research](https://overkazaf.github.io/blogs/)** · **[→ Explore the RE Field Manual](https://overkazaf.github.io/reverse_engineering/)** · **[→ Browse Conference Slides](https://overkazaf.github.io/share-slides/)**
 
 ---
 
-### `0x04` Loadout
+### `0x04` · Loadout & Activity
 
+![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
+![C](https://img.shields.io/badge/C%2FC%2B%2B-A8B9CC?style=flat-square&logo=c&logoColor=black)
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
-![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Java](https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Svelte](https://img.shields.io/badge/Svelte-FF3E00?style=flat-square&logo=svelte&logoColor=white)
 ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
 
-![Ghidra](https://img.shields.io/badge/Ghidra-bf360c?style=flat-square&logoColor=white)
-![Frida](https://img.shields.io/badge/Frida-ef6c00?style=flat-square&logoColor=white)
-![radare2](https://img.shields.io/badge/radare2-424242?style=flat-square&logoColor=white)
-![unidbg](https://img.shields.io/badge/unidbg-1565c0?style=flat-square&logoColor=white)
-![IDA Pro](https://img.shields.io/badge/IDA_Pro-4a148c?style=flat-square&logoColor=white)
-![Unicorn](https://img.shields.io/badge/Unicorn-333333?style=flat-square&logoColor=white)
-![Keystone](https://img.shields.io/badge/Keystone-555555?style=flat-square&logoColor=white)
-![Capstone](https://img.shields.io/badge/Capstone-666666?style=flat-square&logoColor=white)
+![Ghidra](https://img.shields.io/badge/Ghidra_11.x-bf360c?style=flat-square&logoColor=white)
+![angr](https://img.shields.io/badge/angr-8e24aa?style=flat-square&logoColor=white)
 ![Z3](https://img.shields.io/badge/Z3_Solver-1a73e8?style=flat-square&logoColor=white)
+![Frida](https://img.shields.io/badge/Frida_17-ef6c00?style=flat-square&logoColor=white)
+![eBPF](https://img.shields.io/badge/eBPF-f57f17?style=flat-square&logoColor=black)
+![Unicorn](https://img.shields.io/badge/Unicorn-333333?style=flat-square&logoColor=white)
+![Capstone](https://img.shields.io/badge/Capstone_%2F_Keystone-555555?style=flat-square&logoColor=white)
+![unidbg](https://img.shields.io/badge/unidbg-1565c0?style=flat-square&logoColor=white)
+![radare2](https://img.shields.io/badge/radare2-424242?style=flat-square&logoColor=white)
+![IDA Pro](https://img.shields.io/badge/IDA_Pro-4a148c?style=flat-square&logoColor=white)
 
-![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![ARM](https://img.shields.io/badge/ARM-0091BD?style=flat-square&logo=arm&logoColor=white)
+![Android](https://img.shields.io/badge/Android_Internals-3DDC84?style=flat-square&logo=android&logoColor=black)
+![ARM](https://img.shields.io/badge/ARM_TrustZone-0091BD?style=flat-square&logo=arm&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux_Kernel_%2F_ELF-FCC624?style=flat-square&logo=linux&logoColor=black)
+![Unsloth](https://img.shields.io/badge/Unsloth_%2F_llama.cpp-10b981?style=flat-square&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![QEMU](https://img.shields.io/badge/QEMU-FF6600?style=flat-square&logo=qemu&logoColor=white)
 
----
-
 <div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=overkazaf&show_icons=true&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9&ring_color=58a6ff" height="165" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=overkazaf&layout=compact&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&langs_count=8&hide=html,css,scss&exclude_repo=overkazaf" height="165" />
 
 <br/>
 
-<img src="https://streak-stats.demolab.com?user=overkazaf&hide_border=true&background=0D1117&ring=58a6ff&fire=58a6ff&currStreakLabel=58a6ff&sideLabels=c9d1d9&currStreakNum=c9d1d9&sideNums=c9d1d9&dates=6e7681" width="49%" />
+<img src="https://github-readme-stats.vercel.app/api?username=overkazaf&show_icons=true&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9&ring_color=58a6ff" height="165" alt="GitHub Stats" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=overkazaf&layout=compact&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&langs_count=8&hide=html,css,scss&exclude_repo=overkazaf" height="165" alt="Top Languages" />
+
+<br/>
+
+<img src="https://streak-stats.demolab.com?user=overkazaf&hide_border=true&background=0D1117&ring=58a6ff&fire=58a6ff&currStreakLabel=58a6ff&sideLabels=c9d1d9&currStreakNum=c9d1d9&sideNums=c9d1d9&dates=6e7681" width="49%" alt="GitHub Streak" />
 
 <br/>
 
@@ -306,9 +171,17 @@ and 32 built-in dev tools. Pure Rust.
 
 ---
 
+### `0x05` · Contact & Disclaimer
+
+- 🌐 **Portfolio Hub**: [https://overkazaf.github.io/overkazaf/](https://overkazaf.github.io/overkazaf/)
+- 📝 **Security Blog (`+5`)**: [https://overkazaf.github.io/blogs/](https://overkazaf.github.io/blogs/) ([RSS Feed](https://overkazaf.github.io/blogs/index.xml))
+- 📧 **Email**: [overkazaf@gmail.com](mailto:overkazaf@gmail.com)
+- 💬 **WeChat**: `_0xAF_` *(please include a brief note on your research topic or purpose when adding)*
+- ⚖️ **Research Ethics**: All open-source tooling and publications are developed strictly for academic research, defensive auditing, authorized testing, and software interoperability analysis.
+
 <div align="center">
 
-```
+```text
 0xaf@re-lab:~$ echo $MOTTO
 DRM systems don't break themselves.
 ```
