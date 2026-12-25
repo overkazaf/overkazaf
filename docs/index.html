@@ -3,102 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>0xaf (述而) // +5 Security Research — ~/overkazaf</title>
-  <meta name="description" content="Open-source security research arsenal of 0xaf (述而 // +5): DRM cryptanalysis, 5-stage Ghidra binary analysis pipeline, Android unpacking &amp; MITM, AI reverse-engineering agents, and Rust GPU tooling." />
-  <meta property="og:title" content="0xaf (述而) // +5 Security Research — ~/overkazaf" />
-  <meta property="og:description" content="16 public systems · 24 research papers · 194 cookbook chapters across DRM cryptanalysis, Ghidra SSA/Z3 program analysis, Android unpacking, AI RE agents, and Rust GPU tooling." />
+  <title>0xaf (述而) — Security Research &amp; Systems Engineering</title>
+  <meta name="description" content="0xaf (述而 / +5): Security research and open-source systems across binary deobfuscation, Ghidra program analysis, DRM &amp; mobile internals, RE agents, and Linux/Rust systems." />
+  <meta property="og:title" content="0xaf (述而) — Security Research &amp; Systems" />
+  <meta property="og:description" content="Open-source binary analysis systems, Ghidra extensions, mobile RE infrastructure, and primary security research." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://overkazaf.github.io/overkazaf/" />
   <meta name="theme-color" content="#0a0d10" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%230a0d10' stroke='%2350fa7b' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='21' fill='%2350fa7b'%3E+5%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%230a0d10' stroke='%2350fa7b' stroke-width='3'/%3E%3Ctext x='11' y='42' font-family='monospace' font-weight='700' font-size='26' fill='%2350fa7b'%3E+5%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" />
+  <script>
+    (function () {
+      var t = localStorage.getItem('pref-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      var p = new URLSearchParams(window.location.search).get('lang');
+      var l = p || localStorage.getItem('pref-lang') || 'en';
+      if (l !== 'zh' && l !== 'en') l = 'en';
+      document.documentElement.setAttribute('data-lang', l);
+      document.documentElement.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
+    })();
+  </script>
   <style>
-    /* ══════════════════════════════════════════════════════════════════════
-       +5 // terminal theme — Canonical Unified Design System
-       Extracted 1:1 from https://overkazaf.github.io/blogs/ (custom.css)
-       Phosphor-green (#50fa7b) on near-black (#0a0d10), CRT scanlines,
-       32px phosphor grid, monospace chrome, Paper Terminal light toggle.
-       ══════════════════════════════════════════════════════════════════════ */
-
+    /* +5 // terminal theme — Concise Editorial Specification */
     :root {
-      --gap: 24px;
-      --content-gap: 40px;
       --radius: 4px;
-      --nav-width: 1080px;
-      --main-width: 1040px;
-
+      --max-w: 880px;
       --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Consolas, "PingFang SC", "Noto Sans SC", monospace;
-      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
 
-      /* Light = "paper terminal" */
+      /* Light = Paper Terminal */
       --theme: #f4f1e8;
       --entry: #fbf9f3;
+      --surface: #efebdf;
       --primary: #1c2a22;
       --secondary: #3d4a42;
-      --tertiary: rgba(0, 135, 68, 0.10);
       --content: #2b332e;
-      --border: rgba(0, 110, 55, 0.22);
-      --code-bg: #ebe7da;
-      --code-block-bg: #10141a;
-
+      --text-dim: #6b7570;
+      --tertiary: rgba(0, 135, 68, 0.08);
+      --border: rgba(0, 110, 55, 0.20);
       --accent: #00874a;
-      --accent-dim: rgba(0, 135, 74, 0.55);
+      --accent-dim: rgba(0, 135, 74, 0.50);
       --accent-glow: transparent;
       --accent-cyan: #007a8a;
-      --accent-orange: #b35c00;
-      --accent-red: #c2253d;
-      --accent-green: #00874a;
-      --text-dim: #6b7570;
-      --surface-1: #efebdf;
-      --surface-2: #e6e1d2;
       --scanline: transparent;
-      --grid: rgba(0, 110, 55, 0.05);
+      --grid: rgba(0, 110, 55, 0.045);
     }
 
-    :root[data-theme="dark"],
-    html:not([data-theme="light"]) {
+    :root[data-theme="dark"] {
       --theme: #0a0d10;
       --entry: #0e1216;
+      --surface: #13181e;
       --primary: #e6edf3;
       --secondary: #a9b4be;
-      --tertiary: rgba(80, 250, 123, 0.08);
       --content: #c5ced6;
-      --border: rgba(80, 250, 123, 0.16);
-      --code-bg: #12171c;
-      --code-block-bg: #0d1115;
-
-      --accent: #50fa7b;
-      --accent-dim: rgba(80, 250, 123, 0.50);
-      --accent-glow: rgba(80, 250, 123, 0.35);
-      --accent-cyan: #8be9fd;
-      --accent-orange: #ffb86c;
-      --accent-red: #ff5577;
-      --accent-green: #50fa7b;
       --text-dim: #5d6b76;
-      --surface-1: #0f1418;
-      --surface-2: #151b21;
-      --scanline: rgba(255, 255, 255, 0.018);
-      --grid: rgba(80, 250, 123, 0.035);
+      --tertiary: rgba(80, 250, 123, 0.07);
+      --border: rgba(80, 250, 123, 0.15);
+      --accent: #50fa7b;
+      --accent-dim: rgba(80, 250, 123, 0.45);
+      --accent-glow: rgba(80, 250, 123, 0.30);
+      --accent-cyan: #8be9fd;
+      --scanline: rgba(255, 255, 255, 0.015);
+      --grid: rgba(80, 250, 123, 0.03);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 86px;
-    }
+    html { scroll-behavior: smooth; scroll-padding-top: 68px; }
 
     body {
       font-family: var(--font-body);
-      font-size: 15.5px;
-      line-height: 1.8;
-      letter-spacing: 0.01em;
+      font-size: 15px;
+      line-height: 1.72;
       color: var(--content);
       background-color: var(--theme);
       background-image:
@@ -107,63 +85,45 @@
       background-size: 32px 32px;
       background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      min-height: 100vh;
     }
 
-    /* CRT scanline overlay */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 9998;
-      background: repeating-linear-gradient(
-        to bottom,
-        var(--scanline) 0,
-        var(--scanline) 1px,
-        transparent 1px,
-        transparent 3px
-      );
+      background: repeating-linear-gradient(to bottom, var(--scanline) 0, var(--scanline) 1px, transparent 1px, transparent 3px);
     }
 
-    ::selection {
-      background: var(--accent);
-      color: var(--theme);
-    }
+    ::selection { background: var(--accent); color: var(--theme); }
+    :focus-visible { outline: 1px dashed var(--accent); outline-offset: 3px; }
 
-    :focus-visible {
-      outline: 1px dashed var(--accent);
-      outline-offset: 3px;
-    }
+    [data-lang="en"] .zh { display: none !important; }
+    [data-lang="zh"] .en { display: none !important; }
 
-    /* Reading progress bar */
     #reading-progress {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 0%;
-      height: 2px;
+      top: 0; left: 0; width: 0%; height: 2px;
       background: var(--accent);
-      box-shadow: 0 0 10px var(--accent-glow);
+      box-shadow: 0 0 8px var(--accent-glow);
       z-index: 9999;
-      transition: width 0.08s linear;
     }
 
-    /* ====== STICKY TERMINAL HEADER ====== */
-    .p5-header {
+    /* Header */
+    .header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: color-mix(in srgb, var(--theme) 88%, transparent);
+      background: color-mix(in srgb, var(--theme) 90%, transparent);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       font-family: var(--font-mono);
     }
 
-    .p5-nav {
-      max-width: var(--nav-width);
+    .nav {
+      max-width: var(--max-w);
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -173,1985 +133,1012 @@
       flex-wrap: wrap;
     }
 
-    .p5-logo {
-      font-size: 16.5px;
+    .logo {
+      font-size: 16px;
       font-weight: 700;
       color: var(--primary);
       text-decoration: none;
       letter-spacing: -0.01em;
-      display: inline-flex;
-      align-items: center;
     }
-
-    .p5-logo::before {
-      content: "~/";
-      color: var(--accent);
-    }
-
-    .p5-logo::after {
+    .logo::before { content: "~/"; color: var(--accent); }
+    .logo::after {
       content: "";
       display: inline-block;
-      width: 0.55em;
-      height: 1.05em;
-      margin-left: 5px;
+      width: 0.52em; height: 1.02em;
+      margin-left: 4px;
+      vertical-align: -0.14em;
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent-glow);
-      animation: p5-blink 1.1s steps(1) infinite;
+      animation: blink 1.1s steps(1) infinite;
     }
+    @keyframes blink { 50% { opacity: 0; } }
 
-    @keyframes p5-blink {
-      50% { opacity: 0; }
-    }
-
-    .p5-menu {
+    .nav-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
-      list-style: none;
     }
 
-    .p5-menu a {
+    .menu {
+      display: flex;
+      gap: 14px;
+      list-style: none;
       font-size: 13px;
+    }
+    .menu a {
       color: var(--secondary);
       text-decoration: none;
-      border-bottom: none;
       transition: color 0.15s;
     }
+    .menu a::before { content: "./"; color: var(--text-dim); }
+    .menu a:hover { color: var(--accent); }
+    .menu a:hover::before { content: "> "; color: var(--accent); }
 
-    .p5-menu a::before {
-      content: "./";
+    .controls { display: inline-flex; gap: 6px; }
+    .ctrl {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: var(--entry);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .ctrl:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Main */
+    .main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* Compact Bio Terminal */
+    .terminal {
+      background: var(--entry);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    .term-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #ff5f56; }
+    .dot:nth-child(2) { background: #ffbd2e; }
+    .dot:nth-child(3) { background: #27c93f; }
+    .term-title { flex: 1; text-align: center; margin-right: 36px; }
+
+    .term-body {
+      padding: 20px 24px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+    .t-row { margin-bottom: 4px; }
+    .t-out { color: var(--secondary); margin-bottom: 10px; }
+    .t-prompt { color: var(--accent); }
+    .t-path { color: var(--accent-cyan); }
+    .t-cmd { color: var(--primary); }
+    .t-dim { color: var(--text-dim); }
+
+    .term-body h1 {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      display: inline;
+    }
+    .role-inline {
+      color: var(--text-dim);
+      font-size: 13px;
+      margin-left: 8px;
+    }
+
+    .inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-top: 2px;
+    }
+    .inline-links a,
+    .inline-links button {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent-cyan);
+      background: none;
+      border: none;
+      border-bottom: 1px dashed currentColor;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.15s, background 0.15s;
+    }
+    .inline-links a:hover,
+    .inline-links button:hover {
+      color: var(--theme);
+      background: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sections */
+    .section { margin-top: 44px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .section h2 {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+    .section h2::before { content: "## "; color: var(--accent); font-weight: 400; }
+    .section-note {
+      font-family: var(--font-mono);
+      font-size: 12px;
       color: var(--text-dim);
     }
 
-    .p5-menu a.p5-tilde::before {
-      content: "~/";
-      color: var(--accent-dim);
-    }
-
-    .p5-menu a:hover,
-    .p5-menu a.active {
-      color: var(--accent);
-      background: transparent;
-    }
-
-    .p5-menu a.active::before,
-    .p5-menu a:hover::before {
-      content: "> ";
-      color: var(--accent);
-    }
-
-    .p5-controls {
-      display: inline-flex;
+    /* Minimal Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-family: var(--font-mono);
     }
-
-    .p5-ctrl-btn {
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
       font-family: var(--font-mono);
       font-size: 12px;
       padding: 3px 9px;
       border-radius: 2px;
       border: 1px solid var(--border);
-      background: var(--entry);
+      background: transparent;
       color: var(--secondary);
       cursor: pointer;
-      transition: border-color 0.15s, color 0.15s, background 0.15s;
+      transition: all 0.15s;
     }
-
-    .p5-ctrl-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Suite Sub-bar */
-    .p5-subbar {
-      border-bottom: 1px dashed var(--border);
-      background: var(--surface-1);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-    }
-
-    .p5-subbar-inner {
-      max-width: var(--nav-width);
-      margin: 0 auto;
-      padding: 6px 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      color: var(--text-dim);
-    }
-
-    .p5-subbar-inner a {
-      color: var(--secondary);
-      text-decoration: none;
-      padding: 1px 6px;
-      border-radius: 2px;
-      border: 1px solid transparent;
-      transition: color 0.15s, border-color 0.15s, background 0.15s;
-    }
-
-    .p5-subbar-inner a:hover,
-    .p5-subbar-inner a.current {
-      color: var(--accent);
-      border-color: var(--border);
-      background: var(--tertiary);
-    }
-
-    /* ====== MAIN CONTAINER ====== */
-    .p5-main {
-      max-width: var(--main-width);
-      margin: 0 auto;
-      padding: 36px 20px 64px;
-    }
-
-    /* ====== HERO TERMINAL WINDOW ====== */
-    .p5-terminal {
-      background: var(--entry);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 20px 60px rgba(0, 0, 0, 0.35), 0 0 40px var(--tertiary);
-      margin-bottom: 28px;
-    }
-
-    .p5-term-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-dim);
-    }
-
-    .p5-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #ff5f56;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-    .p5-dot:nth-child(2) { background: #ffbd2e; }
-    .p5-dot:nth-child(3) { background: #27c93f; }
-
-    .p5-term-title {
-      flex: 1;
-      text-align: center;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      color: var(--secondary);
-    }
-
-    .p5-term-status {
-      color: var(--accent);
-      font-size: 11.5px;
-      white-space: nowrap;
-    }
-
-    .p5-term-body {
-      padding: 22px 26px 20px;
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      line-height: 1.75;
-      color: var(--content);
-    }
-
-    .p5-line {
-      margin-bottom: 4px;
-      word-break: break-word;
-    }
-
-    .p5-line-out {
-      margin-bottom: 10px;
-      padding-left: 18px;
-      color: var(--secondary);
-    }
-
-    .p5-prompt { color: var(--accent); font-weight: 700; }
-    .p5-path { color: var(--accent-cyan); font-weight: 600; }
-    .p5-cmd { color: var(--primary); }
-    .p5-out { color: var(--secondary); }
-    .p5-hl { color: var(--accent); font-weight: 700; text-shadow: 0 0 10px var(--accent-glow); }
-    .p5-cyan { color: var(--accent-cyan); }
-    .p5-warn { color: var(--accent-orange); }
-    .p5-err { color: var(--accent-red); }
-    .p5-dim { color: var(--text-dim); }
-
-    .p5-term-body h1 {
-      font-family: var(--font-mono);
-      font-size: clamp(19px, 2.8vw, 25px);
-      line-height: 1.35;
-      margin: 2px 0 4px;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-    }
-
-    .p5-cursor {
-      display: inline-block;
-      width: 0.6em;
-      height: 1.1em;
-      vertical-align: -0.2em;
+    .tab:hover, .tab.active {
       background: var(--accent);
-      box-shadow: 0 0 8px var(--accent-glow);
-      animation: p5-blink 1.1s steps(1) infinite;
+      border-color: var(--accent);
+      color: var(--theme);
     }
 
-    /* Action buttons inside/below terminal */
-    .p5-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .p5-btn {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      padding: 6px 13px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--surface-1);
-      color: var(--primary);
-      text-decoration: none;
+    .grep-box {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      cursor: pointer;
-      transition: border-color 0.15s, color 0.15s, background 0.15s;
-    }
-
-    .p5-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--tertiary);
-    }
-
-    .p5-btn-primary {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: var(--theme);
-      font-weight: 700;
-    }
-
-    .p5-btn-primary:hover {
-      background: transparent;
-      color: var(--accent);
-    }
-
-    /* ====== METRICS / TELEMETRY STRIP ====== */
-    .p5-metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-      margin: 22px 0 28px;
-    }
-
-    .p5-metric {
-      background: var(--entry);
+      padding: 3px 10px;
       border: 1px solid var(--border);
-      border-left: 2px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 12px 15px;
-      font-family: var(--font-mono);
+      border-radius: 2px;
+      background: var(--entry);
+      min-width: 210px;
     }
-
-    .p5-metric-val {
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1.25;
-    }
-
-    .p5-metric-label {
-      font-size: 11.5px;
-      color: var(--text-dim);
-      margin-top: 3px;
-    }
-
-    .p5-metric-label::before {
-      content: "// ";
-      color: var(--accent-dim);
-    }
-
-    /* ====== INSIGHT CALLOUT ([启发时刻] / [INSIGHT]) ====== */
-    .p5-insight {
-      margin: 24px 0;
-      padding: 15px 18px 15px 20px;
-      background: var(--tertiary);
-      border: 1px solid var(--accent-dim);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius);
-    }
-
-    .p5-insight-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-family: var(--font-mono);
-    }
-
-    .p5-insight-tag {
-      color: var(--accent);
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .p5-insight-title {
+    .grep-box:focus-within { border-color: var(--accent); }
+    .grep-prefix { font-size: 12px; color: var(--accent); white-space: nowrap; }
+    .grep-input {
+      background: transparent;
+      border: none;
+      outline: none;
       color: var(--primary);
-      font-weight: 700;
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 12.5px;
+      width: 100%;
     }
 
-    .p5-insight-body {
-      font-size: 14.5px;
-      color: var(--content);
-      line-height: 1.78;
+    /* Domain Group & Compact Project Rows */
+    .group { margin-bottom: 26px; }
+    .group:last-child { margin-bottom: 0; }
+    .group-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .group-label::before { content: "// "; color: var(--accent-dim); }
+
+    .proj-list {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--entry);
+      overflow: hidden;
     }
 
-    /* ====== CONTENT TYPOGRAPHY & HEADINGS ====== */
-    .p5-section {
-      margin-top: 44px;
+    .proj-item {
+      padding: 13px 16px;
+      border-top: 1px solid var(--border);
+      border-left: 2px solid transparent;
+      transition: background 0.15s, border-left-color 0.15s;
+    }
+    .proj-item:first-child { border-top: none; }
+    .proj-item:hover {
+      border-left-color: var(--accent);
+      background: color-mix(in srgb, var(--entry) 94%, var(--accent));
     }
 
-    .p5-section-head {
+    .proj-top {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .p5-section h2 {
+      flex-wrap: wrap;
       font-family: var(--font-mono);
-      font-size: 1.35em;
-      letter-spacing: -0.02em;
-      color: var(--primary);
-    }
-
-    .p5-section h2::before {
-      content: "## ";
-      color: var(--accent);
-      font-weight: 400;
-    }
-
-    .p5-meta {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--text-dim);
-      margin-bottom: 16px;
-    }
-
-    .p5-meta::before {
-      content: "// ";
-      color: var(--accent-dim);
-    }
-
-    .p5-prose a,
-    .p5-link {
-      color: var(--accent-cyan);
-      text-decoration: none;
-      border-bottom: 1px dashed currentColor;
-      transition: color 0.15s, background 0.15s;
-    }
-
-    .p5-prose a:hover,
-    .p5-link:hover {
-      color: var(--theme);
-      background: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    code:not(pre code) {
-      font-family: var(--font-mono);
-      font-size: 0.86em;
-      padding: 1px 6px;
-      border-radius: 3px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--accent);
-    }
-
-    /* ====== 5-STAGE GHIDRA PIPELINE DIAGRAM ====== */
-    .p5-diagram {
-      background: var(--entry);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin: 16px 0;
-      overflow-x: auto;
-    }
-
-    .p5-pipe-ascii {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-dim);
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--border);
-      white-space: pre;
-      overflow-x: auto;
-    }
-
-    .p5-pipe-svg-wrap {
-      margin-bottom: 14px;
-      overflow-x: auto;
-    }
-
-    .p5-pipe-svg {
-      width: 100%;
-      min-width: 760px;
-      height: auto;
-      display: block;
-    }
-
-    .p5-pipe-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(165px, 1fr));
-      gap: 10px;
-    }
-
-    .p5-pipe-stage {
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-left: 2px solid var(--accent-dim);
-      border-radius: var(--radius);
-      padding: 11px 12px;
-      text-align: left;
-      font-family: var(--font-mono);
-      color: var(--content);
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .p5-pipe-stage:hover {
-      border-color: var(--accent);
-      border-left-color: var(--accent);
-      background: var(--tertiary);
-    }
-
-    .p5-pipe-idx {
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 700;
       margin-bottom: 3px;
     }
 
-    .p5-pipe-name {
-      font-size: 13.5px;
+    .proj-title-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .proj-name {
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--primary);
-      margin-bottom: 5px;
+      text-decoration: none;
+    }
+    .proj-name::before { content: "$ "; color: var(--accent); font-weight: 700; }
+    .proj-item:hover .proj-name { color: var(--accent); }
+
+    .proj-stack {
+      font-size: 11.5px;
+      color: var(--text-dim);
     }
 
-    .p5-pipe-stage:hover .p5-pipe-name {
-      color: var(--accent);
+    .proj-links {
+      display: inline-flex;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .proj-links a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      border-bottom: 1px dashed transparent;
+      transition: color 0.15s, background 0.15s;
+    }
+    .proj-links a:hover {
+      color: var(--theme);
+      background: var(--accent);
     }
 
-    .p5-pipe-desc {
-      font-family: var(--font-body);
-      font-size: 12.5px;
+    .proj-desc {
+      font-size: 13.8px;
       color: var(--secondary);
-      line-height: 1.5;
+      line-height: 1.62;
+      padding-left: 16px;
     }
 
-    /* ====== FILTER BAR & TAGS (#topic) ====== */
-    .p5-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 12px;
-      padding: 9px 14px;
-      background: var(--entry);
-      border: 1px solid var(--border);
+    .empty-msg {
+      display: none;
+      padding: 20px;
+      border: 1px dashed var(--border);
       border-radius: var(--radius);
       font-family: var(--font-mono);
-    }
-
-    .p5-filter-prefix {
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .p5-filter-input {
-      flex: 1;
-      min-width: 200px;
-      background: transparent;
-      border: none;
-      color: var(--primary);
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      outline: none;
-    }
-
-    .p5-filter-input::placeholder {
+      font-size: 12.5px;
       color: var(--text-dim);
+      text-align: center;
     }
 
-    .p5-kbd {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-dim);
-      border: 1px solid var(--border);
-      background: var(--surface-1);
-      padding: 1px 6px;
-      border-radius: 2px;
-      white-space: nowrap;
-    }
-
-    .p5-sort-select {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--secondary);
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      padding: 4px 8px;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .p5-sort-select:hover,
-    .p5-sort-select:focus {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .p5-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .p5-cat-bar {
-      margin-bottom: 18px;
-    }
-
-    .p5-tag {
-      font-family: var(--font-mono);
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      padding: 2px 8px;
-      font-size: 11.5px;
-      color: var(--secondary);
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-
-    .p5-tag::before {
-      content: "#";
-      color: var(--accent);
-      margin-right: 1px;
-    }
-
-    .p5-tag:hover,
-    .p5-tag.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--theme);
-    }
-
-    .p5-tag:hover::before,
-    .p5-tag.active::before {
-      color: var(--theme);
-    }
-
-    /* ====== ENTRY CARDS ($ PREFIX, ZERO BOUNCE) ====== */
-    .p5-grid {
+    /* Research & Publications List */
+    .pub-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
     }
-
-    .p5-entry {
+    .pub-card {
+      display: block;
+      padding: 14px 16px;
       background: var(--entry);
       border: 1px solid var(--border);
       border-left: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
-      transition: border-color 0.18s, background 0.18s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
     }
-
-    .p5-entry:hover,
-    .p5-entry.p5-flash {
+    .pub-card:hover {
       border-color: var(--accent-dim);
       border-left-color: var(--accent);
-      background: color-mix(in srgb, var(--entry) 93%, var(--accent));
+      background: color-mix(in srgb, var(--entry) 94%, var(--accent));
     }
-
-    .p5-entry.p5-flash {
-      outline: 1px dashed var(--accent);
-      outline-offset: 2px;
-    }
-
-    .p5-entry-head {
-      position: relative;
-      padding-left: 1.25em;
-      margin-bottom: 6px;
+    .pub-card-head {
       font-family: var(--font-mono);
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .p5-entry-head::before {
-      content: "$";
-      position: absolute;
-      left: 0;
-      top: 0;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .p5-entry-title {
-      font-size: 15.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--primary);
-      line-height: 1.4;
-      text-decoration: none;
-    }
-
-    .p5-entry-title a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .p5-entry:hover .p5-entry-title {
-      color: var(--accent);
-    }
-
-    .p5-entry-badges {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      color: var(--text-dim);
-    }
-
-    .p5-star-box {
-      border: 1px solid var(--border);
-      background: var(--surface-1);
-      padding: 1px 6px;
-      border-radius: 2px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .p5-lang-box {
-      color: var(--accent-cyan);
-    }
-
-    .p5-entry-body {
-      font-size: 13.8px;
-      color: var(--secondary);
-      line-height: 1.68;
-      margin-bottom: 10px;
-    }
-
-    .p5-entry-foot {
-      margin-top: 4px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-dim);
+      margin-bottom: 4px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      align-items: baseline;
     }
-
-    .p5-entry-cat::before {
-      content: "// ";
-      color: var(--accent-dim);
-    }
-
-    .p5-entry-links {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .p5-entry-link {
+    .pub-card:hover .pub-card-head { color: var(--accent); }
+    .pub-card-meta {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       color: var(--accent-cyan);
-      text-decoration: none;
-      padding: 2px 7px;
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      background: var(--surface-1);
-      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      font-weight: 400;
     }
-
-    .p5-entry-link:hover {
-      color: var(--theme);
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .p5-entry-link-primary {
-      color: var(--accent);
-      border-color: var(--accent-dim);
-    }
-
-    .p5-empty {
-      grid-column: 1 / -1;
-      padding: 28px 20px;
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      background: var(--entry);
-      text-align: center;
-      font-family: var(--font-mono);
+    .pub-card-desc {
       font-size: 13px;
-      color: var(--text-dim);
+      color: var(--secondary);
+      line-height: 1.6;
     }
 
-    /* ====== TABLES (LAB DISPATCHES) ====== */
-    .p5-table-wrap {
-      overflow-x: auto;
-      margin: 16px 0;
-    }
-
-    .p5-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      border-radius: var(--radius);
+    /* Selected Papers Table */
+    .paper-list {
       border: 1px solid var(--border);
-      overflow: hidden;
+      border-radius: var(--radius);
       background: var(--entry);
+      overflow: hidden;
     }
-
-    .p5-table th {
-      font-family: var(--font-mono);
-      background: var(--tertiary);
-      font-weight: 700;
-      padding: 10px 14px;
-      text-align: left;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .p5-table td {
-      padding: 10px 14px;
+    .paper-row {
+      display: grid;
+      grid-template-columns: 86px 76px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 9px 15px;
       border-top: 1px solid var(--border);
       font-size: 13.5px;
-      color: var(--content);
-      vertical-align: middle;
     }
-
-    .p5-table tr:first-child td {
-      border-top: none;
-    }
-
-    .p5-table tbody tr:hover td {
-      background: var(--tertiary);
-    }
-
-    .p5-td-mono {
+    .paper-row:first-child { border-top: none; }
+    .paper-row:hover { background: var(--tertiary); }
+    .paper-date {
       font-family: var(--font-mono);
       font-size: 12px;
-      white-space: nowrap;
       color: var(--text-dim);
     }
-
-    /* ====== ASCII HR & [EOF] FOOTER ====== */
-    .p5-hr {
-      border: none;
-      margin: 40px 0;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .p5-hr::after {
-      content: "- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -";
+    .paper-tag {
       font-family: var(--font-mono);
-      color: var(--border);
-      white-space: nowrap;
-      letter-spacing: 0.2em;
-      font-size: 12px;
+      font-size: 11.5px;
+      color: var(--accent);
+    }
+    .paper-link {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .paper-link:hover { color: var(--accent-cyan); }
+
+    .more-row {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+    .more-row a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      border-bottom: 1px dashed currentColor;
+    }
+    .more-row a:hover {
+      color: var(--theme);
+      background: var(--accent);
     }
 
-    .p5-footer {
-      max-width: var(--main-width);
-      margin: 40px auto 0;
-      padding: 24px 20px 44px;
+    /* Footer */
+    .footer {
+      max-width: var(--max-w);
+      margin: 48px auto 0;
+      padding: 22px 20px 44px;
       border-top: 1px dashed var(--border);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-dim);
       text-align: center;
-      line-height: 1.9;
+      line-height: 1.85;
     }
-
-    .p5-footer::before {
+    .footer::before {
       content: "[EOF]";
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       color: var(--accent-dim);
-      letter-spacing: 0.12em;
-      font-weight: 700;
+      letter-spacing: 0.1em;
     }
+    .footer a { color: var(--secondary); text-decoration: none; }
+    .footer a:hover { color: var(--accent); }
 
-    .p5-footer a {
-      color: var(--secondary);
-      text-decoration: none;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .p5-footer a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Toast status */
-    .p5-toast {
-      position: fixed;
-      bottom: 64px;
-      right: 24px;
-      padding: 7px 12px;
-      border-radius: var(--radius);
-      border: 1px solid var(--accent);
-      background: var(--entry);
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s;
-      z-index: 1000;
-    }
-
-    .p5-toast.visible {
-      opacity: 1;
-    }
-
-    /* Floating [^] top */
     #back-to-top {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
-      padding: 6px 10px;
+      bottom: 24px; right: 24px;
+      padding: 5px 9px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       background: var(--entry);
       color: var(--accent);
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(10px);
-      transition: opacity 0.2s, transform 0.2s, background 0.2s, color 0.2s;
+      transition: opacity 0.2s, background 0.15s, color 0.15s;
       z-index: 999;
     }
-
-    #back-to-top.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: none;
-    }
-
-    #back-to-top:hover {
-      background: var(--accent);
-      color: var(--theme);
-    }
-
-    @media (max-width: 920px) {
-      .p5-pipe-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+    #back-to-top.visible { opacity: 1; pointer-events: auto; }
+    #back-to-top:hover { background: var(--accent); color: var(--theme); }
 
     @media (max-width: 640px) {
-      .p5-term-body { padding: 16px; font-size: 12.5px; }
-      .p5-nav { padding: 10px 14px; }
-      .p5-main { padding: 24px 14px 48px; }
-      .p5-pipe-grid { grid-template-columns: 1fr; }
-      .p5-grid { grid-template-columns: 1fr; }
+      .term-body { padding: 16px; font-size: 12.5px; }
+      .role-inline { display: block; margin-left: 0; margin-top: 2px; }
+      .proj-desc { padding-left: 0; margin-top: 4px; }
+      .paper-row { grid-template-columns: 78px 1fr; }
+      .paper-tag { display: none; }
+      .toolbar { align-items: stretch; }
+      .grep-box { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .p5-logo::after, .p5-cursor { animation: none; }
+      .logo::after { animation: none; }
       html { scroll-behavior: auto; }
     }
   </style>
-  <script>
-    (function () {
-      var savedTheme = localStorage.getItem('pref-theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-
-      var params = new URLSearchParams(window.location.search);
-      var urlLang = params.get('lang');
-      var savedLang = urlLang || localStorage.getItem('pref-lang') || document.documentElement.getAttribute('data-default-lang') || 'en';
-      if (savedLang !== 'zh' && savedLang !== 'en') savedLang = 'en';
-      document.documentElement.setAttribute('data-lang', savedLang);
-    })();
-  </script>
 </head>
 <body id="top">
   <div id="reading-progress"></div>
 
-  <!-- ====== STICKY TERMINAL HEADER ====== -->
-  <header class="p5-header">
-    <nav class="p5-nav" aria-label="Primary Terminal Navigation">
-      <a class="p5-logo" href="https://overkazaf.github.io/overkazaf/">overkazaf</a>
-      <ul class="p5-menu">
-        <li><a href="#pipeline" data-i18n="nav_pipeline">pipeline</a></li>
-        <li><a href="#arsenal" class="active" data-i18n="nav_arsenal">arsenal(16)</a></li>
-        <li><a href="#dispatches" data-i18n="nav_dispatches">dispatches</a></li>
-        <li><a href="https://overkazaf.github.io/blogs/" class="p5-tilde" target="_blank" rel="noopener">blogs</a></li>
-        <li><a href="https://overkazaf.github.io/reverse_engineering/" class="p5-tilde" target="_blank" rel="noopener">reverse_engineering</a></li>
-        <li><a href="https://overkazaf.github.io/share-slides/" class="p5-tilde" target="_blank" rel="noopener">share-slides</a></li>
-        <li><a href="https://github.com/overkazaf" target="_blank" rel="noopener">github↗</a></li>
-      </ul>
-      <div class="p5-controls">
-        <button class="p5-ctrl-btn" type="button" data-action="toggle-theme">[paper]</button>
-        <button class="p5-ctrl-btn" type="button" data-action="toggle-lang">[中文]</button>
+  <header class="header">
+    <nav class="nav" aria-label="Primary Navigation">
+      <a class="logo" href="#top">overkazaf</a>
+      <div class="nav-right">
+        <ul class="menu">
+          <li><a href="#systems"><span class="en">systems</span><span class="zh">开源系统</span></a></li>
+          <li><a href="#research"><span class="en">research</span><span class="zh">研究与著作</span></a></li>
+          <li><a href="https://overkazaf.github.io/blogs/" target="_blank" rel="noopener">blogs↗</a></li>
+          <li><a href="https://github.com/overkazaf" target="_blank" rel="noopener">github↗</a></li>
+        </ul>
+        <div class="controls">
+          <button class="ctrl" type="button" id="themeBtn">[paper]</button>
+          <button class="ctrl" type="button" id="langBtn">[中文]</button>
+        </div>
       </div>
     </nav>
-    <div class="p5-subbar">
-      <div class="p5-subbar-inner">
-        <span>+5 // ecosystem:</span>
-        <a href="https://overkazaf.github.io/overkazaf/" class="current">~/overkazaf</a>
-        <a href="https://overkazaf.github.io/blogs/" target="_blank" rel="noopener">~/blogs</a>
-        <a href="https://overkazaf.github.io/reverse_engineering/" target="_blank" rel="noopener">~/reverse_engineering</a>
-        <a href="https://overkazaf.github.io/share-slides/" target="_blank" rel="noopener">~/share-slides</a>
-        <span>| ghidra:</span>
-        <a href="https://overkazaf.github.io/D810G/" target="_blank" rel="noopener">D810G</a>
-        <a href="https://overkazaf.github.io/Structor4Ghidra/" target="_blank" rel="noopener">Structor</a>
-        <a href="https://overkazaf.github.io/VulnHunter4Ghidra/" target="_blank" rel="noopener">VulnHunter</a>
-        <a href="https://overkazaf.github.io/Ponce4Ghidra/" target="_blank" rel="noopener">Ponce</a>
-        <a href="https://overkazaf.github.io/FuzzGen4Ghidra/" target="_blank" rel="noopener">FuzzGen</a>
-      </div>
-    </div>
   </header>
 
-  <main class="p5-main">
-    <!-- ====== HERO TERMINAL SESSION ====== -->
-    <section class="p5-terminal" aria-label="Researcher Shell Session">
-      <div class="p5-term-bar">
-        <span class="p5-dot"></span>
-        <span class="p5-dot"></span>
-        <span class="p5-dot"></span>
-        <span class="p5-term-title">+5@research: ~/arsenal</span>
-        <span class="p5-term-status">[CRT · UTF-8 · ARM64/x86_64]</span>
+  <main class="main">
+    <!-- Concise Terminal Bio -->
+    <section class="terminal" aria-label="Profile">
+      <div class="term-bar" aria-hidden="true">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="term-title">+5@research: ~</span>
       </div>
-      <div class="p5-term-body">
-        <div class="p5-line">
-          <span class="p5-prompt">➜</span> <span class="p5-path">~</span> <span class="p5-cmd">whoami</span>
-        </div>
-        <div class="p5-line-out">
-          <h1><span class="p5-hl">0xaf (述而)</span> // +5 Security Research</h1>
-          <div class="p5-dim" data-i18n="hero_role">// DRM &amp; Security Researcher @ NetEase · ex-Alibaba Cloud &amp; Acxiom · ECUST -&gt; BUAA</div>
-        </div>
-
-        <div class="p5-line">
-          <span class="p5-prompt">➜</span> <span class="p5-path">~</span> <span class="p5-cmd">cat ./focus.txt</span>
-        </div>
-        <div class="p5-line-out" data-i18n="hero_focus">DRM Cryptanalysis · Ghidra Program Analysis · Android Unpacking · AI RE Agents · Rust GPU Tooling</div>
-
-        <div class="p5-line">
-          <span class="p5-prompt">➜</span> <span class="p5-path">~</span> <span class="p5-cmd">ls ./arsenal/ | wc -l</span>
-        </div>
-        <div class="p5-line-out" data-i18n="hero_counts">16 public systems · 24 research papers · 194 cookbook chapters</div>
-
-        <div class="p5-line">
-          <span class="p5-prompt">➜</span> <span class="p5-path">~</span> <span class="p5-cmd">./ghidra-pipeline --status</span>
-        </div>
-        <div class="p5-line-out">
-          <span class="p5-cyan">D810G</span> -&gt; <span class="p5-cyan">Structor</span> -&gt; <span class="p5-cyan">VulnHunter</span> -&gt; <span class="p5-cyan">Ponce</span> -&gt; <span class="p5-cyan">FuzzGen</span> <span class="p5-hl">[READY]</span>
+      <div class="term-body">
+        <div class="t-row"><span class="t-prompt">➜</span> <span class="t-path">~</span> <span class="t-cmd">whoami</span></div>
+        <div class="t-out">
+          <h1>0xaf (述而)</h1>
+          <span class="role-inline en">// Security Researcher @ NetEase · ex-Alibaba Cloud · BUAA</span>
+          <span class="role-inline zh">// 安全研究员 @ 网易 · 前阿里云 · 北航</span>
         </div>
 
-        <div class="p5-line">
-          <span class="p5-prompt">➜</span> <span class="p5-path">~/arsenal</span> <span class="p5-cursor" aria-hidden="true"></span>
-        </div>
+        <div class="t-row"><span class="t-prompt">➜</span> <span class="t-path">~</span> <span class="t-cmd">cat ./focus</span></div>
+        <div class="t-out en">DRM &amp; Content Protection · Binary Deobfuscation &amp; Symbolic Execution · Ghidra Program Analysis · Systems &amp; RE Agents</div>
+        <div class="t-out zh">DRM 与内容保护 · 二进制反混淆与符号执行 · Ghidra 程序分析 · 底层系统与逆向 Agent</div>
 
-        <div class="p5-actions">
-          <a class="p5-btn p5-btn-primary" href="https://overkazaf.github.io/blogs/" target="_blank" rel="noopener" data-i18n="cta_blog">[cd ~/blogs ↗]</a>
-          <a class="p5-btn" href="#arsenal" data-i18n="cta_arsenal">[ls ./arsenal (16)]</a>
-          <a class="p5-btn" href="https://overkazaf.github.io/reverse_engineering/" target="_blank" rel="noopener" data-i18n="cta_cookbook">[~/reverse_engineering ↗]</a>
-          <a class="p5-btn" href="https://overkazaf.github.io/share-slides/" target="_blank" rel="noopener" data-i18n="cta_slides">[~/share-slides ↗]</a>
-          <a class="p5-btn" href="https://github.com/overkazaf" target="_blank" rel="noopener">[github/@overkazaf ↗]</a>
-          <a class="p5-btn" href="mailto:overkazaf@gmail.com">[overkazaf@gmail.com]</a>
-          <button class="p5-btn" id="wechatBtn" type="button" data-i18n="cta_wechat">[wechat: _0xAF_]</button>
+        <div class="t-row"><span class="t-prompt">➜</span> <span class="t-path">~</span> <span class="t-cmd">ls ./links</span></div>
+        <div class="inline-links">
+          <a href="https://overkazaf.github.io/blogs/" target="_blank" rel="noopener">+5 blog</a>
+          <a href="https://overkazaf.github.io/reverse_engineering/" target="_blank" rel="noopener">re-cookbook</a>
+          <a href="https://overkazaf.github.io/share-slides/" target="_blank" rel="noopener">talks</a>
+          <a href="https://github.com/overkazaf" target="_blank" rel="noopener">github/@overkazaf</a>
+          <a href="mailto:overkazaf@gmail.com">overkazaf@gmail.com</a>
+          <button type="button" id="wechatCopy" title="Click to copy WeChat ID">wechat: _0xAF_</button>
         </div>
       </div>
     </section>
 
-    <!-- ====== TELEMETRY STRIP ====== -->
-    <section class="p5-metrics" aria-label="Arsenal Telemetry">
-      <div class="p5-metric">
-        <div class="p5-metric-val">16</div>
-        <div class="p5-metric-label" data-i18n="stat_projects">public open-source systems</div>
+    <!-- Section 1: Open-Source Systems -->
+    <section id="systems" class="section">
+      <div class="section-head">
+        <h2><span class="en">Open-Source Systems</span><span class="zh">开源系统与工具</span></h2>
+        <span class="section-note" id="countNote">13 systems</span>
       </div>
-      <div class="p5-metric">
-        <div class="p5-metric-val">5</div>
-        <div class="p5-metric-label" data-i18n="stat_ghidra">ghidra 11.x analysis stages</div>
-      </div>
-      <div class="p5-metric">
-        <div class="p5-metric-val">24+</div>
-        <div class="p5-metric-label" data-i18n="stat_posts">primary research papers</div>
-      </div>
-      <div class="p5-metric">
-        <div class="p5-metric-val">194</div>
-        <div class="p5-metric-label" data-i18n="stat_chapters">re cookbook chapters</div>
-      </div>
-      <div class="p5-metric">
-        <div class="p5-metric-val" id="totalStarsVal">77+</div>
-        <div class="p5-metric-label" data-i18n="stat_stars">github stars [live]</div>
-      </div>
-    </section>
 
-    <!-- ====== [INSIGHT] / [启发时刻] CALLOUT ====== -->
-    <aside class="p5-insight">
-      <div class="p5-insight-head">
-        <span class="p5-insight-tag" data-i18n="insight_tag">[INSIGHT]</span>
-        <span class="p5-insight-title" data-i18n="insight_title">Static SSA IR × SMT Solving × Runtime Probes × Domain-Distilled Agents</span>
-      </div>
-      <p class="p5-insight-body" data-i18n="insight_body">
-        10+ years dissecting commercial DRM stacks (Widevine L1/L3, FairPlay KSM, PlayReady SL3000), hardened Android native binaries, and ARM TrustZone (EL0 -&gt; EL3) internals — turning compiler High P-Code SSA, Z3/angr symbolic execution, Frida 17/eBPF dynamic tracing, and domain-distilled local LLMs into reproducible open-source infrastructure.
-      </p>
-    </aside>
-
-    <!-- ====== SECTION 1: 5-STAGE GHIDRA PIPELINE ====== -->
-    <section id="pipeline" class="p5-section" aria-label="Ghidra Binary Analysis Pipeline">
-      <div class="p5-section-head">
-        <h2 data-i18n="pipe_title">Ghidra Binary Analysis Pipeline</h2>
-      </div>
-      <div class="p5-meta" data-i18n="pipe_sub">hardened ELF / PE / Mach-O / JNI .so / raw firmware -&gt; click any stage to jump to workbench</div>
-
-      <div class="p5-diagram">
-        <div class="p5-pipe-svg-wrap">
-          <svg class="p5-pipe-svg" viewBox="0 0 960 76" role="img" aria-label="D810G -> Structor4Ghidra -> VulnHunter4Ghidra -> Ponce4Ghidra -> FuzzGen4Ghidra">
-            <defs>
-              <marker id="p5-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
-              </marker>
-            </defs>
-            <!-- Stage 1 -->
-            <rect x="4" y="10" width="166" height="56" rx="3" fill="var(--surface-1)" stroke="var(--accent)" stroke-width="1.2" />
-            <text x="16" y="30" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">[01] DEOBFUSCATE</text>
-            <text x="16" y="50" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">D810G</text>
-            <!-- Arrow 1->2 -->
-            <line x1="172" y1="38" x2="196" y2="38" stroke="var(--accent-cyan)" stroke-width="1.4" stroke-dasharray="3 2" />
-            <polygon points="196,34 203,38 196,42" fill="var(--accent-cyan)" />
-            <!-- Stage 2 -->
-            <rect x="205" y="10" width="166" height="56" rx="3" fill="var(--surface-1)" stroke="var(--border)" stroke-width="1.2" />
-            <text x="217" y="30" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">[02] RECONSTRUCT</text>
-            <text x="217" y="50" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Structor4Ghidra</text>
-            <!-- Arrow 2->3 -->
-            <line x1="373" y1="38" x2="397" y2="38" stroke="var(--accent-cyan)" stroke-width="1.4" stroke-dasharray="3 2" />
-            <polygon points="397,34 404,38 397,42" fill="var(--accent-cyan)" />
-            <!-- Stage 3 -->
-            <rect x="406" y="10" width="166" height="56" rx="3" fill="var(--surface-1)" stroke="var(--border)" stroke-width="1.2" />
-            <text x="418" y="30" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">[03] TAINT &amp; CWE</text>
-            <text x="418" y="50" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">VulnHunter4Ghidra</text>
-            <!-- Arrow 3->4 -->
-            <line x1="574" y1="38" x2="598" y2="38" stroke="var(--accent-cyan)" stroke-width="1.4" stroke-dasharray="3 2" />
-            <polygon points="598,34 605,38 598,42" fill="var(--accent-cyan)" />
-            <!-- Stage 4 -->
-            <rect x="607" y="10" width="166" height="56" rx="3" fill="var(--surface-1)" stroke="var(--border)" stroke-width="1.2" />
-            <text x="619" y="30" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">[04] SOLVE PATHS</text>
-            <text x="619" y="50" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Ponce4Ghidra</text>
-            <!-- Arrow 4->5 -->
-            <line x1="775" y1="38" x2="799" y2="38" stroke="var(--accent-cyan)" stroke-width="1.4" stroke-dasharray="3 2" />
-            <polygon points="799,34 806,38 799,42" fill="var(--accent-cyan)" />
-            <!-- Stage 5 -->
-            <rect x="808" y="10" width="148" height="56" rx="3" fill="var(--surface-1)" stroke="var(--accent)" stroke-width="1.2" />
-            <text x="819" y="30" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">[05] FUZZ HARNESS</text>
-            <text x="819" y="50" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">FuzzGen4Ghidra</text>
-          </svg>
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="Filter by domain">
+          <button class="tab active" type="button" data-cat="all"><span class="en">all (13)</span><span class="zh">全部 (13)</span></button>
+          <button class="tab" type="button" data-cat="ghidra">ghidra (5)</button>
+          <button class="tab" type="button" data-cat="mobile">mobile-re (3)</button>
+          <button class="tab" type="button" data-cat="agents">agents &amp; cli (2)</button>
+          <button class="tab" type="button" data-cat="systems">systems (3)</button>
         </div>
+        <label class="grep-box" aria-label="Filter systems">
+          <span class="grep-prefix">$ grep</span>
+          <input id="grepInput" class="grep-input" type="search" placeholder="z3, frida, ebpf, vtable..." autocomplete="off" />
+        </label>
+      </div>
 
-        <div class="p5-pipe-grid">
-          <button type="button" class="p5-pipe-stage" data-jump="D810G">
-            <div class="p5-pipe-idx">[01] DEOBFUSCATE</div>
-            <div class="p5-pipe-name">D810G</div>
-            <div class="p5-pipe-desc" data-i18n="pipe_1">Deflatten OLLVM/Tigress CFF + 96 Z3-verified MBA rules + VM/strings</div>
-          </button>
-          <button type="button" class="p5-pipe-stage" data-jump="Structor4Ghidra">
-            <div class="p5-pipe-idx">[02] RECONSTRUCT</div>
-            <div class="p5-pipe-name">Structor4Ghidra</div>
-            <div class="p5-pipe-desc" data-i18n="pipe_2">Recover interprocedural structs, unions &amp; stripped (-fno-rtti) C++ vtables</div>
-          </button>
-          <button type="button" class="p5-pipe-stage" data-jump="VulnHunter4Ghidra">
-            <div class="p5-pipe-idx">[03] AUDIT CWEs</div>
-            <div class="p5-pipe-name">VulnHunter4Ghidra</div>
-            <div class="p5-pipe-desc" data-i18n="pipe_3">Hybrid High P-Code SSA + angr VEX/Z3 taint &amp; SARIF 2.1.0 scanner</div>
-          </button>
-          <button type="button" class="p5-pipe-stage" data-jump="Ponce4Ghidra">
-            <div class="p5-pipe-idx">[04] SOLVE PATHS</div>
-            <div class="p5-pipe-name">Ponce4Ghidra</div>
-            <div class="p5-pipe-desc" data-i18n="pipe_4">Interactive Find/Avoid path steering &amp; multi-solution Z3 solving</div>
-          </button>
-          <button type="button" class="p5-pipe-stage" data-jump="FuzzGen4Ghidra">
-            <div class="p5-pipe-idx">[05] FUZZ HARNESS</div>
-            <div class="p5-pipe-name">FuzzGen4Ghidra</div>
-            <div class="p5-pipe-desc" data-i18n="pipe_5">Synthesize AFL++ / libFuzzer + Android NDK JNI fuzz bundles</div>
-          </button>
+      <!-- Group 1: Ghidra -->
+      <div class="group" data-group="ghidra">
+        <div class="group-label">
+          <span class="en">Ghidra Program Analysis Pipeline (D810G → Structor → VulnHunter → Ponce → FuzzGen)</span>
+          <span class="zh">Ghidra 二进制程序分析流水线 (D810G → Structor → VulnHunter → Ponce → FuzzGen)</span>
+        </div>
+        <div class="proj-list">
+          <article class="proj-item" data-cat="ghidra" data-kw="d810g ghidra deobfuscation ollvm tigress mba z3 unicorn python java">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/D810G/" target="_blank" rel="noopener">D810G</a>
+                <span class="proj-stack">Python · Java · Z3 · Unicorn</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/D810G/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/D810G" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">7-pass Ghidra deobfuscation framework: OLLVM/Tigress control-flow deflattening, 96 Z3-verified MBA rules, opaque predicate removal, and VM/string recovery.</p>
+            <p class="proj-desc zh">Ghidra 7 阶段反混淆框架：支持 OLLVM/Tigress 控制流反平坦化、96 条 Z3 形式化验证 MBA 化简、不透明谓词消除及字符串/VM 还原。</p>
+          </article>
+
+          <article class="proj-item" data-cat="ghidra" data-kw="structor4ghidra ghidra struct union vtable cpp rtti decompiler java">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/Structor4Ghidra/" target="_blank" rel="noopener">Structor4Ghidra</a>
+                <span class="proj-stack">Java 21 · Ghidra 11.4+</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/Structor4Ghidra/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/Structor4Ghidra" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">Interprocedural C struct, union, strided array, and stripped (-fno-rtti) C++ vtable hierarchy reconstruction across SLEIGH architectures.</p>
+            <p class="proj-desc zh">跨过程 C 结构体、联合体、步进数组与无符号 (-fno-rtti) C++ 虚表类层次自动重建插件，支持全 SLEIGH 架构与无头导出。</p>
+          </article>
+
+          <article class="proj-item" data-cat="ghidra" data-kw="vulnhunter4ghidra ghidra taint pcode ssa angr vex z3 cwe sarif vulnerability">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/VulnHunter4Ghidra/" target="_blank" rel="noopener">VulnHunter4Ghidra</a>
+                <span class="proj-stack">Python · Java · P-Code · angr</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/VulnHunter4Ghidra/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/VulnHunter4Ghidra" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">Hybrid High P-Code SSA and angr VEX/Z3 binary taint analyzer for memory-corruption CWE detection with SARIF 2.1.0 CI/CD reporting.</p>
+            <p class="proj-desc zh">融合 High P-Code SSA 与 angr VEX/Z3 路径可行性求解的二进制污点分析与 CWE 漏洞扫描器，原生输出 SARIF 2.1.0 报告。</p>
+          </article>
+
+          <article class="proj-item" data-cat="ghidra" data-kw="ponce4ghidra ghidra symbolic execution taint concolic z3 angr">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/Ponce4Ghidra/" target="_blank" rel="noopener">Ponce4Ghidra</a>
+                <span class="proj-stack">Python · Java · angr · Z3</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/Ponce4Ghidra/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/Ponce4Ghidra" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">Interactive symbolic execution and taint steering inside Ghidra: mark Find/Avoid branches directly in the Decompiler and enumerate Z3 inputs.</p>
+            <p class="proj-desc zh">Ghidra 交互式符号执行与污点追踪插件：支持在反编译视图直接标记 Find/Avoid 分支并批量求解 Z3 满足输入。</p>
+          </article>
+
+          <article class="proj-item" data-cat="ghidra" data-kw="fuzzgen4ghidra ghidra fuzzing afl libfuzzer harness angr jni ndk">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/FuzzGen4Ghidra/" target="_blank" rel="noopener">FuzzGen4Ghidra</a>
+                <span class="proj-stack">Python · Java · angr · AFL++</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/FuzzGen4Ghidra/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/FuzzGen4Ghidra" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">Automated AFL++ and libFuzzer harness synthesizer from Ghidra parameter recovery, reachability scoring, and Android JNI stub generation.</p>
+            <p class="proj-desc zh">基于 Ghidra 参数约束切片与可达性评分的 AFL++ / libFuzzer / Android JNI Fuzzing Harness 自动生成工具。</p>
+          </article>
         </div>
       </div>
+
+      <!-- Group 2: Mobile RE -->
+      <div class="group" data-group="mobile">
+        <div class="group-label">
+          <span class="en">Mobile Unpacking, MITM Traffic Analysis &amp; Model Distillation</span>
+          <span class="zh">移动端脱壳、MITM 协议逆向与领域模型蒸馏</span>
+        </div>
+        <div class="proj-list">
+          <article class="proj-item" data-cat="mobile" data-kw="unpack android dex unpacker frida ebpf apk packer">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/unpack/" target="_blank" rel="noopener">unpack</a>
+                <span class="proj-stack">Python · Frida · eBPF · DEX</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/unpack/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/unpack" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">Android APK unpacker supporting 24 packer signatures across Memory, anti-detect Frida, and libart.so eBPF engines with a 10-step DEX repair pipeline.</p>
+            <p class="proj-desc zh">Android 自动化脱壳工作台：识别 24 类商业壳特征，提供内存扫描、反检测 Frida 与 libart.so eBPF 三引擎及 10 步 DEX 修复管线。</p>
+          </article>
+
+          <article class="proj-item" data-cat="mobile" data-kw="cap mitm proxy go wails svelte protobuf signature jadx llm">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/cap/" target="_blank" rel="noopener">cap</a>
+                <span class="proj-stack">Go · Wails · Svelte</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/cap/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/cap" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">MITM proxy tailored for protocol reverse engineering: signature algorithm inference, JADX call-site mapping, schema-less Protobuf decoding, and 5-language replay codegen.</p>
+            <p class="proj-desc zh">面向协议逆向的 MITM 抓包分析系统：内置签名算法推断、JADX 调用点关联、无 Schema Protobuf 解码、5 语言重放生成与 LLM JSONL 导出。</p>
+          </article>
+
+          <article class="proj-item" data-cat="mobile" data-kw="qwen4-distill-frida17 llm distillation frida qwen lora gguf jni elf">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/qwen4-distill-frida17/" target="_blank" rel="noopener">qwen4-distill-frida17</a>
+                <span class="proj-stack">Python · Unsloth · Frida 17 · GGUF</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/qwen4-distill-frida17/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/qwen4-distill-frida17" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">Distilling ELF .so static ABI contract analysis and execution-verified Frida 17 instrumentation from GLM-5.4 (754B) to Qwen4-35B-A3B on L4 &amp; Apple M5.</p>
+            <p class="proj-desc zh">将 GLM-5.4 (754B) 的 .so 静态 ABI 契约分析与三层执行校验 Frida 17 动态探针能力蒸馏至本地 Qwen4-35B-A3B (Colab L4 训练 / M5 离线推理)。</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Group 3: Agents & Terminal -->
+      <div class="group" data-group="agents">
+        <div class="group-label">
+          <span class="en">Verifiable RE Agents &amp; GPU Terminal Infrastructure</span>
+          <span class="zh">可验证逆向 Agent 与 GPU 终端基础设施</span>
+        </div>
+        <div class="proj-list">
+          <article class="proj-item" data-cat="agents" data-kw="re-agent 0xaf-re agent ctf reverse engineering go terminal">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/re-agent/" target="_blank" rel="noopener">re-agent</a>
+                <span class="proj-stack">Go · TypeScript · WebGL</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/re-agent/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/re-agent" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">Evidence-governed reverse-engineering and CTF agent with Planner/Executor/Researcher/Auditor routing, 34 pure-Go binary tools, and multi-case verification gates.</p>
+            <p class="proj-desc zh">基于证据账本治理的终端逆向与 CTF Agent：四角色模型路由、34 个纯 Go 内置二进制工具、多用例执行校验门禁与独立对抗审计。</p>
+          </article>
+
+          <article class="proj-item" data-cat="agents" data-kw="rift rust terminal wgpu ssh mcp tui gpu">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/rift/" target="_blank" rel="noopener">rift</a>
+                <span class="proj-stack">Rust · wgpu · russh · MCP</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/rift/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/rift" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">GPU-rendered Rust terminal emulator featuring OSC 133 command blocks, multi-agent supervision, pure-Rust SSH, structural-sharing state rewind, and 32 developer utilities.</p>
+            <p class="proj-desc zh">基于 wgpu 的纯 Rust GPU 终端：支持 OSC 133 命令块、多 Agent 协同督导、内置 russh 客户端、状态时间回溯与 32 项开发者工具。</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Group 4: Systems & Media -->
+      <div class="group" data-group="systems">
+        <div class="group-label">
+          <span class="en">Linux Systems, ELF Linkers &amp; Streaming Pipelines</span>
+          <span class="zh">Linux 底层沙箱、ELF 动态链接器与流媒体管线</span>
+        </div>
+        <div class="proj-list">
+          <article class="proj-item" data-cat="systems" data-kw="mini_rootfs c elf dynamic linker rootfs android sandbox">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/mini_rootfs/" target="_blank" rel="noopener">mini_rootfs</a>
+                <span class="proj-stack">C · ELF64 · Android NDK</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/mini_rootfs/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/mini_rootfs" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">Minimal Linux/Android rootfs builder and ~1,000-LOC zero-dependency Bionic-style ELF64 dynamic linker (two-phase PT_LOAD mmap, relocations, DT_INIT_ARRAY).</p>
+            <p class="proj-desc zh">无容器极简 Linux/Android Rootfs 构建器及约千行纯 C 零依赖 ELF64 动态链接器（两阶段 PT_LOAD 映射、重定位与初始化链）。</p>
+          </article>
+
+          <article class="proj-item" data-cat="systems" data-kw="sidecar c linux user namespace chroot supervisor fairplay">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/sidecar/" target="_blank" rel="noopener">sidecar</a>
+                <span class="proj-stack">C · Linux Namespaces</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/sidecar/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/sidecar" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">Unprivileged CLONE_NEWUSER | CLONE_NEWPID chroot daemon launcher on Linux with PTY output streaming, TCP port readiness probing, and crash recovery.</p>
+            <p class="proj-desc zh">无 Root 权限 Linux 用户/PID 命名空间 Chroot 守护启动器：支持 PTY 输出流、毫秒级 TCP 端口就绪探测与优雅重启。</p>
+          </article>
+
+          <article class="proj-item" data-cat="systems" data-kw="aria python alac fairplay streaming bmff mp4 http">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/aria/" target="_blank" rel="noopener">aria</a>
+                <span class="proj-stack">Python · HTTP · ISO-BMFF</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/aria/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/aria" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">Lossless audio service implementing depth-64 full-duplex decryption pipelining and constant-memory (~11 MiB) streaming ISO-BMFF container reconstruction.</p>
+            <p class="proj-desc zh">无损音频流式服务管线：采用 64 深度全双工 TCP 流水线与 11 MiB 恒定内存 ISO-BMFF/fMP4 容器原地重构。</p>
+          </article>
+        </div>
+      </div>
+
+      <div id="emptyMsg" class="empty-msg">
+        <span class="en">No matching system found. Press [ESC] to reset filter.</span>
+        <span class="zh">未找到匹配项目，按 [ESC] 重置过滤条件。</span>
+      </div>
     </section>
 
-    <!-- ====== SECTION 2: 16 PUBLIC PROJECTS MATRIX ====== -->
-    <section id="arsenal" class="p5-section" aria-label="Open-Source Arsenal">
-      <div class="p5-section-head">
-        <h2 data-i18n="matrix_title">Open-Source Arsenal</h2>
-      </div>
-      <div id="resultCounter" class="p5-meta">showing 16 / 16 public systems · press [/] to grep · [ESC] to reset</div>
-
-      <div class="p5-filter-bar">
-        <span class="p5-filter-prefix">$ grep -i</span>
-        <input
-          id="searchInput"
-          class="p5-filter-input"
-          type="search"
-          placeholder="pattern (e.g. ghidra, z3, frida, ebpf, rust, fairplay, vtable, agent)..."
-          data-i18n-placeholder="search_placeholder"
-          autocomplete="off"
-        />
-        <span class="p5-kbd">/ · ⌘K</span>
-        <select id="sortSelect" class="p5-sort-select" aria-label="Sort repositories">
-          <option value="curated" data-i18n="sort_curated">--sort=curated</option>
-          <option value="stars" data-i18n="sort_stars">--sort=stars</option>
-          <option value="name" data-i18n="sort_name">--sort=alpha</option>
-        </select>
+    <!-- Section 2: Research, Cookbooks & Talks -->
+    <section id="research" class="section">
+      <div class="section-head">
+        <h2><span class="en">Publications &amp; Field Manuals</span><span class="zh">安全研究、手册与演讲</span></h2>
+        <span class="section-note">primary research</span>
       </div>
 
-      <div id="catTabs" class="p5-tags p5-cat-bar" role="tablist"><button type="button" role="tab" class="p5-tag active" data-cat="all">all (16)</button><button type="button" role="tab" class="p5-tag" data-cat="ghidra">ghidra-suite (5)</button><button type="button" role="tab" class="p5-tag" data-cat="mobile">android-mitm-elf (4)</button><button type="button" role="tab" class="p5-tag" data-cat="ai">ai-agent-rust (2)</button><button type="button" role="tab" class="p5-tag" data-cat="audio">audio-sandbox (2)</button><button type="button" role="tab" class="p5-tag" data-cat="research">cookbook-blog-slides (3)</button></div>
+      <div class="pub-cards">
+        <a class="pub-card" href="https://overkazaf.github.io/blogs/" target="_blank" rel="noopener">
+          <div class="pub-card-head">
+            <span>+5 Security Research</span>
+            <span class="pub-card-meta">24 papers ↗</span>
+          </div>
+          <p class="pub-card-desc en">Primary investigations into Widevine L1/L3, PlayReady SL3000, FairPlay, ARM TrustZone EL0→EL3, RP2350 hardware DRM, and mobile risk-control signatures.</p>
+          <p class="pub-card-desc zh">聚焦 Widevine L1/L3、PlayReady SL3000、FairPlay、ARM TrustZone EL0→EL3、RP2350 硬件 DRM 与移动端风控边界的一手深度长文。</p>
+        </a>
 
-      <div id="projectsGrid" class="p5-grid">
-        <article class="p5-entry" id="proj-D810G"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/D810G" target="_blank" rel="noopener">D810G</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">Python · Java</span><span class="p5-star-box" title="GitHub Stars">★ 10</span></span></div><p class="p5-entry-body">Comprehensive deobfuscation framework for Ghidra: OLLVM/Tigress CFF deflattening via Unicorn, 96 Z3-verified MBA simplification rules, opaque predicates, BCF removal, string decryption &amp; VM devirtualization (398 tests, CLI + Plugin).</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="ghidra">ghidra</button><button type="button" class="p5-tag" data-tag="deobfuscation">deobfuscation</button><button type="button" class="p5-tag" data-tag="ollvm">ollvm</button><button type="button" class="p5-tag" data-tag="tigress">tigress</button><button type="button" class="p5-tag" data-tag="z3">z3</button><button type="button" class="p5-tag" data-tag="96-mba">96-mba</button><button type="button" class="p5-tag" data-tag="unicorn">unicorn</button><button type="button" class="p5-tag" data-tag="vmp">vmp</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">ghidra-suite</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/D810G/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/D810G" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-VulnHunter4Ghidra"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/VulnHunter4Ghidra" target="_blank" rel="noopener">VulnHunter4Ghidra</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">Python · Java</span><span class="p5-star-box" title="GitHub Stars">★ 0</span></span></div><p class="p5-entry-body">Hybrid High P-Code SSA &amp; angr VEX/Z3 binary taint workbench and stateful CWE scanner (UAF, Double Free, Int Overflow, Stack OOB) across ELF, PE, Mach-O, JNI .so &amp; raw firmware with SARIF 2.1.0 CI/CD gating.</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="ghidra">ghidra</button><button type="button" class="p5-tag" data-tag="pcode-ssa">pcode-ssa</button><button type="button" class="p5-tag" data-tag="angr">angr</button><button type="button" class="p5-tag" data-tag="z3">z3</button><button type="button" class="p5-tag" data-tag="taint">taint</button><button type="button" class="p5-tag" data-tag="cwe">cwe</button><button type="button" class="p5-tag" data-tag="sarif">sarif</button><button type="button" class="p5-tag" data-tag="firmware">firmware</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">ghidra-suite</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/VulnHunter4Ghidra/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/VulnHunter4Ghidra" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-Structor4Ghidra"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/Structor4Ghidra" target="_blank" rel="noopener">Structor4Ghidra</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">Java 21</span><span class="p5-star-box" title="GitHub Stars">★ 0</span></span></div><p class="p5-entry-body">Zero-dependency pure-Java interprocedural struct, union conflict, strided array &amp; stripped (-fno-rtti) C++ class/vtable reconstruction workbench across all Ghidra SLEIGH CPUs (no 4 KB cutoff, headless .h/JSON export).</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="ghidra-11.4+">ghidra-11.4+</button><button type="button" class="p5-tag" data-tag="pure-java">pure-java</button><button type="button" class="p5-tag" data-tag="struct-recovery">struct-recovery</button><button type="button" class="p5-tag" data-tag="vtable">vtable</button><button type="button" class="p5-tag" data-tag="fno-rtti">fno-rtti</button><button type="button" class="p5-tag" data-tag="sleigh">sleigh</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">ghidra-suite</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/Structor4Ghidra/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/Structor4Ghidra" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-FuzzGen4Ghidra"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/FuzzGen4Ghidra" target="_blank" rel="noopener">FuzzGen4Ghidra</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">Python · Java</span><span class="p5-star-box" title="GitHub Stars">★ 1</span></span></div><p class="p5-entry-body">Automated fuzzing harness synthesizer for Ghidra + angr: 4-axis target scoring, decompiler parameter type recovery, JNIEnv/JavaVM stubs, load-bias local symbol calls &amp; ready-to-build AFL++ / libFuzzer / NDK bundles.</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="ghidra">ghidra</button><button type="button" class="p5-tag" data-tag="angr">angr</button><button type="button" class="p5-tag" data-tag="afl++">afl++</button><button type="button" class="p5-tag" data-tag="libfuzzer">libfuzzer</button><button type="button" class="p5-tag" data-tag="android-ndk">android-ndk</button><button type="button" class="p5-tag" data-tag="jni-harness">jni-harness</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">ghidra-suite</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/FuzzGen4Ghidra/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/FuzzGen4Ghidra" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-Ponce4Ghidra"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/Ponce4Ghidra" target="_blank" rel="noopener">Ponce4Ghidra</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">Python · Java</span><span class="p5-star-box" title="GitHub Stars">★ 3</span></span></div><p class="p5-entry-body">Interactive symbolic execution &amp; taint plugin inside Ghidra: symbolize argv/args/registers/memory, mark Find &amp; Avoid targets in Decompiler or Listing views, and enumerate multi-solution Z3 inputs.</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="ghidra">ghidra</button><button type="button" class="p5-tag" data-tag="symex">symex</button><button type="button" class="p5-tag" data-tag="angr">angr</button><button type="button" class="p5-tag" data-tag="z3">z3</button><button type="button" class="p5-tag" data-tag="smt">smt</button><button type="button" class="p5-tag" data-tag="crackme">crackme</button><button type="button" class="p5-tag" data-tag="arm64">arm64</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">ghidra-suite</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/Ponce4Ghidra/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/Ponce4Ghidra" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-unpack"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/unpack" target="_blank" rel="noopener">unpack</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">Python</span><span class="p5-star-box" title="GitHub Stars">★ 21</span></span></div><p class="p5-entry-body">End-to-end Android APK unpacker (scan -&gt; dump -&gt; repair -&gt; verify): 6-D weighted scanner for 24 commercial packers, 3 dump engines (/proc/pid/mem, Frida w/ 7 anti-detect bypasses, libart.so eBPF uprobes) &amp; 7-step DEX repair.</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="android">android</button><button type="button" class="p5-tag" data-tag="dex-unpacker">dex-unpacker</button><button type="button" class="p5-tag" data-tag="frida">frida</button><button type="button" class="p5-tag" data-tag="ebpf">ebpf</button><button type="button" class="p5-tag" data-tag="24-packers">24-packers</button><button type="button" class="p5-tag" data-tag="libart">libart</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">android-mitm-elf</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/unpack/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/unpack" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-cap"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/cap" target="_blank" rel="noopener">cap</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">Go · Svelte</span><span class="p5-star-box" title="GitHub Stars">★ 6</span></span></div><p class="p5-entry-body">MITM proxy crafted for reverse engineering: LLM-ready JSONL output, signature algorithm inference, JADX Retrofit/OkHttp source-line correlation, schema-less Protobuf decoding, native Wails+Svelte GUI &amp; 5-language replay codegen.</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="mitm-proxy">mitm-proxy</button><button type="button" class="p5-tag" data-tag="go">go</button><button type="button" class="p5-tag" data-tag="wails">wails</button><button type="button" class="p5-tag" data-tag="svelte">svelte</button><button type="button" class="p5-tag" data-tag="jadx-correlation">jadx-correlation</button><button type="button" class="p5-tag" data-tag="protobuf">protobuf</button><button type="button" class="p5-tag" data-tag="sign-inference">sign-inference</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">android-mitm-elf</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/cap/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/cap" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-qwen4-distill-frida17"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/qwen4-distill-frida17" target="_blank" rel="noopener">qwen4-distill-frida17</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">Jupyter · Python</span><span class="p5-star-box" title="GitHub Stars">★ 0</span></span></div><p class="p5-entry-body">Distilling ELF .so static ABI/offset contract analysis + Frida 17 dynamic probes from GLM-5.4 (754B) to Qwen4-35B-A3B via Unsloth GGUF Packed LoRA on Colab L4 (24GB) &amp; offline MacBook Pro M5 (32GB SSD Engram offload).</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="qwen4-35b-a3b">qwen4-35b-a3b</button><button type="button" class="p5-tag" data-tag="glm-5.4">glm-5.4</button><button type="button" class="p5-tag" data-tag="unsloth">unsloth</button><button type="button" class="p5-tag" data-tag="frida-17">frida-17</button><button type="button" class="p5-tag" data-tag="elf-so">elf-so</button><button type="button" class="p5-tag" data-tag="llama.cpp">llama.cpp</button><button type="button" class="p5-tag" data-tag="gguf-lora">gguf-lora</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">android-mitm-elf</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/qwen4-distill-frida17/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/qwen4-distill-frida17" target="_blank" rel="noopener">[repo ↗]</a><a class="p5-entry-link" href="https://colab.research.google.com/github/overkazaf/qwen4-distill-frida17/blob/main/qwen4_distill_frida17_colab_l4.ipynb" target="_blank" rel="noopener">[colab ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-mini_rootfs"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/mini_rootfs" target="_blank" rel="noopener">mini_rootfs</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">C</span><span class="p5-star-box" title="GitHub Stars">★ 0</span></span></div><p class="p5-entry-body">Minimal Linux/Android rootfs builder &amp; ~1,000-LOC zero-dependency custom ELF dynamic linker in C (PT_LOAD mmap, symbol hash lookup, relocations &amp; .init_array) for container-free embedded .so execution.</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="c">c</button><button type="button" class="p5-tag" data-tag="elf-linker">elf-linker</button><button type="button" class="p5-tag" data-tag="dynamic-linking">dynamic-linking</button><button type="button" class="p5-tag" data-tag="rootfs">rootfs</button><button type="button" class="p5-tag" data-tag="android-so">android-so</button><button type="button" class="p5-tag" data-tag="embedded-re">embedded-re</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">android-mitm-elf</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/mini_rootfs/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/mini_rootfs" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-rift"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/rift" target="_blank" rel="noopener">rift</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">Rust</span><span class="p5-star-box" title="GitHub Stars">★ 0</span></span></div><p class="p5-entry-body">~82K-LOC GPU-accelerated AI-native terminal in Rust: OSC 133 command blocks, Mission Control dock supervising coding agents (Claude Code, Codex, Gemini), policy autopilot, MCP server, SSH, Time Warp &amp; 32 dev tools.</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="rust">rust</button><button type="button" class="p5-tag" data-tag="wgpu">wgpu</button><button type="button" class="p5-tag" data-tag="terminal">terminal</button><button type="button" class="p5-tag" data-tag="ai-agents">ai-agents</button><button type="button" class="p5-tag" data-tag="mcp-server">mcp-server</button><button type="button" class="p5-tag" data-tag="ssh">ssh</button><button type="button" class="p5-tag" data-tag="time-warp">time-warp</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">ai-agent-rust</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/rift/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/rift" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-re-agent"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/re-agent" target="_blank" rel="noopener">re-agent</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">Go · TypeScript</span><span class="p5-star-box" title="GitHub Stars">★ 6</span></span></div><p class="p5-entry-body">Terminal-native reverse engineering &amp; CTF agent: planner / executor / researcher model routing, caveman read-only delegation, 9 workflow modes, 24 local binary tools &amp; radare2/Ghidra/JADX/Frida/unidbg integration.</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="ai-agent">ai-agent</button><button type="button" class="p5-tag" data-tag="ctf">ctf</button><button type="button" class="p5-tag" data-tag="binary-analysis">binary-analysis</button><button type="button" class="p5-tag" data-tag="caveman-isolation">caveman-isolation</button><button type="button" class="p5-tag" data-tag="radare2">radare2</button><button type="button" class="p5-tag" data-tag="ghidra">ghidra</button><button type="button" class="p5-tag" data-tag="frida">frida</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">ai-agent-rust</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/re-agent/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/re-agent" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-aria"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/aria" target="_blank" rel="noopener">aria</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">Python</span><span class="p5-star-box" title="GitHub Stars">★ 8</span></span></div><p class="p5-entry-body">Lossless audio service &amp; media research pipeline providing an HTTP API for AAC and Hi-Res ALAC (24-bit/48kHz) stream inspection, FairPlay KSM decryption chain analysis, and segmented m3u8 repackaging.</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="hi-res-alac">hi-res-alac</button><button type="button" class="p5-tag" data-tag="24bit-48khz">24bit-48khz</button><button type="button" class="p5-tag" data-tag="fairplay">fairplay</button><button type="button" class="p5-tag" data-tag="ksm">ksm</button><button type="button" class="p5-tag" data-tag="m3u8">m3u8</button><button type="button" class="p5-tag" data-tag="http-api">http-api</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">audio-sandbox</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/aria/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/aria" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-sidecar"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/sidecar" target="_blank" rel="noopener">sidecar</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">C</span><span class="p5-star-box" title="GitHub Stars">★ 1</span></span></div><p class="p5-entry-body">Lightweight zero-root Linux user-namespace (CLONE_NEWUSER) chroot launcher &amp; daemon supervisor in C for isolated FairPlay decrypt helpers — PTY log streaming, TCP port readiness checks &amp; graceful auto-restart.</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="c">c</button><button type="button" class="p5-tag" data-tag="user-namespace">user-namespace</button><button type="button" class="p5-tag" data-tag="rootless-chroot">rootless-chroot</button><button type="button" class="p5-tag" data-tag="linux-sandbox">linux-sandbox</button><button type="button" class="p5-tag" data-tag="fairplay">fairplay</button><button type="button" class="p5-tag" data-tag="pty">pty</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">audio-sandbox</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/sidecar/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/sidecar" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-reverse_engineering"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/reverse_engineering" target="_blank" rel="noopener">reverse_engineering</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">Hugo · Cookbook</span><span class="p5-star-box" title="GitHub Stars">★ 19</span></span></div><p class="p5-entry-body">194-chapter reverse engineering field manual &amp; interactive cookbooks (Android + Web + LLM Deobfuscation Dojo) covering DRM internals, white-box AES DFA, native VMP, Frida/eBPF tracing &amp; top-tier security papers.</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="194-chapters">194-chapters</button><button type="button" class="p5-tag" data-tag="cookbook">cookbook</button><button type="button" class="p5-tag" data-tag="drm">drm</button><button type="button" class="p5-tag" data-tag="android-native">android-native</button><button type="button" class="p5-tag" data-tag="web-vmp">web-vmp</button><button type="button" class="p5-tag" data-tag="ebpf">ebpf</button><button type="button" class="p5-tag" data-tag="whitebox-dfa">whitebox-dfa</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">cookbook-blog-slides</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/reverse_engineering/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/reverse_engineering" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-blogs"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/blogs" target="_blank" rel="noopener">blogs</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">Hugo · +5 Blog</span><span class="p5-star-box" title="GitHub Stars">★ 2</span></span></div><p class="p5-entry-body">+5 Security Research blog — 24+ primary technical investigations into Widevine L1/L3, PlayReady SL3000, RP2350 hardware DRM, ARM TrustZone EL0-&gt;EL3, OLLVM deobfuscation, and mobile risk-control signatures.</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="plus5-blog">plus5-blog</button><button type="button" class="p5-tag" data-tag="widevine-l1">widevine-l1</button><button type="button" class="p5-tag" data-tag="playready-sl3000">playready-sl3000</button><button type="button" class="p5-tag" data-tag="rp2350">rp2350</button><button type="button" class="p5-tag" data-tag="trustzone">trustzone</button><button type="button" class="p5-tag" data-tag="risk-control">risk-control</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">cookbook-blog-slides</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/blogs/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/blogs" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-        <article class="p5-entry" id="proj-share-slides"><div><div class="p5-entry-head"><h3 class="p5-entry-title"><a href="https://github.com/overkazaf/share-slides" target="_blank" rel="noopener">share-slides</a></h3><span class="p5-entry-badges"><span class="p5-lang-box">HTML · Slides</span><span class="p5-star-box" title="GitHub Stars">★ 0</span></span></div><p class="p5-entry-body">4-chapter (117-slide) verifiable talk series on AI agent harnesses (pi, oh-my-pi, re-agent) shipped with speaker teleprompters and 40 [A]/[B]/[C]-graded commit-pinned source forensics notes.</p><div class="p5-tags"><button type="button" class="p5-tag" data-tag="tech-talks">tech-talks</button><button type="button" class="p5-tag" data-tag="117-slides">117-slides</button><button type="button" class="p5-tag" data-tag="teleprompter">teleprompter</button><button type="button" class="p5-tag" data-tag="grade-a-audit">grade-a-audit</button><button type="button" class="p5-tag" data-tag="agent-harness">agent-harness</button></div></div><div class="p5-entry-foot"><span class="p5-entry-cat">cookbook-blog-slides</span><span class="p5-entry-links"><a class="p5-entry-link p5-entry-link-primary" href="https://overkazaf.github.io/share-slides/" target="_blank" rel="noopener">[./docs ↗]</a><a class="p5-entry-link" href="https://github.com/overkazaf/share-slides" target="_blank" rel="noopener">[repo ↗]</a></span></div></article>
-      </div><p class="p5-entry-body">Comprehensive Ghidra deobfuscation framework (OLLVM/Tigress CFF + 96 Z3-verified MBA rules).</p></article>
-        </noscript>
+        <a class="pub-card" href="https://overkazaf.github.io/reverse_engineering/" target="_blank" rel="noopener">
+          <div class="pub-card-head">
+            <span>RE Cookbook</span>
+            <span class="pub-card-meta">194 chapters ↗</span>
+          </div>
+          <p class="pub-card-desc en">Structured Android (111) and Web/JS (83) reverse-engineering field manual covering native VMP, white-box cryptography, Frida/eBPF, and Wasm.</p>
+          <p class="pub-card-desc zh">体系化逆向实战手册（111 篇 Android + 83 篇 Web），涵盖 Native VMP、白盒密码、Frida/eBPF 追踪与协议还原。</p>
+        </a>
+
+        <a class="pub-card" href="https://overkazaf.github.io/share-slides/" target="_blank" rel="noopener">
+          <div class="pub-card-head">
+            <span>Verifiable Talks</span>
+            <span class="pub-card-meta">4 decks ↗</span>
+          </div>
+          <p class="pub-card-desc en">Technical talk slide decks (117 slides) open-sourced alongside verbatim speaker scripts and [A]/[B]/[C] primary-source verification workbooks.</p>
+          <p class="pub-card-desc zh">4 套 Agent 架构技术分享幻灯片（117 页），同步开源逐页讲稿与 [A]/[B]/[C] 一手源码证据核查笔记。</p>
+        </a>
       </div>
-    </section>
 
-    <hr class="p5-hr" />
-
-    <!-- ====== SECTION 3: LAB DISPATCHES (~/blogs) ====== -->
-    <section id="dispatches" class="p5-section" aria-label="Lab Dispatches">
-      <div class="p5-section-head">
-        <h2 data-i18n="disp_title">Lab Dispatches // ~/blogs</h2>
-        <a class="p5-btn" href="https://overkazaf.github.io/blogs/" target="_blank" rel="noopener" data-i18n="disp_all">[cd ~/blogs &amp;&amp; ls -la ↗]</a>
+      <div class="group-label">
+        <span class="en">Selected Investigations (~/blogs)</span>
+        <span class="zh">代表性研究文章 (~/blogs)</span>
       </div>
-      <div class="p5-meta" data-i18n="disp_sub">tail -n 8 /var/log/plus5-research.log · primary technical investigations</div>
+      <div class="paper-list">
+        <div class="paper-row">
+          <span class="paper-date">2026-10</span>
+          <span class="paper-tag">[symex]</span>
+          <a class="paper-link" href="https://overkazaf.github.io/blogs/posts/ponce4ghidra-symbolic-execution-crackme/" target="_blank" rel="noopener">
+            <span class="en">Ponce4Ghidra Symbolic Execution in Action: From Crackme to 19-Byte License Key</span>
+            <span class="zh">Ponce4Ghidra 符号执行实战：从 Crackme 分支取反到 19 字节密钥求解</span>
+          </a>
+        </div>
+        <div class="paper-row">
+          <span class="paper-date">2026-09</span>
+          <span class="paper-tag">[hw-drm]</span>
+          <a class="paper-link" href="https://overkazaf.github.io/blogs/posts/rp2350-diy-audio-drm-from-scratch/" target="_blank" rel="noopener">
+            <span class="en">Building &amp; Attacking a Hardware Audio DRM System from Scratch on RP2350</span>
+            <span class="zh">在 RP2350 上从零构建并攻防一套完整硬件音频 DRM 系统</span>
+          </a>
+        </div>
+        <div class="paper-row">
+          <span class="paper-date">2026-08</span>
+          <span class="paper-tag">[mobile]</span>
+          <a class="paper-link" href="https://overkazaf.github.io/blogs/posts/pinduoduo-libpdd-secure-antitoken-evidence-boundaries/" target="_blank" rel="noopener">
+            <span class="en">Inside libpdd_secure.so Anti-Token: Telemetry &amp; Client-Side Evidence Boundaries</span>
+            <span class="zh">拆解 libpdd_secure.so Anti-Token：采集链路与客户端逆向证据边界</span>
+          </a>
+        </div>
+        <div class="paper-row">
+          <span class="paper-date">2026-08</span>
+          <span class="paper-tag">[drm]</span>
+          <a class="paper-link" href="https://overkazaf.github.io/blogs/posts/playready-pro-license-sl3000-deep-dive/" target="_blank" rel="noopener">
+            <span class="en">PlayReady SL3000 Deep Dive: Byte-Level PSSH, PRO/WRMHEADER, Cert Chains &amp; TEE</span>
+            <span class="zh">PlayReady SL3000 深度拆解：字节级 PSSH、PRO/WRMHEADER、证书链与 TEE</span>
+          </a>
+        </div>
+        <div class="paper-row">
+          <span class="paper-date">2026-08</span>
+          <span class="paper-tag">[drm]</span>
+          <a class="paper-link" href="https://overkazaf.github.io/blogs/posts/widevine-pssh-license-l1-deep-dive/" target="_blank" rel="noopener">
+            <span class="en">From PSSH to OEMCrypto L1: Reconstructing the Complete Widevine CENC Trust Chain</span>
+            <span class="zh">有了 PSSH 还是拿不到 Key：从 L3 到 OEMCrypto L1 的完整信任链拆解</span>
+          </a>
+        </div>
+        <div class="paper-row">
+          <span class="paper-date">2026-08</span>
+          <span class="paper-tag">[proto]</span>
+          <a class="paper-link" href="https://overkazaf.github.io/blogs/posts/netflix-msl-protocol-reverse-engineering/" target="_blank" rel="noopener">
+            <span class="en">Dissecting Netflix MSL into Bytes: Envelope Nesting, CBOR Integer Keys &amp; MediaDrm</span>
+            <span class="zh">把 Netflix MSL 拆成字节：三层信封、CBOR 整数键编码与真机 MediaDrm 复现</span>
+          </a>
+        </div>
+        <div class="paper-row">
+          <span class="paper-date">2026-06</span>
+          <span class="paper-tag">[deobf]</span>
+          <a class="paper-link" href="https://overkazaf.github.io/blogs/posts/ollvm-deobfuscation-engineering/" target="_blank" rel="noopener">
+            <span class="en">All Branches Lead to One Switch: Engineering OLLVM CFF/BCF/MBA Deobfuscation</span>
+            <span class="zh">万支归宗一个 Switch：OLLVM 控制流平坦化、虚假控制流与 MBA 反混淆工程实践</span>
+          </a>
+        </div>
+        <div class="paper-row">
+          <span class="paper-date">2026-05</span>
+          <span class="paper-tag">[tee]</span>
+          <a class="paper-link" href="https://overkazaf.github.io/blogs/posts/arm-trustzone-el0-to-el3-attack-chain-anatomy/" target="_blank" rel="noopener">
+            <span class="en">Four Exception Levels, Four Exploit Chains: ARM TrustZone EL0 → EL3 Anatomy</span>
+            <span class="zh">四个异常级别与四条攻击链：ARM TrustZone EL0 → EL3 提权路径解剖</span>
+          </a>
+        </div>
+      </div>
 
-      <div class="p5-table-wrap">
-        <table class="p5-table">
-          <thead>
-            <tr>
-              <th data-i18n="th_domain">Domain</th>
-              <th data-i18n="th_dispatch">Primary Investigation</th>
-              <th data-i18n="th_date">Date</th>
-            </tr>
-          </thead>
-          <tbody id="postList">
-            <tr><td class="p5-td-mono"><span class="p5-tag" style="cursor:default">symex</span></td><td><a class="p5-link" href="https://overkazaf.github.io/blogs/posts/ponce4ghidra-symbolic-execution-crackme/" target="_blank" rel="noopener">Ponce4Ghidra Symbolic Execution in Action: Solving Crackme &amp; 19-Byte License Keys</a></td><td class="p5-td-mono">2026-10-03</td></tr>
-            <tr><td class="p5-td-mono"><span class="p5-tag" style="cursor:default">hw-drm</span></td><td><a class="p5-link" href="https://overkazaf.github.io/blogs/posts/rp2350-diy-audio-drm-from-scratch/" target="_blank" rel="noopener">Building &amp; Attacking a Complete Hardware Audio DRM Prototype on RP2350</a></td><td class="p5-td-mono">2026-09-30</td></tr>
-            <tr><td class="p5-td-mono"><span class="p5-tag" style="cursor:default">mobile</span></td><td><a class="p5-link" href="https://overkazaf.github.io/blogs/posts/pinduoduo-libpdd-secure-antitoken-evidence-boundaries/" target="_blank" rel="noopener">Inside PDD libpdd_secure.so Anti-Token: Telemetry &amp; Client-Side Evidence Boundaries</a></td><td class="p5-td-mono">2026-08-26</td></tr>
-            <tr><td class="p5-td-mono"><span class="p5-tag" style="cursor:default">mobile</span></td><td><a class="p5-link" href="https://overkazaf.github.io/blogs/posts/meituan-mtgsig-dfp-risk-control-boundaries/" target="_blank" rel="noopener">Dissecting Meituan mtgsig: Call-Chain Recovery, Hardening &amp; Risk Control Boundaries</a></td><td class="p5-td-mono">2026-08-26</td></tr>
-            <tr><td class="p5-td-mono"><span class="p5-tag" style="cursor:default">drm</span></td><td><a class="p5-link" href="https://overkazaf.github.io/blogs/posts/playready-pro-license-sl3000-deep-dive/" target="_blank" rel="noopener">PlayReady SL3000 Deep Dive: Byte-Level PSSH, PRO/WRMHEADER, Certificates &amp; TEE</a></td><td class="p5-td-mono">2026-08-24</td></tr>
-            <tr><td class="p5-td-mono"><span class="p5-tag" style="cursor:default">drm</span></td><td><a class="p5-link" href="https://overkazaf.github.io/blogs/posts/widevine-pssh-license-l1-deep-dive/" target="_blank" rel="noopener">Widevine PSSH to OEMCrypto L1: Reconstructing the Complete CENC Trust Chain</a></td><td class="p5-td-mono">2026-08-24</td></tr>
-            <tr><td class="p5-td-mono"><span class="p5-tag" style="cursor:default">deobf</span></td><td><a class="p5-link" href="https://overkazaf.github.io/blogs/posts/ollvm-deobfuscation-engineering/" target="_blank" rel="noopener">All Branches Lead to One Switch: Engineering OLLVM CFF/BCF/MBA Deobfuscation</a></td><td class="p5-td-mono">2026-06-05</td></tr>
-            <tr><td class="p5-td-mono"><span class="p5-tag" style="cursor:default">tee</span></td><td><a class="p5-link" href="https://overkazaf.github.io/blogs/posts/arm-trustzone-el0-to-el3-attack-chain-anatomy/" target="_blank" rel="noopener">Four Exception Levels, Four Exploit Chains: ARM TrustZone EL0 -&gt; EL3 Anatomy</a></td><td class="p5-td-mono">2026-05-09</td></tr>
-          </tbody>
-        </table>
+      <div class="more-row">
+        <a href="https://overkazaf.github.io/blogs/posts/" target="_blank" rel="noopener">
+          <span class="en">→ Read all 24 technical investigations on +5 Security Research</span>
+          <span class="zh">→ 阅读 +5 Security Research 全部 24 篇研究长文</span>
+        </a>
       </div>
     </section>
   </main>
 
-  <!-- ====== [EOF] FOOTER ====== -->
-  <footer class="p5-footer">
-    <div>
-      <a href="https://overkazaf.github.io/overkazaf/">~/overkazaf</a> ·
-      <a href="https://overkazaf.github.io/blogs/" target="_blank" rel="noopener">~/blogs</a> ·
-      <a href="https://overkazaf.github.io/reverse_engineering/" target="_blank" rel="noopener">~/reverse_engineering</a> ·
-      <a href="https://overkazaf.github.io/share-slides/" target="_blank" rel="noopener">~/share-slides</a> ·
-      <a href="https://github.com/overkazaf" target="_blank" rel="noopener">github.com/overkazaf</a>
-    </div>
-    <div>
-      © 2026 <strong>0xaf (述而 // +5)</strong> · <span data-i18n="footer_note">Strictly for academic security research, defensive auditing &amp; interoperability analysis.</span>
-    </div>
-    <div>
-      <span class="p5-prompt">$</span> echo $MOTTO -&gt; <span class="p5-hl">"DRM systems don't break themselves."</span>
-    </div>
+  <footer class="footer">
+    <div>© 2026 0xaf (<a href="https://overkazaf.github.io/blogs/">+5 Security Research</a>) · <a href="https://github.com/overkazaf">github.com/overkazaf</a> · <a href="mailto:overkazaf@gmail.com">overkazaf@gmail.com</a></div>
+    <div class="en">All systems and publications are solely for academic research, defensive auditing, and interoperability analysis.</div>
+    <div class="zh">所有开源工具与研究文章仅用于学术研究、防御性安全审计与互操作性分析。</div>
   </footer>
 
-  <div id="p5Toast" class="p5-toast" role="status" aria-live="polite"></div>
+  <button id="back-to-top" type="button" aria-label="Back to top">[^] top</button>
 
   <script>
-    window.P5_I18N = {
-      en: {
-        nav_pipeline: "pipeline",
-        nav_arsenal: "arsenal(16)",
-        nav_dispatches: "dispatches",
-        hero_role: "// DRM & Security Researcher @ NetEase · ex-Alibaba Cloud & Acxiom · ECUST -> BUAA",
-        hero_focus: "DRM Cryptanalysis · Ghidra Program Analysis · Android Unpacking · AI RE Agents · Rust GPU Tooling",
-        hero_counts: "16 public systems · 24 research papers · 194 cookbook chapters",
-        cta_blog: "[cd ~/blogs ↗]",
-        cta_arsenal: "[ls ./arsenal (16)]",
-        cta_cookbook: "[~/reverse_engineering ↗]",
-        cta_slides: "[~/share-slides ↗]",
-        cta_wechat: "[wechat: _0xAF_]",
-        stat_projects: "public open-source systems",
-        stat_ghidra: "ghidra 11.x analysis stages",
-        stat_posts: "primary research papers",
-        stat_chapters: "re cookbook chapters",
-        stat_stars: "github stars [live]",
-        insight_tag: "[INSIGHT]",
-        insight_title: "Static SSA IR × SMT Solving × Runtime Probes × Domain-Distilled Agents",
-        insight_body: "10+ years dissecting commercial DRM stacks (Widevine L1/L3, FairPlay KSM, PlayReady SL3000), hardened Android native binaries, and ARM TrustZone (EL0 -> EL3) internals — turning compiler High P-Code SSA, Z3/angr symbolic execution, Frida 17/eBPF dynamic tracing, and domain-distilled local LLMs into reproducible open-source infrastructure.",
-        pipe_title: "Ghidra Binary Analysis Pipeline",
-        pipe_sub: "hardened ELF / PE / Mach-O / JNI .so / raw firmware -> click any stage to jump to workbench",
-        pipe_1: "Deflatten OLLVM/Tigress CFF + 96 Z3-verified MBA rules + VM/strings",
-        pipe_2: "Recover interprocedural structs, unions & stripped (-fno-rtti) C++ vtables",
-        pipe_3: "Hybrid High P-Code SSA + angr VEX/Z3 taint & SARIF 2.1.0 scanner",
-        pipe_4: "Interactive Find/Avoid path steering & multi-solution Z3 solving",
-        pipe_5: "Synthesize AFL++ / libFuzzer + Android NDK JNI fuzz bundles",
-        matrix_title: "Open-Source Arsenal",
-        search_placeholder: "pattern (e.g. ghidra, z3, frida, ebpf, rust, fairplay, vtable, agent)...",
-        sort_curated: "--sort=curated",
-        sort_stars: "--sort=stars",
-        sort_name: "--sort=alpha",
-        btn_site: "[./docs ↗]",
-        btn_repo: "[repo ↗]",
-        disp_title: "Lab Dispatches // ~/blogs",
-        disp_sub: "tail -n 8 /var/log/plus5-research.log · primary technical investigations",
-        disp_all: "[cd ~/blogs && ls -la ↗]",
-        th_domain: "Domain",
-        th_dispatch: "Primary Investigation",
-        th_date: "Date",
-        footer_note: "Strictly for academic security research, defensive auditing & interoperability analysis.",
-        empty_msg: "grep: 0 matches in ./arsenal/ — press [ESC] to reset filters.",
-        copied_wechat: "[copied] WeChat ID: _0xAF_ (mention research topic)"
-      },
-      zh: {
-        nav_pipeline: "ghidra流水线",
-        nav_arsenal: "开源矩阵(16)",
-        nav_dispatches: "研究长文",
-        hero_role: "// DRM 与安全研究员 @ 网易 NetEase · 曾任阿里云 Alibaba Cloud & Acxiom · ECUST -> BUAA",
-        hero_focus: "DRM 密码学剖析 · Ghidra 程序分析 · Android 三引擎脱壳 · 逆向 AI Agent · Rust GPU 终端",
-        hero_counts: "16 个公开系统 · 24 篇一手研究长文 · 194 章逆向工程实战手册",
-        cta_blog: "[cd ~/blogs 博客 ↗]",
-        cta_arsenal: "[ls ./arsenal (16)]",
-        cta_cookbook: "[~/reverse_engineering 手册 ↗]",
-        cta_slides: "[~/share-slides 演讲 ↗]",
-        cta_wechat: "[微信: _0xAF_]",
-        stat_projects: "原创公开开源系统",
-        stat_ghidra: "Ghidra 11.x 协同分析阶段",
-        stat_posts: "一手深度安全研究长文",
-        stat_chapters: "逆向工程 Cookbook 章节",
-        stat_stars: "GitHub Stars [实时同步]",
-        insight_tag: "[启发时刻]",
-        insight_title: "静态编译器 SSA IR × SMT 符号求解 × 内核动态探针 × 垂域蒸馏智能体",
-        insight_body: "10+ 年商业级流媒体 DRM（Widevine L1/L3、FairPlay KSM、PlayReady SL3000）、移动端高强度加固对抗与 ARM TrustZone (EL0 -> EL3) 研究积淀 —— 将 High P-Code SSA 数据流、Z3/angr 符号执行、Frida 17/eBPF 动态追踪与垂域蒸馏本地大模型锻造为可复现的开源安全基础设施。",
-        pipe_title: "Ghidra 二进制分析五阶段协同流水线",
-        pipe_sub: "高强度混淆/去符号 ELF · PE · Mach-O · JNI .so · 裸机固件 -> 点击任意阶段直达对应工作台",
-        pipe_1: "OLLVM/Tigress 平坦化还原 + 96 条 Z3 证明 MBA 化简 + 字符串/VMP",
-        pipe_2: "跨过程结构体/联合体恢复 + 无 RTTI (-fno-rtti) C++ 虚表重建",
-        pipe_3: "High P-Code SSA + angr VEX/Z3 双引擎污点与 SARIF 2.1.0 审计",
-        pipe_4: "反编译视图标记 Find/Avoid，交互式枚举 Z3 多组约束输入",
-        pipe_5: "四维打分 + JNI 桩合成，一键导出 AFL++ / libFuzzer / NDK 工程",
-        matrix_title: "旗舰开源项目矩阵",
-        search_placeholder: "输入正则/关键词检索 16 个系统 (ghidra, z3, frida, ebpf, rust, fairplay, vtable)...",
-        sort_curated: "--sort=精选矩阵",
-        sort_stars: "--sort=stars",
-        sort_name: "--sort=名称排序",
-        btn_site: "[./docs ↗]",
-        btn_repo: "[repo ↗]",
-        disp_title: "实验室研究精选 // ~/blogs",
-        disp_sub: "tail -n 8 /var/log/plus5-research.log · +5 Security Research 一手深度长文",
-        disp_all: "[cd ~/blogs 查看全部 ↗]",
-        th_domain: "领域",
-        th_dispatch: "一手深度研究标题",
-        th_date: "日期",
-        footer_note: "所有开源工具与研究文章仅用于学术研究、防御性审计与互操作性分析。",
-        empty_msg: "grep: ./arsenal/ 中无匹配项 —— 按 [ESC] 键重置筛选条件。",
-        copied_wechat: "[已复制] 微信号: _0xAF_ (添加请备注技术交流方向)"
-      }
-    };
-
-    var CATEGORIES = [
-      { id: "all", en: "all", zh: "全部" },
-      { id: "ghidra", en: "ghidra-suite", zh: "ghidra套件" },
-      { id: "mobile", en: "android-mitm-elf", zh: "android脱壳-mitm" },
-      { id: "ai", en: "ai-agent-rust", zh: "ai智能体-gpu终端" },
-      { id: "audio", en: "audio-sandbox", zh: "音频管线-沙箱" },
-      { id: "research", en: "cookbook-blog-slides", zh: "手册-博客-演讲" }
-    ];
-
-    var PROJECTS = [
-      {
-        order: 1,
-        name: "D810G",
-        category: "ghidra",
-        lang: "Python · Java",
-        stars: 10,
-        repo: "https://github.com/overkazaf/D810G",
-        site: "https://overkazaf.github.io/D810G/",
-        tags: ["ghidra", "deobfuscation", "ollvm", "tigress", "z3", "96-mba", "unicorn", "vmp"],
-        en: "Comprehensive deobfuscation framework for Ghidra: OLLVM/Tigress CFF deflattening via Unicorn, 96 Z3-verified MBA simplification rules, opaque predicates, BCF removal, string decryption & VM devirtualization (398 tests, CLI + Plugin).",
-        zh: "Ghidra 全功能反混淆框架：支持 OLLVM/Tigress 控制流平坦化还原（Unicorn 仿真）、96 条 Z3 证明 MBA 化简规则、不透明谓词与虚假控制流消除、字符串解密及 VM 反虚拟化（398 项测试，支持插件与独立 CLI）。"
-      },
-      {
-        order: 2,
-        name: "VulnHunter4Ghidra",
-        category: "ghidra",
-        lang: "Python · Java",
-        stars: 0,
-        repo: "https://github.com/overkazaf/VulnHunter4Ghidra",
-        site: "https://overkazaf.github.io/VulnHunter4Ghidra/",
-        tags: ["ghidra", "pcode-ssa", "angr", "z3", "taint", "cwe", "sarif", "firmware"],
-        en: "Hybrid High P-Code SSA & angr VEX/Z3 binary taint workbench and stateful CWE scanner (UAF, Double Free, Int Overflow, Stack OOB) across ELF, PE, Mach-O, JNI .so & raw firmware with SARIF 2.1.0 CI/CD gating.",
-        zh: "High P-Code SSA + angr VEX/Z3 双引擎二进制污点分析与有状态 CWE 漏洞扫描工作台（覆盖 UAF、Double Free、整数溢出、栈越界），支持 ELF/PE/Mach-O/JNI .so/固件及 SARIF 2.1.0 CI 门禁。"
-      },
-      {
-        order: 3,
-        name: "Structor4Ghidra",
-        category: "ghidra",
-        lang: "Java 21",
-        stars: 0,
-        repo: "https://github.com/overkazaf/Structor4Ghidra",
-        site: "https://overkazaf.github.io/Structor4Ghidra/",
-        tags: ["ghidra-11.4+", "pure-java", "struct-recovery", "vtable", "fno-rtti", "sleigh"],
-        en: "Zero-dependency pure-Java interprocedural struct, union conflict, strided array & stripped (-fno-rtti) C++ class/vtable reconstruction workbench across all Ghidra SLEIGH CPUs (no 4 KB cutoff, headless .h/JSON export).",
-        zh: "零外部依赖纯 Java 跨调用图 C 结构体、联合体冲突消解、步长数组识别与无 RTTI（-fno-rtti）去符号 C++ 虚表重建工作台，突破 4 KB 截断限制，支持全 SLEIGH 架构与无头导出 .h 头文件。"
-      },
-      {
-        order: 4,
-        name: "FuzzGen4Ghidra",
-        category: "ghidra",
-        lang: "Python · Java",
-        stars: 1,
-        repo: "https://github.com/overkazaf/FuzzGen4Ghidra",
-        site: "https://overkazaf.github.io/FuzzGen4Ghidra/",
-        tags: ["ghidra", "angr", "afl++", "libfuzzer", "android-ndk", "jni-harness"],
-        en: "Automated fuzzing harness synthesizer for Ghidra + angr: 4-axis target scoring, decompiler parameter type recovery, JNIEnv/JavaVM stubs, load-bias local symbol calls & ready-to-build AFL++ / libFuzzer / NDK bundles.",
-        zh: "基于 Ghidra + angr 的自动化 Fuzz Harness 生成插件：四维目标打分、反编译参数类型恢复、JNIEnv/JavaVM 桩合成、非导出符号基址调用，一键生成可编译 AFL++ / libFuzzer / Android NDK 工程包。"
-      },
-      {
-        order: 5,
-        name: "Ponce4Ghidra",
-        category: "ghidra",
-        lang: "Python · Java",
-        stars: 3,
-        repo: "https://github.com/overkazaf/Ponce4Ghidra",
-        site: "https://overkazaf.github.io/Ponce4Ghidra/",
-        tags: ["ghidra", "symex", "angr", "z3", "smt", "crackme", "arm64"],
-        en: "Interactive symbolic execution & taint plugin inside Ghidra: symbolize argv/args/registers/memory, mark Find & Avoid targets in Decompiler or Listing views, and enumerate multi-solution Z3 inputs.",
-        zh: "Ghidra 交互式符号执行与污点分析插件：支持 argv/函数参数/寄存器/内存四类符号化，在反编译或汇编视图直接标记 Find/Avoid 目标地址并自动求解多组 Z3 约束输入。"
-      },
-      {
-        order: 6,
-        name: "unpack",
-        category: "mobile",
-        lang: "Python",
-        stars: 21,
-        repo: "https://github.com/overkazaf/unpack",
-        site: "https://overkazaf.github.io/unpack/",
-        tags: ["android", "dex-unpacker", "frida", "ebpf", "24-packers", "libart"],
-        en: "End-to-end Android APK unpacker (scan -> dump -> repair -> verify): 6-D weighted scanner for 24 commercial packers, 3 dump engines (/proc/pid/mem, Frida w/ 7 anti-detect bypasses, libart.so eBPF uprobes) & 7-step DEX repair.",
-        zh: "Android 全链路自动脱壳管线（scan -> dump -> repair -> verify）：识别 24 家商业壳厂商，内置 Memory、Frida（含 7 项反检测绕过）、eBPF（libart.so uprobe）三引擎与 7 步 DEX 结构修复。"
-      },
-      {
-        order: 7,
-        name: "cap",
-        category: "mobile",
-        lang: "Go · Svelte",
-        stars: 6,
-        repo: "https://github.com/overkazaf/cap",
-        site: "https://overkazaf.github.io/cap/",
-        tags: ["mitm-proxy", "go", "wails", "svelte", "jadx-correlation", "protobuf", "sign-inference"],
-        en: "MITM proxy crafted for reverse engineering: LLM-ready JSONL output, signature algorithm inference, JADX Retrofit/OkHttp source-line correlation, schema-less Protobuf decoding, native Wails+Svelte GUI & 5-language replay codegen.",
-        zh: "专为逆向工程打造的桌面端 MITM 代理（Wails + Svelte）：输出 LLM 友好 JSONL、自动推断签名算法、关联定位 JADX 反编译源码行、无 Schema Protobuf 解析及 5 语言重放代码生成。"
-      },
-      {
-        order: 8,
-        name: "qwen4-distill-frida17",
-        category: "mobile",
-        lang: "Jupyter · Python",
-        stars: 0,
-        repo: "https://github.com/overkazaf/qwen4-distill-frida17",
-        site: "https://overkazaf.github.io/qwen4-distill-frida17/",
-        colab: "https://colab.research.google.com/github/overkazaf/qwen4-distill-frida17/blob/main/qwen4_distill_frida17_colab_l4.ipynb",
-        tags: ["qwen4-35b-a3b", "glm-5.4", "unsloth", "frida-17", "elf-so", "llama.cpp", "gguf-lora"],
-        en: "Distilling ELF .so static ABI/offset contract analysis + Frida 17 dynamic probes from GLM-5.4 (754B) to Qwen4-35B-A3B via Unsloth GGUF Packed LoRA on Colab L4 (24GB) & offline MacBook Pro M5 (32GB SSD Engram offload).",
-        zh: "动静结合垂域大模型蒸馏实战：在 Colab L4 (24GB) 上通过 Unsloth GGUF Packed 训练将 GLM-5.4 (754B) 的 .so 静态契约分析 + Frida 17 动态探针能力蒸馏至 Qwen4-35B-A3B，并在 32GB M5 Mac 上离线高速推理。"
-      },
-      {
-        order: 9,
-        name: "mini_rootfs",
-        category: "mobile",
-        lang: "C",
-        stars: 0,
-        repo: "https://github.com/overkazaf/mini_rootfs",
-        site: "https://overkazaf.github.io/mini_rootfs/",
-        tags: ["c", "elf-linker", "dynamic-linking", "rootfs", "android-so", "embedded-re"],
-        en: "Minimal Linux/Android rootfs builder & ~1,000-LOC zero-dependency custom ELF dynamic linker in C (PT_LOAD mmap, symbol hash lookup, relocations & .init_array) for container-free embedded .so execution.",
-        zh: "纯 C 实现的最小化 Linux/Android rootfs 构建器与 ~1,000 行零依赖自定义 ELF 动态链接器（手写 PT_LOAD 映射、符号哈希解析、重定位与 .init_array），用于无容器嵌入式 .so 沙箱执行。"
-      },
-      {
-        order: 10,
-        name: "rift",
-        category: "ai",
-        lang: "Rust",
-        stars: 0,
-        repo: "https://github.com/overkazaf/rift",
-        site: "https://overkazaf.github.io/rift/",
-        tags: ["rust", "wgpu", "terminal", "ai-agents", "mcp-server", "ssh", "time-warp"],
-        en: "~82K-LOC GPU-accelerated AI-native terminal in Rust: OSC 133 command blocks, Mission Control dock supervising coding agents (Claude Code, Codex, Gemini), policy autopilot, MCP server, SSH, Time Warp & 32 dev tools.",
-        zh: "~82K 行纯 Rust + wgpu GPU 加速 AI 原生终端：OSC 133 命令块、多编码 Agent 指挥舱（Mission Control）、策略自动审批、内置 MCP Server、SSH 管理器、Time Warp 屏幕回溯与 32 款内置开发工具。"
-      },
-      {
-        order: 11,
-        name: "re-agent",
-        category: "ai",
-        lang: "Go · TypeScript",
-        stars: 6,
-        repo: "https://github.com/overkazaf/re-agent",
-        site: "https://overkazaf.github.io/re-agent/",
-        tags: ["ai-agent", "ctf", "binary-analysis", "caveman-isolation", "radare2", "ghidra", "frida"],
-        en: "Terminal-native reverse engineering & CTF agent: planner / executor / researcher model routing, caveman read-only delegation, 9 workflow modes, 24 local binary tools & radare2/Ghidra/JADX/Frida/unidbg integration.",
-        zh: "终端原生逆向工程与 CTF 智能体：planner / executor / researcher 三席位模型路由、caveman 宿主级只读隔离委派、9 种工作流模式、24 款内置二进制工具，深度集成 radare2/Ghidra/JADX/Frida/unidbg。"
-      },
-      {
-        order: 12,
-        name: "aria",
-        category: "audio",
-        lang: "Python",
-        stars: 8,
-        repo: "https://github.com/overkazaf/aria",
-        site: "https://overkazaf.github.io/aria/",
-        tags: ["hi-res-alac", "24bit-48khz", "fairplay", "ksm", "m3u8", "http-api"],
-        en: "Lossless audio service & media research pipeline providing an HTTP API for AAC and Hi-Res ALAC (24-bit/48kHz) stream inspection, FairPlay KSM decryption chain analysis, and segmented m3u8 repackaging.",
-        zh: "无损音频流处理服务与研究管线：提供支持 AAC 与 Hi-Res ALAC (24-bit/48kHz) 的 HTTP API、FairPlay KSM 密钥交换解密链路与 m3u8 分片容器重封装。"
-      },
-      {
-        order: 13,
-        name: "sidecar",
-        category: "audio",
-        lang: "C",
-        stars: 1,
-        repo: "https://github.com/overkazaf/sidecar",
-        site: "https://overkazaf.github.io/sidecar/",
-        tags: ["c", "user-namespace", "rootless-chroot", "linux-sandbox", "fairplay", "pty"],
-        en: "Lightweight zero-root Linux user-namespace (CLONE_NEWUSER) chroot launcher & daemon supervisor in C for isolated FairPlay decrypt helpers — PTY log streaming, TCP port readiness checks & graceful auto-restart.",
-        zh: "纯 C 编写的轻量级免 Root Linux User Namespace (CLONE_NEWUSER) chroot 启动器与进程监管器：专为隔离运行 FairPlay 解密辅助进程设计，支持 PTY 日志流、端口就绪探针与优雅热重启。"
-      },
-      {
-        order: 14,
-        name: "reverse_engineering",
-        category: "research",
-        lang: "Hugo · Cookbook",
-        stars: 19,
-        repo: "https://github.com/overkazaf/reverse_engineering",
-        site: "https://overkazaf.github.io/reverse_engineering/",
-        tags: ["194-chapters", "cookbook", "drm", "android-native", "web-vmp", "ebpf", "whitebox-dfa"],
-        en: "194-chapter reverse engineering field manual & interactive cookbooks (Android + Web + LLM Deobfuscation Dojo) covering DRM internals, white-box AES DFA, native VMP, Frida/eBPF tracing & top-tier security papers.",
-        zh: "194 章系统化逆向工程实战 Cookbook（Android 册 + Web 册 + AI 反混淆四关靶场）：涵盖流媒体 DRM、白盒密码 DFA、Native/JS VMP 加固对抗、Frida/eBPF 追踪与顶会论文精读。"
-      },
-      {
-        order: 15,
-        name: "blogs",
-        category: "research",
-        lang: "Hugo · +5 Blog",
-        stars: 2,
-        repo: "https://github.com/overkazaf/blogs",
-        site: "https://overkazaf.github.io/blogs/",
-        tags: ["plus5-blog", "widevine-l1", "playready-sl3000", "rp2350", "trustzone", "risk-control"],
-        en: "+5 Security Research blog — 24+ primary technical investigations into Widevine L1/L3, PlayReady SL3000, RP2350 hardware DRM, ARM TrustZone EL0->EL3, OLLVM deobfuscation, and mobile risk-control signatures.",
-        zh: "+5 Security Research 安全研究博客：24+ 篇一手深度长文，系统拆解 Widevine L1/L3、PlayReady SL3000、RP2350 硬件 DRM、ARM TrustZone EL0->EL3、OLLVM 反混淆与移动端风控签名。"
-      },
-      {
-        order: 16,
-        name: "share-slides",
-        category: "research",
-        lang: "HTML · Slides",
-        stars: 0,
-        repo: "https://github.com/overkazaf/share-slides",
-        site: "https://overkazaf.github.io/share-slides/",
-        tags: ["tech-talks", "117-slides", "teleprompter", "grade-a-audit", "agent-harness"],
-        en: "4-chapter (117-slide) verifiable talk series on AI agent harnesses (pi, oh-my-pi, re-agent) shipped with speaker teleprompters and 40 [A]/[B]/[C]-graded commit-pinned source forensics notes.",
-        zh: "4 讲 117 页可核查技术分享合集（从通用 Agent Harness、解剖 pi、精讲 oh-my-pi 到自研 re-agent）：连同演讲提词器与 40 份钉死 commit:line 的 [A]/[B]/[C] 分级源码取证笔记一起开源。"
-      }
-    ];
-
-    var POSTS = [
-      {
-        tag: "symex",
-        date: "2026-10-03",
-        url: "https://overkazaf.github.io/blogs/posts/ponce4ghidra-symbolic-execution-crackme/",
-        en: "Ponce4Ghidra Symbolic Execution in Action: Solving Crackme & 19-Byte License Keys",
-        zh: "右键点两下，密码就出来了 — Ponce4Ghidra 符号执行实战：从 crackme 到 19 字节 license key"
-      },
-      {
-        tag: "hw-drm",
-        date: "2026-09-30",
-        url: "https://overkazaf.github.io/blogs/posts/rp2350-diy-audio-drm-from-scratch/",
-        en: "Building & Attacking a Complete Hardware Audio DRM Prototype on RP2350",
-        zh: "用 RP2350 从零搭建一个音频 DRM 系统（密钥分层 + TrustZone-M + 8 种攻击自评）"
-      },
-      {
-        tag: "mobile",
-        date: "2026-08-26",
-        url: "https://overkazaf.github.io/blogs/posts/pinduoduo-libpdd-secure-antitoken-evidence-boundaries/",
-        en: "Inside PDD libpdd_secure.so Anti-Token: Telemetry & Client-Side Evidence Boundaries",
-        zh: "拆开 anti-token 以后 — 拼多多 libpdd_secure.so 历史样本中的环境记录与服务端盲区"
-      },
-      {
-        tag: "mobile",
-        date: "2026-08-26",
-        url: "https://overkazaf.github.io/blogs/posts/meituan-mtgsig-dfp-risk-control-boundaries/",
-        en: "Dissecting Meituan mtgsig: Call-Chain Recovery, Hardening & Risk Control Boundaries",
-        zh: "签名过了，订单就安全吗 — 拆解美团 mtgsig：调用链还原、加固架构与算法边界"
-      },
-      {
-        tag: "drm",
-        date: "2026-08-24",
-        url: "https://overkazaf.github.io/blogs/posts/playready-pro-license-sl3000-deep-dive/",
-        en: "PlayReady SL3000 Deep Dive: Byte-Level PSSH, PRO/WRMHEADER, Certificates & TEE",
-        zh: "一段 UTF-16 XML 凭什么管住 4K？PlayReady SL3000 套娃式信任链深度剖析"
-      },
-      {
-        tag: "drm",
-        date: "2026-08-24",
-        url: "https://overkazaf.github.io/blogs/posts/widevine-pssh-license-l1-deep-dive/",
-        en: "Widevine PSSH to OEMCrypto L1: Reconstructing the Complete CENC Trust Chain",
-        zh: "有了 PSSH 还是拿不到 Key，从 L3 到 OEMCrypto L1 有多远 — Widevine 完整信任链还原"
-      },
-      {
-        tag: "deobf",
-        date: "2026-06-05",
-        url: "https://overkazaf.github.io/blogs/posts/ollvm-deobfuscation-engineering/",
-        en: "All Branches Lead to One Switch: Engineering OLLVM CFF/BCF/MBA Deobfuscation",
-        zh: "所有分支都指向同一个 switch，然后呢 — OLLVM 三大混淆 Pass 工程原理与去混淆实战"
-      },
-      {
-        tag: "tee",
-        date: "2026-05-09",
-        url: "https://overkazaf.github.io/blogs/posts/arm-trustzone-el0-to-el3-attack-chain-anatomy/",
-        en: "Four Exception Levels, Four Exploit Chains: ARM TrustZone EL0 -> EL3 Anatomy",
-        zh: "四层特权，四条链，一个目标 — ARM TrustZone EL0 -> EL3 提权攻击链解剖"
-      }
-    ];
-
-    var activeCategory = "all";
-    var searchQuery = "";
-    var sortMode = "curated";
-
-    function getLang() {
-      return document.documentElement.getAttribute("data-lang") === "zh" ? "zh" : "en";
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, function (s) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s];
-      });
-    }
-
-    function getCategoryMeta(catId) {
-      for (var i = 0; i < CATEGORIES.length; i++) {
-        if (CATEGORIES[i].id === catId) return CATEGORIES[i];
-      }
-      return CATEGORIES[0];
-    }
-
-    function renderTabs() {
-      var lang = getLang();
-      var wrap = document.getElementById("catTabs");
-      if (!wrap) return;
-      wrap.innerHTML = CATEGORIES.map(function (cat) {
-        var count = cat.id === "all"
-          ? PROJECTS.length
-          : PROJECTS.filter(function (p) { return p.category === cat.id; }).length;
-        var label = lang === "zh" ? cat.zh : cat.en;
-        var cls = activeCategory === cat.id ? "p5-tag active" : "p5-tag";
-        return '<button type="button" role="tab" class="' + cls + '" data-cat="' + cat.id + '">' +
-          escapeHtml(label) + ' (' + count + ')</button>';
-      }).join("");
-
-      wrap.querySelectorAll(".p5-tag").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          activeCategory = btn.getAttribute("data-cat");
-          renderTabs();
-          renderProjects();
-        });
-      });
-    }
-
-    function renderProjects() {
-      var lang = getLang();
-      var dict = window.P5_I18N[lang];
-      var q = searchQuery.trim().toLowerCase();
-
-      var list = PROJECTS.filter(function (p) {
-        if (activeCategory !== "all" && p.category !== activeCategory) return false;
-        if (!q) return true;
-        var hay = [p.name, p.lang, p.en, p.zh].concat(p.tags).join(" ").toLowerCase();
-        return hay.indexOf(q) !== -1;
-      });
-
-      if (sortMode === "stars") {
-        list = list.slice().sort(function (a, b) { return (b.stars - a.stars) || (a.order - b.order); });
-      } else if (sortMode === "name") {
-        list = list.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
-      } else {
-        list = list.slice().sort(function (a, b) { return a.order - b.order; });
-      }
-
-      var counter = document.getElementById("resultCounter");
-      if (counter) {
-        counter.textContent = lang === "zh"
-          ? "当前匹配 " + list.length + " / " + PROJECTS.length + " 个原创公开系统 · 按 [/] 聚焦检索 · [ESC] 重置"
-          : "showing " + list.length + " / " + PROJECTS.length + " public systems · press [/] to grep · [ESC] to reset";
-      }
-
-      var grid = document.getElementById("projectsGrid");
-      if (!grid) return;
-      if (list.length === 0) {
-        grid.innerHTML = '<div class="p5-empty">' + escapeHtml(dict.empty_msg) + '</div>';
-        return;
-      }
-
-      grid.innerHTML = list.map(function (p) {
-        var catMeta = getCategoryMeta(p.category);
-        var catLabel = lang === "zh" ? catMeta.zh : catMeta.en;
-        var desc = lang === "zh" ? p.zh : p.en;
-        var colabLink = p.colab
-          ? '<a class="p5-entry-link" href="' + escapeHtml(p.colab) + '" target="_blank" rel="noopener">[colab ↗]</a>'
-          : '';
-        return '<article class="p5-entry" id="proj-' + escapeHtml(p.name) + '">' +
-          '<div>' +
-            '<div class="p5-entry-head">' +
-              '<h3 class="p5-entry-title"><a href="' + escapeHtml(p.repo) + '" target="_blank" rel="noopener">' + escapeHtml(p.name) + '</a></h3>' +
-              '<span class="p5-entry-badges">' +
-                '<span class="p5-lang-box">' + escapeHtml(p.lang) + '</span>' +
-                '<span class="p5-star-box" title="GitHub Stars">★ ' + p.stars + '</span>' +
-              '</span>' +
-            '</div>' +
-            '<p class="p5-entry-body">' + escapeHtml(desc) + '</p>' +
-            '<div class="p5-tags">' +
-              p.tags.map(function (tag) {
-                return '<button type="button" class="p5-tag" data-tag="' + escapeHtml(tag) + '">' + escapeHtml(tag) + '</button>';
-              }).join("") +
-            '</div>' +
-          '</div>' +
-          '<div class="p5-entry-foot">' +
-            '<span class="p5-entry-cat">' + escapeHtml(catLabel) + '</span>' +
-            '<span class="p5-entry-links">' +
-              '<a class="p5-entry-link p5-entry-link-primary" href="' + escapeHtml(p.site) + '" target="_blank" rel="noopener">' + escapeHtml(dict.btn_site) + '</a>' +
-              '<a class="p5-entry-link" href="' + escapeHtml(p.repo) + '" target="_blank" rel="noopener">' + escapeHtml(dict.btn_repo) + '</a>' +
-              colabLink +
-            '</span>' +
-          '</div>' +
-        '</article>';
-      }).join("");
-
-      grid.querySelectorAll(".p5-tag[data-tag]").forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          var val = chip.getAttribute("data-tag");
-          var inp = document.getElementById("searchInput");
-          if (inp) inp.value = val;
-          searchQuery = val;
-          activeCategory = "all";
-          renderTabs();
-          renderProjects();
-        });
-      });
-    }
-
-    function renderPosts() {
-      var lang = getLang();
-      var tbody = document.getElementById("postList");
-      if (!tbody) return;
-      tbody.innerHTML = POSTS.map(function (post) {
-        var title = lang === "zh" ? post.zh : post.en;
-        return '<tr>' +
-          '<td class="p5-td-mono"><span class="p5-tag" style="cursor:default">' + escapeHtml(post.tag) + '</span></td>' +
-          '<td><a class="p5-link" href="' + escapeHtml(post.url) + '" target="_blank" rel="noopener">' + escapeHtml(title) + '</a></td>' +
-          '<td class="p5-td-mono">' + escapeHtml(post.date) + '</td>' +
-        '</tr>';
-      }).join("");
-    }
-
-    function showToast(msg) {
-      var el = document.getElementById("p5Toast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add("visible");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(function () { el.classList.remove("visible"); }, 2800);
-    }
-
-    async function hydrateGitHubStars() {
-      try {
-        var cacheKey = "p5_stars_v1";
-        var cached = sessionStorage.getItem(cacheKey);
-        var starMap = null;
-        if (cached) {
-          var parsed = JSON.parse(cached);
-          if (Date.now() - parsed.ts < 15 * 60 * 1000) starMap = parsed.map;
-        }
-        if (!starMap) {
-          var resp = await fetch("https://api.github.com/users/overkazaf/repos?per_page=100");
-          if (!resp.ok) return;
-          var repos = await resp.json();
-          starMap = {};
-          repos.forEach(function (r) {
-            if (r && r.name && typeof r.stargazers_count === "number") {
-              starMap[r.name] = r.stargazers_count;
-            }
-          });
-          sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), map: starMap }));
-        }
-        var total = 0;
-        PROJECTS.forEach(function (p) {
-          if (typeof starMap[p.name] === "number") p.stars = starMap[p.name];
-          total += p.stars;
-        });
-        var totalEl = document.getElementById("totalStarsVal");
-        if (totalEl) totalEl.textContent = String(total);
-        renderProjects();
-      } catch (_) {}
-    }
-
-    /* ══════════════════════════════════════════════════════════════════════
-       +5 // terminal theme — Shared Runtime (Theme, Lang, Progress, Copy, Keys)
-       Uses the exact same localStorage('pref-theme') key as overkazaf/blogs!
-       ══════════════════════════════════════════════════════════════════════ */
-    document.addEventListener('DOMContentLoaded', function () {
-      // 1. Reading progress bar
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('themeBtn');
+      var langBtn = document.getElementById('langBtn');
       var prog = document.getElementById('reading-progress');
-      if (!prog) {
-        prog = document.createElement('div');
-        prog.id = 'reading-progress';
-        document.body.prepend(prog);
+      var topBtn = document.getElementById('back-to-top');
+      var grepInput = document.getElementById('grepInput');
+      var tabs = Array.from(document.querySelectorAll('.tab'));
+      var items = Array.from(document.querySelectorAll('.proj-item'));
+      var groups = Array.from(document.querySelectorAll('.group[data-group]'));
+      var countNote = document.getElementById('countNote');
+      var emptyMsg = document.getElementById('emptyMsg');
+      var activeCat = 'all';
+
+      function syncUI() {
+        var t = html.getAttribute('data-theme') || 'dark';
+        themeBtn.textContent = t === 'dark' ? '[paper]' : '[crt]';
+        var l = html.getAttribute('data-lang') || 'en';
+        langBtn.textContent = l === 'zh' ? '[EN]' : '[中文]';
+        updateFilter();
       }
 
-      // 2. Floating [^] top button (exact match with overkazaf/blogs)
-      var topBtn = document.getElementById('back-to-top');
-      if (!topBtn) {
-        topBtn = document.createElement('button');
-        topBtn.id = 'back-to-top';
-        topBtn.textContent = '[^] top';
-        topBtn.setAttribute('aria-label', 'Back to top');
-        document.body.appendChild(topBtn);
+      themeBtn.addEventListener('click', function () {
+        var next = (html.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('pref-theme', next);
+        syncUI();
+      });
+
+      langBtn.addEventListener('click', function () {
+        var next = (html.getAttribute('data-lang') || 'en') === 'en' ? 'zh' : 'en';
+        html.setAttribute('data-lang', next);
+        html.setAttribute('lang', next === 'zh' ? 'zh-CN' : 'en');
+        localStorage.setItem('pref-lang', next);
+        syncUI();
+      });
+
+      function updateFilter() {
+        var q = (grepInput.value || '').trim().toLowerCase();
+        var shown = 0;
+        items.forEach(function (el) {
+          var catOk = activeCat === 'all' || el.getAttribute('data-cat') === activeCat;
+          var text = (el.getAttribute('data-kw') + ' ' + el.textContent).toLowerCase();
+          var qOk = !q || text.indexOf(q) !== -1;
+          var vis = catOk && qOk;
+          el.style.display = vis ? '' : 'none';
+          if (vis) shown++;
+        });
+        groups.forEach(function (g) {
+          var hasVis = Array.from(g.querySelectorAll('.proj-item')).some(function (i) {
+            return i.style.display !== 'none';
+          });
+          g.style.display = hasVis ? '' : 'none';
+        });
+        emptyMsg.style.display = shown === 0 ? 'block' : 'none';
+        var isZh = (html.getAttribute('data-lang') || 'en') === 'zh';
+        countNote.textContent = isZh ? (shown + ' / 13 个项目') : (shown + ' / 13 systems');
       }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCat = btn.getAttribute('data-cat');
+          tabs.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          updateFilter();
+        });
+      });
+
+      grepInput.addEventListener('input', updateFilter);
+
+      var wcBtn = document.getElementById('wechatCopy');
+      wcBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText('_0xAF_').then(function () {
+          wcBtn.textContent = 'wechat: _0xAF_ [copied ✓]';
+          setTimeout(function () { wcBtn.textContent = 'wechat: _0xAF_'; }, 1500);
+        });
+      });
+
+      window.addEventListener('scroll', function () {
+        var total = html.scrollHeight - window.innerHeight;
+        prog.style.width = (total > 0 ? Math.min(100, (window.scrollY / total) * 100) : 0) + '%';
+        topBtn.classList.toggle('visible', window.scrollY > 360);
+      }, { passive: true });
+
       topBtn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      window.addEventListener('scroll', function () {
-        var total = document.documentElement.scrollHeight - window.innerHeight;
-        var pct = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
-        prog.style.width = pct + '%';
-        topBtn.classList.toggle('visible', window.scrollY > 360);
-      }, { passive: true });
-
-      // 3. Theme toggle (dark CRT <-> paper terminal)
-      function syncThemeLabel() {
-        var cur = document.documentElement.getAttribute('data-theme') || 'dark';
-        document.querySelectorAll('[data-action="toggle-theme"]').forEach(function (btn) {
-          btn.textContent = cur === 'dark' ? '[paper]' : '[crt]';
-          btn.title = cur === 'dark' ? 'Switch to Paper Terminal (Light)' : 'Switch to CRT Phosphor (Dark)';
-        });
-      }
-      document.querySelectorAll('[data-action="toggle-theme"]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var cur = document.documentElement.getAttribute('data-theme') || 'dark';
-          var next = cur === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          localStorage.setItem('pref-theme', next);
-          syncThemeLabel();
-        });
-      });
-      syncThemeLabel();
-
-      // 4. Language toggle
-      function applyLang(lang) {
-        document.documentElement.setAttribute('data-lang', lang);
-        document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
-        localStorage.setItem('pref-lang', lang);
-        if (window.P5_I18N && window.P5_I18N[lang]) {
-          var dict = window.P5_I18N[lang];
-          document.querySelectorAll('[data-i18n]').forEach(function (el) {
-            var k = el.getAttribute('data-i18n');
-            if (dict[k] !== undefined) el.textContent = dict[k];
-          });
-          document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
-            var k = el.getAttribute('data-i18n-html');
-            if (dict[k] !== undefined) el.innerHTML = dict[k];
-          });
-          document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
-            var k = el.getAttribute('data-i18n-placeholder');
-            if (dict[k] !== undefined) el.setAttribute('placeholder', dict[k]);
-          });
-        }
-        document.querySelectorAll('[data-action="toggle-lang"]').forEach(function (btn) {
-          btn.textContent = lang === 'zh' ? '[EN]' : '[中文]';
-        });
-        renderTabs();
-        renderProjects();
-        renderPosts();
-      }
-      document.querySelectorAll('[data-action="toggle-lang"]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var cur = document.documentElement.getAttribute('data-lang') || 'en';
-          var next = cur === 'en' ? 'zh' : 'en';
-          var url = new URL(window.location.href);
-          url.searchParams.set('lang', next);
-          window.history.replaceState({}, '', url);
-          applyLang(next);
-        });
-      });
-
-      // Baseline total stars + initial render
-      var baseTotal = PROJECTS.reduce(function (acc, p) { return acc + p.stars; }, 0);
-      var totalEl = document.getElementById('totalStarsVal');
-      if (totalEl) totalEl.textContent = String(baseTotal);
-
-      applyLang(document.documentElement.getAttribute('data-lang') || 'en');
-      hydrateGitHubStars();
-
-      // Search / Sort / Pipeline jump / WeChat copy
-      var searchInput = document.getElementById('searchInput');
-      if (searchInput) {
-        searchInput.addEventListener('input', function (e) {
-          searchQuery = e.target.value;
-          renderProjects();
-        });
-      }
-
-      var sortSelect = document.getElementById('sortSelect');
-      if (sortSelect) {
-        sortSelect.addEventListener('change', function (e) {
-          sortMode = e.target.value;
-          renderProjects();
-        });
-      }
-
-      var wechatBtn = document.getElementById('wechatBtn');
-      if (wechatBtn) {
-        wechatBtn.addEventListener('click', function () {
-          if (navigator.clipboard) {
-            navigator.clipboard.writeText('_0xAF_').catch(function () {});
-          }
-          showToast(window.P5_I18N[getLang()].copied_wechat);
-        });
-      }
-
-      document.querySelectorAll('[data-jump]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var targetName = btn.getAttribute('data-jump');
-          activeCategory = 'all';
-          searchQuery = '';
-          if (searchInput) searchInput.value = '';
-          renderTabs();
-          renderProjects();
-          var card = document.getElementById('proj-' + targetName);
-          if (card) {
-            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            card.classList.add('p5-flash');
-            setTimeout(function () { card.classList.remove('p5-flash'); }, 2000);
-          }
-        });
-      });
-
-      // 6. Active menu section tracking
-      var navLinks = Array.from(document.querySelectorAll('.p5-menu a[href^="#"]'));
-      var secPairs = navLinks.map(function (a) {
-        var id = a.getAttribute('href').slice(1);
-        return { a: a, el: id ? document.getElementById(id) : null };
-      }).filter(function (x) { return x.el; });
-
-      if (secPairs.length) {
-        window.addEventListener('scroll', function () {
-          var pos = window.scrollY + 130;
-          var cur = secPairs[0];
-          secPairs.forEach(function (p) {
-            if (p.el.offsetTop <= pos) cur = p;
-          });
-          secPairs.forEach(function (p) { p.a.classList.remove('active'); });
-          if (cur) cur.a.classList.add('active');
-        }, { passive: true });
-      }
-
-      // 7. Geek keyboard shortcuts (/ or Cmd+K search, ESC reset, t theme, l lang)
       document.addEventListener('keydown', function (e) {
-        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-          if (searchInput) { e.preventDefault(); searchInput.focus(); searchInput.select(); }
+        var tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea') {
+          if (e.key === 'Escape') {
+            grepInput.value = '';
+            activeCat = 'all';
+            tabs.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-cat') === 'all'); });
+            updateFilter();
+            e.target.blur();
+          }
           return;
         }
-        if (e.key === 'Escape') {
-          searchQuery = '';
-          activeCategory = 'all';
-          if (searchInput) { searchInput.value = ''; searchInput.blur(); }
-          renderTabs();
-          renderProjects();
-          return;
-        }
-        if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.metaKey || e.ctrlKey || e.altKey) {
-          return;
-        }
-        if (e.key === '/') {
-          if (searchInput) { e.preventDefault(); searchInput.focus(); }
-        } else if (e.key === 't') {
-          var tb = document.querySelector('[data-action="toggle-theme"]');
-          if (tb) tb.click();
-        } else if (e.key === 'l') {
-          var lb = document.querySelector('[data-action="toggle-lang"]');
-          if (lb) lb.click();
-        }
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === '/') { e.preventDefault(); grepInput.focus(); }
+        else if (e.key === 't') themeBtn.click();
+        else if (e.key === 'l') langBtn.click();
       });
-    });
+
+      syncUI();
+    })();
   </script>
 </body>
 </html>
