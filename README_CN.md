@@ -2,13 +2,28 @@
 
 ```text
 0xaf@research:~$ whoami
-0xaf (述而 / +5) — 安全研究员 @ 网易 · 前阿里云 · 北航
-focus: DRM 与内容保护 · 二进制反混淆与符号执行 · Ghidra 程序分析 · 底层系统与逆向 Agent
+0xaf (述而 / +5) — 二进制安全研究员 @ 网易 · 前阿里云 · 北航
+focus: 二进制安全与反混淆 · 移动端脱壳与 DRM · Ghidra 程序分析 · 自主逆向 Agent 与底层系统
 ```
 
 ---
 
 ### 开源系统与工具
+
+#### 移动端脱壳、MITM 协议逆向与领域模型蒸馏
+
+| 项目 | 技术栈 | 简介 | 链接 |
+| :--- | :--- | :--- | :--- |
+| **[unpack](https://github.com/overkazaf/unpack)** | `Python` `Frida` `eBPF` `DEX` | Android 自动化脱壳工作台：识别 24 类商业壳特征，提供内存扫描、反检测 Frida 与 `libart.so` eBPF 三引擎及 10 步 DEX 修复管线。 | [文档站](https://overkazaf.github.io/unpack/) · [源码](https://github.com/overkazaf/unpack) |
+| **[cap](https://github.com/overkazaf/cap)** | `Go` `Wails` `Svelte` | 面向协议逆向的 MITM 抓包分析系统：内置签名算法推断、JADX 调用点关联、无 Schema Protobuf 解码、5 语言重放生成与 LLM JSONL 导出。 | [文档站](https://overkazaf.github.io/cap/) · [源码](https://github.com/overkazaf/cap) |
+| **[qwen4-distill-frida17](https://github.com/overkazaf/qwen4-distill-frida17)** | `Python` `Unsloth` `Frida 17` | 将 `GLM-5.4` (754B) 的 `.so` 静态 ABI 契约分析与三层执行校验 Frida 17 动态探针能力蒸馏至本地 `Qwen4-35B-A3B` (Colab L4 训练 / M5 离线推理)。 | [文档站](https://overkazaf.github.io/qwen4-distill-frida17/) · [源码](https://github.com/overkazaf/qwen4-distill-frida17) |
+
+#### 自主逆向 Agent 与开发者终端
+
+| 项目 | 技术栈 | 简介 | 链接 |
+| :--- | :--- | :--- | :--- |
+| **[re-agent](https://github.com/overkazaf/re-agent)** | `Go` `TypeScript` `WebGL` | 基于证据账本治理的终端逆向与 CTF Agent：四角色模型路由、34 个纯 Go 内置二进制工具、多用例执行校验门禁与独立对抗审计。 | [文档站](https://overkazaf.github.io/re-agent/) · [源码](https://github.com/overkazaf/re-agent) |
+| **[rift](https://github.com/overkazaf/rift)** | `Rust` `wgpu` `russh` `MCP` | 基于 `wgpu` 的纯 Rust GPU 终端：支持 OSC 133 命令块、多 Agent 协同督导、内置 `russh` 客户端、状态时间回溯与 32 项开发者工具。 | [文档站](https://overkazaf.github.io/rift/) · [源码](https://github.com/overkazaf/rift) |
 
 #### Ghidra 二进制程序分析流水线 (`D810G → Structor → VulnHunter → Ponce → FuzzGen`)
 
@@ -19,21 +34,6 @@ focus: DRM 与内容保护 · 二进制反混淆与符号执行 · Ghidra 程序
 | **[VulnHunter4Ghidra](https://github.com/overkazaf/VulnHunter4Ghidra)** | `Python` `Java` `P-Code` `angr` | 融合 High P-Code SSA 与 `angr` VEX/Z3 路径可行性求解的二进制污点分析与 CWE 漏洞扫描器，支持 SARIF 2.1.0 报告。 | [文档站](https://overkazaf.github.io/VulnHunter4Ghidra/) · [源码](https://github.com/overkazaf/VulnHunter4Ghidra) |
 | **[Ponce4Ghidra](https://github.com/overkazaf/Ponce4Ghidra)** | `Python` `Java` `angr` `Z3` | Ghidra 交互式符号执行与污点追踪插件：支持在反编译视图直接标记 Find/Avoid 分支并批量求解 Z3 满足输入。 | [文档站](https://overkazaf.github.io/Ponce4Ghidra/) · [源码](https://github.com/overkazaf/Ponce4Ghidra) |
 | **[FuzzGen4Ghidra](https://github.com/overkazaf/FuzzGen4Ghidra)** | `Python` `Java` `angr` `AFL++` | 基于 Ghidra 参数约束切片、可达性评分与 Android JNI 桩代码合成的 AFL++ / libFuzzer Harness 自动生成工具。 | [文档站](https://overkazaf.github.io/FuzzGen4Ghidra/) · [源码](https://github.com/overkazaf/FuzzGen4Ghidra) |
-
-#### 移动端脱壳、MITM 协议逆向与领域模型蒸馏
-
-| 项目 | 技术栈 | 简介 | 链接 |
-| :--- | :--- | :--- | :--- |
-| **[unpack](https://github.com/overkazaf/unpack)** | `Python` `Frida` `eBPF` `DEX` | Android 自动化脱壳工作台：识别 24 类商业壳特征，提供内存扫描、反检测 Frida 与 `libart.so` eBPF 三引擎及 10 步 DEX 修复管线。 | [文档站](https://overkazaf.github.io/unpack/) · [源码](https://github.com/overkazaf/unpack) |
-| **[cap](https://github.com/overkazaf/cap)** | `Go` `Wails` `Svelte` | 面向协议逆向的 MITM 抓包分析系统：内置签名算法推断、JADX 调用点关联、无 Schema Protobuf 解码、5 语言重放生成与 LLM JSONL 导出。 | [文档站](https://overkazaf.github.io/cap/) · [源码](https://github.com/overkazaf/cap) |
-| **[qwen4-distill-frida17](https://github.com/overkazaf/qwen4-distill-frida17)** | `Python` `Unsloth` `Frida 17` | 将 `GLM-5.4` (754B) 的 `.so` 静态 ABI 契约分析与三层执行校验 Frida 17 动态探针能力蒸馏至本地 `Qwen4-35B-A3B` (Colab L4 训练 / M5 离线推理)。 | [文档站](https://overkazaf.github.io/qwen4-distill-frida17/) · [源码](https://github.com/overkazaf/qwen4-distill-frida17) |
-
-#### 可验证逆向 Agent 与 GPU 终端基础设施
-
-| 项目 | 技术栈 | 简介 | 链接 |
-| :--- | :--- | :--- | :--- |
-| **[re-agent](https://github.com/overkazaf/re-agent)** | `Go` `TypeScript` `WebGL` | 基于证据账本治理的终端逆向与 CTF Agent：四角色模型路由、34 个纯 Go 内置二进制工具、多用例执行校验门禁与独立对抗审计。 | [文档站](https://overkazaf.github.io/re-agent/) · [源码](https://github.com/overkazaf/re-agent) |
-| **[rift](https://github.com/overkazaf/rift)** | `Rust` `wgpu` `russh` `MCP` | 基于 `wgpu` 的纯 Rust GPU 终端：支持 OSC 133 命令块、多 Agent 协同督导、内置 `russh` 客户端、状态时间回溯与 32 项开发者工具。 | [文档站](https://overkazaf.github.io/rift/) · [源码](https://github.com/overkazaf/rift) |
 
 #### Linux 底层沙箱、ELF 动态链接器与流媒体管线
 

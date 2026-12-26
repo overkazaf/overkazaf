@@ -2,23 +2,13 @@
 
 ```text
 0xaf@research:~$ whoami
-0xaf (述而 / +5) — Security Researcher @ NetEase · ex-Alibaba Cloud · BUAA
-focus: DRM & Content Protection · Binary Deobfuscation & Symbolic Execution · Ghidra Program Analysis · RE Agents & Systems
+0xaf (述而 / +5) — Binary Security Researcher @ NetEase · ex-Alibaba Cloud · BUAA
+focus: Binary Security & Deobfuscation · Mobile Unpacking & DRM · Ghidra Program Analysis · Autonomous RE Agents & Linux Systems
 ```
 
 ---
 
 ### Open-Source Systems
-
-#### Ghidra Program Analysis (`D810G → Structor → VulnHunter → Ponce → FuzzGen`)
-
-| System | Stack | Summary | Links |
-| :--- | :--- | :--- | :--- |
-| **[D810G](https://github.com/overkazaf/D810G)** | `Python` `Java` `Z3` `Unicorn` | 7-pass Ghidra deobfuscation framework: OLLVM/Tigress CFF deflattening, 96 Z3-verified MBA simplification rules, opaque predicate removal, and VM/string recovery. | [Docs](https://overkazaf.github.io/D810G/) · [Repo](https://github.com/overkazaf/D810G) |
-| **[Structor4Ghidra](https://github.com/overkazaf/Structor4Ghidra)** | `Java 21` `Ghidra 11.4+` | Interprocedural C struct, union, strided array, and stripped (`-fno-rtti`) C++ vtable hierarchy reconstruction across SLEIGH architectures. | [Docs](https://overkazaf.github.io/Structor4Ghidra/) · [Repo](https://github.com/overkazaf/Structor4Ghidra) |
-| **[VulnHunter4Ghidra](https://github.com/overkazaf/VulnHunter4Ghidra)** | `Python` `Java` `P-Code` `angr` | Hybrid High P-Code SSA and `angr` VEX/Z3 binary taint analyzer for memory-corruption CWE detection with SARIF 2.1.0 reporting. | [Docs](https://overkazaf.github.io/VulnHunter4Ghidra/) · [Repo](https://github.com/overkazaf/VulnHunter4Ghidra) |
-| **[Ponce4Ghidra](https://github.com/overkazaf/Ponce4Ghidra)** | `Python` `Java` `angr` `Z3` | Interactive symbolic execution and taint steering inside Ghidra: mark Find/Avoid branches in the Decompiler and solve Z3 constraints. | [Docs](https://overkazaf.github.io/Ponce4Ghidra/) · [Repo](https://github.com/overkazaf/Ponce4Ghidra) |
-| **[FuzzGen4Ghidra](https://github.com/overkazaf/FuzzGen4Ghidra)** | `Python` `Java` `angr` `AFL++` | Automated AFL++ and libFuzzer harness synthesizer from Ghidra parameter recovery, reachability scoring, and Android JNI stub generation. | [Docs](https://overkazaf.github.io/FuzzGen4Ghidra/) · [Repo](https://github.com/overkazaf/FuzzGen4Ghidra) |
 
 #### Mobile Unpacking, MITM & Domain Distillation
 
@@ -34,6 +24,16 @@ focus: DRM & Content Protection · Binary Deobfuscation & Symbolic Execution · 
 | :--- | :--- | :--- | :--- |
 | **[re-agent](https://github.com/overkazaf/re-agent)** | `Go` `TypeScript` `WebGL` | Evidence-governed reverse-engineering and CTF agent with `Planner/Executor/Researcher/Auditor` routing, 34 pure-Go binary tools, and execution verification gates. | [Docs](https://overkazaf.github.io/re-agent/) · [Repo](https://github.com/overkazaf/re-agent) |
 | **[rift](https://github.com/overkazaf/rift)** | `Rust` `wgpu` `russh` `MCP` | GPU-rendered Rust terminal emulator featuring OSC 133 command blocks, multi-agent supervision, pure-Rust SSH, state rewind, and 32 developer utilities. | [Docs](https://overkazaf.github.io/rift/) · [Repo](https://github.com/overkazaf/rift) |
+
+#### Ghidra Program Analysis (`D810G → Structor → VulnHunter → Ponce → FuzzGen`)
+
+| System | Stack | Summary | Links |
+| :--- | :--- | :--- | :--- |
+| **[D810G](https://github.com/overkazaf/D810G)** | `Python` `Java` `Z3` `Unicorn` | 7-pass Ghidra deobfuscation framework: OLLVM/Tigress CFF deflattening, 96 Z3-verified MBA simplification rules, opaque predicate removal, and VM/string recovery. | [Docs](https://overkazaf.github.io/D810G/) · [Repo](https://github.com/overkazaf/D810G) |
+| **[Structor4Ghidra](https://github.com/overkazaf/Structor4Ghidra)** | `Java 21` `Ghidra 11.4+` | Interprocedural C struct, union, strided array, and stripped (`-fno-rtti`) C++ vtable hierarchy reconstruction across SLEIGH architectures. | [Docs](https://overkazaf.github.io/Structor4Ghidra/) · [Repo](https://github.com/overkazaf/Structor4Ghidra) |
+| **[VulnHunter4Ghidra](https://github.com/overkazaf/VulnHunter4Ghidra)** | `Python` `Java` `P-Code` `angr` | Hybrid High P-Code SSA and `angr` VEX/Z3 binary taint analyzer for memory-corruption CWE detection with SARIF 2.1.0 reporting. | [Docs](https://overkazaf.github.io/VulnHunter4Ghidra/) · [Repo](https://github.com/overkazaf/VulnHunter4Ghidra) |
+| **[Ponce4Ghidra](https://github.com/overkazaf/Ponce4Ghidra)** | `Python` `Java` `angr` `Z3` | Interactive symbolic execution and taint steering inside Ghidra: mark Find/Avoid branches in the Decompiler and solve Z3 constraints. | [Docs](https://overkazaf.github.io/Ponce4Ghidra/) · [Repo](https://github.com/overkazaf/Ponce4Ghidra) |
+| **[FuzzGen4Ghidra](https://github.com/overkazaf/FuzzGen4Ghidra)** | `Python` `Java` `angr` `AFL++` | Automated AFL++ and libFuzzer harness synthesizer from Ghidra parameter recovery, reachability scoring, and Android JNI stub generation. | [Docs](https://overkazaf.github.io/FuzzGen4Ghidra/) · [Repo](https://github.com/overkazaf/FuzzGen4Ghidra) |
 
 #### Linux Systems, ELF Linkers & Media Pipelines
 

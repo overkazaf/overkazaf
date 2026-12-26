@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>0xaf (述而) — Security Research &amp; Systems Engineering</title>
-  <meta name="description" content="0xaf (述而 / +5): Security research and open-source systems across binary deobfuscation, Ghidra program analysis, DRM &amp; mobile internals, RE agents, and Linux/Rust systems." />
-  <meta property="og:title" content="0xaf (述而) — Security Research &amp; Systems" />
-  <meta property="og:description" content="Open-source binary analysis systems, Ghidra extensions, mobile RE infrastructure, and primary security research." />
+  <title>0xaf (述而) — Binary Security Research &amp; Systems Engineering</title>
+  <meta name="description" content="0xaf (述而 / +5): Binary security research and open-source systems across mobile unpacking, autonomous RE agents, Ghidra program analysis, and Linux/ELF systems." />
+  <meta property="og:title" content="0xaf (述而) — Binary Security Research &amp; Systems" />
+  <meta property="og:description" content="Binary security researcher building mobile RE tooling, autonomous RE agents, Ghidra program analysis extensions, and Linux/ELF systems." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://overkazaf.github.io/overkazaf/" />
   <meta name="theme-color" content="#0a0d10" />
@@ -629,13 +629,13 @@
         <div class="t-row"><span class="t-prompt">➜</span> <span class="t-path">~</span> <span class="t-cmd">whoami</span></div>
         <div class="t-out">
           <h1>0xaf (述而)</h1>
-          <span class="role-inline en">// Security Researcher @ NetEase · ex-Alibaba Cloud · BUAA</span>
-          <span class="role-inline zh">// 安全研究员 @ 网易 · 前阿里云 · 北航</span>
+          <span class="role-inline en">// Binary Security Researcher @ NetEase · ex-Alibaba Cloud · BUAA</span>
+          <span class="role-inline zh">// 二进制安全研究员 @ 网易 · 前阿里云 · 北航</span>
         </div>
 
         <div class="t-row"><span class="t-prompt">➜</span> <span class="t-path">~</span> <span class="t-cmd">cat ./focus</span></div>
-        <div class="t-out en">DRM &amp; Content Protection · Binary Deobfuscation &amp; Symbolic Execution · Ghidra Program Analysis · Systems &amp; RE Agents</div>
-        <div class="t-out zh">DRM 与内容保护 · 二进制反混淆与符号执行 · Ghidra 程序分析 · 底层系统与逆向 Agent</div>
+        <div class="t-out en">Binary Security &amp; Deobfuscation · Mobile Unpacking &amp; DRM · Ghidra Program Analysis · Autonomous RE Agents &amp; Linux Systems</div>
+        <div class="t-out zh">二进制安全与反混淆 · 移动端脱壳与 DRM · Ghidra 程序分析 · 自主逆向 Agent 与底层系统</div>
 
         <div class="t-row"><span class="t-prompt">➜</span> <span class="t-path">~</span> <span class="t-cmd">ls ./links</span></div>
         <div class="inline-links">
@@ -659,21 +659,114 @@
       <div class="toolbar">
         <div class="tabs" role="tablist" aria-label="Filter by domain">
           <button class="tab active" type="button" data-cat="all"><span class="en">all (13)</span><span class="zh">全部 (13)</span></button>
-          <button class="tab" type="button" data-cat="ghidra">ghidra (5)</button>
           <button class="tab" type="button" data-cat="mobile">mobile-re (3)</button>
           <button class="tab" type="button" data-cat="agents">agents &amp; cli (2)</button>
+          <button class="tab" type="button" data-cat="ghidra">ghidra (5)</button>
           <button class="tab" type="button" data-cat="systems">systems (3)</button>
         </div>
         <label class="grep-box" aria-label="Filter systems">
           <span class="grep-prefix">$ grep</span>
-          <input id="grepInput" class="grep-input" type="search" placeholder="z3, frida, ebpf, vtable..." autocomplete="off" />
+          <input id="grepInput" class="grep-input" type="search" placeholder="frida, ebpf, z3, vtable..." autocomplete="off" />
         </label>
       </div>
 
-      <!-- Group 1: Ghidra -->
+      <!-- Group 1: Mobile RE -->
+      <div class="group" data-group="mobile">
+        <div class="group-label">
+          <span class="en">Mobile Unpacking, MITM &amp; Domain Distillation</span>
+          <span class="zh">移动端脱壳、MITM 协议逆向与领域模型蒸馏</span>
+        </div>
+        <div class="proj-list">
+          <article class="proj-item" data-cat="mobile" data-kw="unpack android dex unpacker frida ebpf apk packer">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/unpack/" target="_blank" rel="noopener">unpack</a>
+                <span class="proj-stack">Python · Frida · eBPF · DEX</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/unpack/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/unpack" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">Android APK unpacker supporting 24 packer signatures across Memory, anti-detect Frida, and libart.so eBPF engines with a 10-step DEX repair pipeline.</p>
+            <p class="proj-desc zh">Android 自动化脱壳工作台：识别 24 类商业壳特征，提供内存扫描、反检测 Frida 与 libart.so eBPF 三引擎及 10 步 DEX 修复管线。</p>
+          </article>
+
+          <article class="proj-item" data-cat="mobile" data-kw="cap mitm proxy go wails svelte protobuf signature jadx llm">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/cap/" target="_blank" rel="noopener">cap</a>
+                <span class="proj-stack">Go · Wails · Svelte</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/cap/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/cap" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">MITM proxy tailored for protocol reverse engineering: signature algorithm inference, JADX call-site mapping, schema-less Protobuf decoding, and 5-language replay codegen.</p>
+            <p class="proj-desc zh">面向协议逆向的 MITM 抓包分析系统：内置签名算法推断、JADX 调用点关联、无 Schema Protobuf 解码、5 语言重放生成与 LLM JSONL 导出。</p>
+          </article>
+
+          <article class="proj-item" data-cat="mobile" data-kw="qwen4-distill-frida17 llm distillation frida qwen lora gguf jni elf">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/qwen4-distill-frida17/" target="_blank" rel="noopener">qwen4-distill-frida17</a>
+                <span class="proj-stack">Python · Unsloth · Frida 17 · GGUF</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/qwen4-distill-frida17/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/qwen4-distill-frida17" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">Distilling ELF .so static ABI contract analysis and execution-verified Frida 17 instrumentation from GLM-5.4 (754B) to Qwen4-35B-A3B on L4 &amp; Apple M5.</p>
+            <p class="proj-desc zh">将 GLM-5.4 (754B) 的 .so 静态 ABI 契约分析与三层执行校验 Frida 17 动态探针能力蒸馏至本地 Qwen4-35B-A3B (Colab L4 训练 / M5 离线推理)。</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Group 2: Agents & Terminal -->
+      <div class="group" data-group="agents">
+        <div class="group-label">
+          <span class="en">Autonomous RE Agents &amp; Developer Terminal</span>
+          <span class="zh">自主逆向 Agent 与开发者终端</span>
+        </div>
+        <div class="proj-list">
+          <article class="proj-item" data-cat="agents" data-kw="re-agent 0xaf-re agent ctf reverse engineering go terminal">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/re-agent/" target="_blank" rel="noopener">re-agent</a>
+                <span class="proj-stack">Go · TypeScript · WebGL</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/re-agent/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/re-agent" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">Evidence-governed reverse-engineering and CTF agent with Planner/Executor/Researcher/Auditor routing, 34 pure-Go binary tools, and multi-case verification gates.</p>
+            <p class="proj-desc zh">基于证据账本治理的终端逆向与 CTF Agent：四角色模型路由、34 个纯 Go 内置二进制工具、多用例执行校验门禁与独立对抗审计。</p>
+          </article>
+
+          <article class="proj-item" data-cat="agents" data-kw="rift rust terminal wgpu ssh mcp tui gpu">
+            <div class="proj-top">
+              <div class="proj-title-wrap">
+                <a class="proj-name" href="https://overkazaf.github.io/rift/" target="_blank" rel="noopener">rift</a>
+                <span class="proj-stack">Rust · wgpu · russh · MCP</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://overkazaf.github.io/rift/" target="_blank" rel="noopener">docs↗</a>
+                <a href="https://github.com/overkazaf/rift" target="_blank" rel="noopener">src↗</a>
+              </div>
+            </div>
+            <p class="proj-desc en">GPU-rendered Rust terminal emulator featuring OSC 133 command blocks, multi-agent supervision, pure-Rust SSH, structural-sharing state rewind, and 32 developer utilities.</p>
+            <p class="proj-desc zh">基于 wgpu 的纯 Rust GPU 终端：支持 OSC 133 命令块、多 Agent 协同督导、内置 russh 客户端、状态时间回溯与 32 项开发者工具。</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Group 3: Ghidra -->
       <div class="group" data-group="ghidra">
         <div class="group-label">
-          <span class="en">Ghidra Program Analysis Pipeline (D810G → Structor → VulnHunter → Ponce → FuzzGen)</span>
+          <span class="en">Ghidra Program Analysis (D810G → Structor → VulnHunter → Ponce → FuzzGen)</span>
           <span class="zh">Ghidra 二进制程序分析流水线 (D810G → Structor → VulnHunter → Ponce → FuzzGen)</span>
         </div>
         <div class="proj-list">
@@ -754,103 +847,10 @@
         </div>
       </div>
 
-      <!-- Group 2: Mobile RE -->
-      <div class="group" data-group="mobile">
-        <div class="group-label">
-          <span class="en">Mobile Unpacking, MITM Traffic Analysis &amp; Model Distillation</span>
-          <span class="zh">移动端脱壳、MITM 协议逆向与领域模型蒸馏</span>
-        </div>
-        <div class="proj-list">
-          <article class="proj-item" data-cat="mobile" data-kw="unpack android dex unpacker frida ebpf apk packer">
-            <div class="proj-top">
-              <div class="proj-title-wrap">
-                <a class="proj-name" href="https://overkazaf.github.io/unpack/" target="_blank" rel="noopener">unpack</a>
-                <span class="proj-stack">Python · Frida · eBPF · DEX</span>
-              </div>
-              <div class="proj-links">
-                <a href="https://overkazaf.github.io/unpack/" target="_blank" rel="noopener">docs↗</a>
-                <a href="https://github.com/overkazaf/unpack" target="_blank" rel="noopener">src↗</a>
-              </div>
-            </div>
-            <p class="proj-desc en">Android APK unpacker supporting 24 packer signatures across Memory, anti-detect Frida, and libart.so eBPF engines with a 10-step DEX repair pipeline.</p>
-            <p class="proj-desc zh">Android 自动化脱壳工作台：识别 24 类商业壳特征，提供内存扫描、反检测 Frida 与 libart.so eBPF 三引擎及 10 步 DEX 修复管线。</p>
-          </article>
-
-          <article class="proj-item" data-cat="mobile" data-kw="cap mitm proxy go wails svelte protobuf signature jadx llm">
-            <div class="proj-top">
-              <div class="proj-title-wrap">
-                <a class="proj-name" href="https://overkazaf.github.io/cap/" target="_blank" rel="noopener">cap</a>
-                <span class="proj-stack">Go · Wails · Svelte</span>
-              </div>
-              <div class="proj-links">
-                <a href="https://overkazaf.github.io/cap/" target="_blank" rel="noopener">docs↗</a>
-                <a href="https://github.com/overkazaf/cap" target="_blank" rel="noopener">src↗</a>
-              </div>
-            </div>
-            <p class="proj-desc en">MITM proxy tailored for protocol reverse engineering: signature algorithm inference, JADX call-site mapping, schema-less Protobuf decoding, and 5-language replay codegen.</p>
-            <p class="proj-desc zh">面向协议逆向的 MITM 抓包分析系统：内置签名算法推断、JADX 调用点关联、无 Schema Protobuf 解码、5 语言重放生成与 LLM JSONL 导出。</p>
-          </article>
-
-          <article class="proj-item" data-cat="mobile" data-kw="qwen4-distill-frida17 llm distillation frida qwen lora gguf jni elf">
-            <div class="proj-top">
-              <div class="proj-title-wrap">
-                <a class="proj-name" href="https://overkazaf.github.io/qwen4-distill-frida17/" target="_blank" rel="noopener">qwen4-distill-frida17</a>
-                <span class="proj-stack">Python · Unsloth · Frida 17 · GGUF</span>
-              </div>
-              <div class="proj-links">
-                <a href="https://overkazaf.github.io/qwen4-distill-frida17/" target="_blank" rel="noopener">docs↗</a>
-                <a href="https://github.com/overkazaf/qwen4-distill-frida17" target="_blank" rel="noopener">src↗</a>
-              </div>
-            </div>
-            <p class="proj-desc en">Distilling ELF .so static ABI contract analysis and execution-verified Frida 17 instrumentation from GLM-5.4 (754B) to Qwen4-35B-A3B on L4 &amp; Apple M5.</p>
-            <p class="proj-desc zh">将 GLM-5.4 (754B) 的 .so 静态 ABI 契约分析与三层执行校验 Frida 17 动态探针能力蒸馏至本地 Qwen4-35B-A3B (Colab L4 训练 / M5 离线推理)。</p>
-          </article>
-        </div>
-      </div>
-
-      <!-- Group 3: Agents & Terminal -->
-      <div class="group" data-group="agents">
-        <div class="group-label">
-          <span class="en">Verifiable RE Agents &amp; GPU Terminal Infrastructure</span>
-          <span class="zh">可验证逆向 Agent 与 GPU 终端基础设施</span>
-        </div>
-        <div class="proj-list">
-          <article class="proj-item" data-cat="agents" data-kw="re-agent 0xaf-re agent ctf reverse engineering go terminal">
-            <div class="proj-top">
-              <div class="proj-title-wrap">
-                <a class="proj-name" href="https://overkazaf.github.io/re-agent/" target="_blank" rel="noopener">re-agent</a>
-                <span class="proj-stack">Go · TypeScript · WebGL</span>
-              </div>
-              <div class="proj-links">
-                <a href="https://overkazaf.github.io/re-agent/" target="_blank" rel="noopener">docs↗</a>
-                <a href="https://github.com/overkazaf/re-agent" target="_blank" rel="noopener">src↗</a>
-              </div>
-            </div>
-            <p class="proj-desc en">Evidence-governed reverse-engineering and CTF agent with Planner/Executor/Researcher/Auditor routing, 34 pure-Go binary tools, and multi-case verification gates.</p>
-            <p class="proj-desc zh">基于证据账本治理的终端逆向与 CTF Agent：四角色模型路由、34 个纯 Go 内置二进制工具、多用例执行校验门禁与独立对抗审计。</p>
-          </article>
-
-          <article class="proj-item" data-cat="agents" data-kw="rift rust terminal wgpu ssh mcp tui gpu">
-            <div class="proj-top">
-              <div class="proj-title-wrap">
-                <a class="proj-name" href="https://overkazaf.github.io/rift/" target="_blank" rel="noopener">rift</a>
-                <span class="proj-stack">Rust · wgpu · russh · MCP</span>
-              </div>
-              <div class="proj-links">
-                <a href="https://overkazaf.github.io/rift/" target="_blank" rel="noopener">docs↗</a>
-                <a href="https://github.com/overkazaf/rift" target="_blank" rel="noopener">src↗</a>
-              </div>
-            </div>
-            <p class="proj-desc en">GPU-rendered Rust terminal emulator featuring OSC 133 command blocks, multi-agent supervision, pure-Rust SSH, structural-sharing state rewind, and 32 developer utilities.</p>
-            <p class="proj-desc zh">基于 wgpu 的纯 Rust GPU 终端：支持 OSC 133 命令块、多 Agent 协同督导、内置 russh 客户端、状态时间回溯与 32 项开发者工具。</p>
-          </article>
-        </div>
-      </div>
-
       <!-- Group 4: Systems & Media -->
       <div class="group" data-group="systems">
         <div class="group-label">
-          <span class="en">Linux Systems, ELF Linkers &amp; Streaming Pipelines</span>
+          <span class="en">Linux Systems, ELF Linkers &amp; Media Pipelines</span>
           <span class="zh">Linux 底层沙箱、ELF 动态链接器与流媒体管线</span>
         </div>
         <div class="proj-list">
